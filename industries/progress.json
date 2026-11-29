@@ -102,5 +102,83 @@
     "checked_at": "2026-11-29",
     "source_ids": ["industry-gr00t2", "industry-lerobot-data"],
     "anchor": "世界动作模型与学习闭环"
+  },
+  {
+    "id": "visual-unified-editing",
+    "industry": "image-video-generation",
+    "title": "图像生成与参考图编辑共享更多组件",
+    "question": "同一个管线支持生成和编辑，就能保证主体与细节不变吗？",
+    "summary": "从固定版Qwen-Image 2.1、FLUX 3 Image Klein和MiniMax-H3-Image管线，比较多模态条件、参考顺序与编辑接口。",
+    "boundary": "框架支持不等于独立质量评测；编辑正确性还要检查未要求改变的区域与身份一致性。",
+    "evidence_type": "engineering_documentation",
+    "published_at": null,
+    "checked_at": "2026-11-29",
+    "source_ids": ["visual-qwen21", "visual-flux3", "visual-minimax-image"],
+    "anchor": "生成与编辑走向统一条件接口"
+  },
+  {
+    "id": "visual-av-few-step",
+    "industry": "image-video-generation",
+    "title": "音视频协同与少步生成进入模块化管线",
+    "question": "固定六步意味着随便换一个采样器也能六步出片吗？",
+    "summary": "Diffusers v0.43.0纳入Pika H3 Flex等工作流；同一系统可处理文本、首尾帧或多模态参考，但组件与采样合同不同。",
+    "boundary": "六步是特定权重、适配器与调度的组合，不是通用加速保证；端到端成本还含编码、解码与参考输入。",
+    "evidence_type": "engineering_documentation",
+    "published_at": "2026-11-12",
+    "checked_at": "2026-11-29",
+    "source_ids": ["visual-diffusers-release", "visual-pika-av"],
+    "anchor": "音视频协同与少步采样必须配套"
+  },
+  {
+    "id": "visual-multi-shot",
+    "industry": "image-video-generation",
+    "title": "多镜头控制不是把单镜头拉长",
+    "question": "画面漂亮，为什么仍然不符合分镜脚本？",
+    "summary": "MSBench将场景、实体、镜头时间、转场和跨镜头连续性分开检查，指出一般视觉分数难以代表可控剪辑能力。",
+    "boundary": "结果属于特定脚本、模型与评测器；镜头数量正确不等于时点、转场类型和主体一致性都正确。",
+    "evidence_type": "paper",
+    "published_at": "2026-11-22",
+    "checked_at": "2026-11-29",
+    "source_ids": ["visual-multishot", "visual-vbench"],
+    "anchor": "多镜头能力需要独立评测"
+  },
+  {
+    "id": "visual-rl-versus-search",
+    "industry": "image-video-generation",
+    "title": "后训练与多候选搜索需要按技能、预算比较",
+    "question": "RL把单张成功率提高，是新增技能还是更容易采到已有好答案？",
+    "summary": "11月两项Flow-GRPO相关分析区分单次采样、按技能的覆盖和实际选择器，比较后训练与best-of-N。",
+    "boundary": "研究聚焦特定模型和任务；理想oracle、训练奖励器和生产选择器不是同一个裁判，不能直接外推成本排名。",
+    "evidence_type": "paper",
+    "published_at": "2026-11-24",
+    "checked_at": "2026-11-29",
+    "source_ids": ["visual-rl-skills", "visual-bestofn"],
+    "anchor": "后训练收益与多候选搜索分开归因"
+  },
+  {
+    "id": "visual-physical-evaluation",
+    "industry": "image-video-generation",
+    "title": "物理合理性先问目标事件有没有发生",
+    "question": "模型不生成困难动作，能否因此拿到更好的物理分？",
+    "summary": "PhyRubric以提示专属rubric拆解语义满足、物理常识和可评估性；VBench区分不同任务及版本的评测维度。",
+    "boundary": "裁判仍需人工校准；静止、少动或回避事件不能自动记为既遵循提示又符合物理。",
+    "evidence_type": "paper",
+    "published_at": "2026-11-10",
+    "checked_at": "2026-11-29",
+    "source_ids": ["visual-physics", "visual-vbench"],
+    "anchor": "物理评测不能奖励回避事件"
+  },
+  {
+    "id": "visual-serving-reproducibility",
+    "industry": "image-video-generation",
+    "title": "同提示与seed不足以保证同一张图",
+    "question": "离线复现成功，为什么批量服务中仍会变化？",
+    "summary": "近期研究检查批次组成、GPU与精度造成的输出差异；部署记录还需覆盖调度、生成步数和显存优化。",
+    "boundary": "差异大小随模型与执行配置变化；本库未重跑实验，不承诺某种精度或固定种子能实现跨设备位级一致。",
+    "evidence_type": "paper",
+    "published_at": "2026-11-23",
+    "checked_at": "2026-11-29",
+    "source_ids": ["visual-seed", "visual-memory", "visual-schedulers"],
+    "anchor": "可复现与吞吐不能只记录seed"
   }
 ]

@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-diffusers-release",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "8f6d199c3dfa4932fb1f9d5283798fc01205e3dc451ac8af3c2222da44f3d991",
+      "bytes": 21038,
+      "cache_file": "sources/.local/objects/8f6d199c3dfa4932fb1f9d5283798fc01205e3dc451ac8af3c2222da44f3d991.bin",
+      "requested_url": "https://api.github.com/repos/huggingface/diffusers/releases/latest",
+      "resolved_url": "https://api.github.com/repos/huggingface/diffusers/releases/latest",
+      "retrieved_at": "2026-11-29T03:35:50.476881+00:00",
+      "content_type": "application/json; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:8f6d199c3dfa4932fb1f9d5283798fc01205e3dc451ac8af3c2222da44f3d991",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:35:50.476881+00:00",
+    "status": "saved"
+  }
+}

@@ -1,5 +1,178 @@
 [
   {
+    "id": "visual-ldm", "title": "Latent Diffusion：潜空间图像生成",
+    "url": "https://arxiv.org/html/2112.10752v2",
+    "version": "text-sha256:ba98b3f5ad87a2cb213fdcb130688aca2986534258e5c6b990bfc95a0a6c6ea6",
+    "text_sha256": "ba98b3f5ad87a2cb213fdcb130688aca2986534258e5c6b990bfc95a0a6c6ea6",
+    "native_version": "arXiv:2112.10752v2", "published_at": null, "version_date": "2022-04-13",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、潜空间压缩、条件生成与§3方法相关部分；经典背景，未复现",
+    "locator": "Introduction; §3 Perceptual compression and latent diffusion",
+    "archive_policy": "第三方全文只在本地缓存，不随仓库分发"
+  },
+  {
+    "id": "visual-dit", "title": "DiT：Scalable Diffusion Models with Transformers",
+    "url": "https://arxiv.org/html/2212.09748v2",
+    "version": "text-sha256:3bd41b031a4317f17071c27b4974b1f408e03216d2d80d6cc73fa655b61fc174",
+    "text_sha256": "3bd41b031a4317f17071c27b4974b1f408e03216d2d80d6cc73fa655b61fc174",
+    "native_version": "arXiv:2212.09748v2", "published_at": null, "version_date": "2023-03-02",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、latent patch表示、Transformer扩散骨干与条件设计；未复现缩放实验",
+    "locator": "Diffusion Transformer architecture", "archive_policy": "第三方全文只在本地缓存，不随仓库分发"
+  },
+  {
+    "id": "visual-flow", "title": "Flow Matching for Generative Modeling",
+    "url": "https://arxiv.org/html/2210.02747v2",
+    "version": "text-sha256:d473b6e19de4d131a7da98058f02ae7fa40b09c217cf770e1040d58f5602dc59",
+    "text_sha256": "d473b6e19de4d131a7da98058f02ae7fa40b09c217cf770e1040d58f5602dc59",
+    "native_version": "arXiv:2210.02747v2", "published_at": null, "version_date": "2023-02-08",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "概率路径、条件向量场及§3.1–3.2方法；正文公式标注为固定线性路径教学表达",
+    "locator": "§3 Conditional probability paths and conditional flow matching",
+    "archive_policy": "第三方全文只在本地缓存，不随仓库分发"
+  },
+  {
+    "id": "visual-wan", "title": "Wan2.2：视频模型结构与条件工作流",
+    "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/1ea34ff48f87168174e12956e200b1d908b1c5ff/README.md",
+    "version": "text-sha256:f5580249d7e371974ea9e2ede5297f75b26e0bc1c173016a1e8219ca8e4299e4",
+    "text_sha256": "f5580249d7e371974ea9e2ede5297f75b26e0bc1c173016a1e8219ca8e4299e4",
+    "native_version": "1ea34ff48f87168174e12956e200b1d908b1c5ff", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "MoE噪声阶段分工、视频压缩及文/图条件任务；作为2025路线背景，未运行权重",
+    "locator": "Introduction; Model architecture; T2V/I2V workflows", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-vbench", "title": "VBench：视频评测任务与版本区分",
+    "url": "https://raw.githubusercontent.com/Vchitect/VBench/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/README.md",
+    "version": "text-sha256:c3c6334c00955ed8f5626b2933c329949e0a035dd54f0d1e2fba756683868225",
+    "text_sha256": "c3c6334c00955ed8f5626b2933c329949e0a035dd54f0d1e2fba756683868225",
+    "native_version": "fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "benchmark_document",
+    "reading_scope": "VBench、VBench++、VBench-2.0与图生/长视频/可信性范围；未运行基准",
+    "locator": "Benchmark versions; evaluation dimensions", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-diffusers-release", "title": "Diffusers v0.43.0：官方发布记录",
+    "url": "https://github.com/huggingface/diffusers/releases/tag/v0.43.0",
+    "version": "text-sha256:8f6d199c3dfa4932fb1f9d5283798fc01205e3dc451ac8af3c2222da44f3d991",
+    "text_sha256": "8f6d199c3dfa4932fb1f9d5283798fc01205e3dc451ac8af3c2222da44f3d991",
+    "native_version": "v0.43.0; 423ab90580b2847998591669b8326f47b6d14d8b",
+    "published_at": "2026-11-12", "checked_at": "2026-11-29", "status": "active", "kind": "release_note",
+    "reading_scope": "通过GitHub发布API核对稳定版、模块化生成/编辑/音视频管线说明；未运行推理",
+    "locator": "GitHub release API JSON; feature sections", "archive_policy": "发布元数据原始响应仅本地缓存"
+  },
+  {
+    "id": "visual-qwen21", "title": "Qwen-Image 2.1：条件图像与编辑管线",
+    "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/qwenimage21.md",
+    "version": "text-sha256:357eedd2e8171f9f2b75b629de9675f1ce461afb723f98eb81605190961b397c",
+    "text_sha256": "357eedd2e8171f9f2b75b629de9675f1ce461afb723f98eb81605190961b397c",
+    "native_version": "423ab90580b2847998591669b8326f47b6d14d8b", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "多模态编码、block-causal条件、参考顺序、guidance和sigma设置；未运行模型",
+    "locator": "Overview; Multiple condition images; Sampling sigmas", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-flux3", "title": "FLUX 3 Image Klein：模块化生成与参考图接口",
+    "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/flux3.md",
+    "version": "text-sha256:04b18f9caf0b9cf97e9b2567cce1748dc02d94f4c90999c00d35beb05eb1eaea",
+    "text_sha256": "04b18f9caf0b9cf97e9b2567cce1748dc02d94f4c90999c00d35beb05eb1eaea",
+    "native_version": "423ab90580b2847998591669b8326f47b6d14d8b", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "编码器、autoencoder、Transformer与单/多图条件接口；非模型质量排名，未运行",
+    "locator": "Overview; Modular pipeline; Reference conditioning", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-minimax-image", "title": "MiniMax-H3-Image：生成、编辑与提示增强",
+    "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/minimax_h3_image.md",
+    "version": "text-sha256:89f28c3fecd8dea8987ae710306b30efd45d4c1b9d9266953fced35909ccdb4a",
+    "text_sha256": "89f28c3fecd8dea8987ae710306b30efd45d4c1b9d9266953fced35909ccdb4a",
+    "native_version": "423ab90580b2847998591669b8326f47b6d14d8b", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "模块化组件、参考图、固定步数及独立提示增强流程；不执行文档中的远程代码",
+    "locator": "Pipeline; Prompt enhancement; Image size", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-pika-av", "title": "Pika H3 Flex：固定六步与音视频工作流",
+    "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/pika_h3_flex.md",
+    "version": "text-sha256:0fd547881af13458d1fdd74b93ee5539f100e3bd17aca116cf2f140072380b5f",
+    "text_sha256": "0fd547881af13458d1fdd74b93ee5539f100e3bd17aca116cf2f140072380b5f",
+    "native_version": "423ab90580b2847998591669b8326f47b6d14d8b", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "基础组件/LoRA、t2va/fl2va/ref2va、六步调度、重新加噪、双VAE与显存条件；未生成音视频",
+    "locator": "Overview; Loading; Sampling contract; Multimodal references", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-memory", "title": "Diffusers：显存与设备卸载的工程权衡",
+    "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/optimization/memory.md",
+    "version": "text-sha256:e24b527168be6546deb85d1df9a0a9e3db9c35bd28a3fa9e3eefc8a66bcc0a62",
+    "text_sha256": "e24b527168be6546deb85d1df9a0a9e3db9c35bd28a3fa9e3eefc8a66bcc0a62",
+    "native_version": "423ab90580b2847998591669b8326f47b6d14d8b", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "VAE切片/分块、CPU/模型/分组卸载、精度与注意力的条件及代价；未测GPU",
+    "locator": "VAE slicing and tiling; Offloading; Layerwise casting", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-schedulers", "title": "Diffusers：采样调度与checkpoint兼容性",
+    "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/using-diffusers/schedulers.md",
+    "version": "text-sha256:df216656031a6652951dc1e2b63ed1cab23259a638254c138d3aac3de9ea3ccf",
+    "text_sha256": "df216656031a6652951dc1e2b63ed1cab23259a638254c138d3aac3de9ea3ccf",
+    "native_version": "423ab90580b2847998591669b8326f47b6d14d8b", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "scheduler配置、from_config兼容性、FlowMatch与蒸馏管线约束；不作无条件参数推荐",
+    "locator": "Loading schedulers; compatibility notes", "archive_policy": "第三方正文仅本地缓存"
+  },
+  {
+    "id": "visual-rl-skills", "title": "Flow-GRPO后训练：按技能区分覆盖与成功概率",
+    "url": "https://arxiv.org/html/2611.33316v1",
+    "version": "text-sha256:b9d7d6bc813718af83e03673832d2850d82956ae25d2953a80b5de4af6aa655d",
+    "text_sha256": "b9d7d6bc813718af83e03673832d2850d82956ae25d2953a80b5de4af6aa655d",
+    "native_version": "arXiv:2611.33316v1", "published_at": "2026-11-24",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、技能拆分、共享种子与pass@k方法及限制；未复现checkpoint结果",
+    "locator": "Introduction; Skill-wise coverage and sharpening", "archive_policy": "论文全文仅本地缓存"
+  },
+  {
+    "id": "visual-bestofn", "title": "Best-of-N与图像RL：采样预算和实际选择器",
+    "url": "https://arxiv.org/html/2611.33232v1",
+    "version": "text-sha256:578b800ba723e726f8f6e87a2b3563665288f7bbae5ea0c26925a338d34e48b8",
+    "text_sha256": "578b800ba723e726f8f6e87a2b3563665288f7bbae5ea0c26925a338d34e48b8",
+    "native_version": "arXiv:2611.33232v1", "published_at": "2026-11-24",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、§3模型/提示/裁判、预算与oracle区别、§7限制；未复现或推广为统一排名",
+    "locator": "§3 Models, prompts and judges; §7 Discussion and limitations", "archive_policy": "论文全文仅本地缓存"
+  },
+  {
+    "id": "visual-seed", "title": "Reproducible by Seed? Not on GPUs：图像生成批次差异",
+    "url": "https://arxiv.org/html/2611.30545v1",
+    "version": "text-sha256:51b8461e9129512fc1cb35c7449622a9577bf077748426add6295de100f6f432",
+    "text_sha256": "51b8461e9129512fc1cb35c7449622a9577bf077748426add6295de100f6f432",
+    "native_version": "arXiv:2611.30545v1", "published_at": "2026-11-23",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、固定prompt/seed下的批次、精度和GPU比较及范围；未重跑数值实验",
+    "locator": "Abstract; Experimental design; Serving conditions", "archive_policy": "论文全文仅本地缓存"
+  },
+  {
+    "id": "visual-multishot", "title": "MSBench：脚本控制的多镜头文生视频",
+    "url": "https://arxiv.org/html/2611.29417v1",
+    "version": "text-sha256:9ce69f6c3695ba7ed2cdecbe8b9477470af6770ca1881af9df358ce86aaa082f",
+    "text_sha256": "9ce69f6c3695ba7ed2cdecbe8b9477470af6770ca1881af9df358ce86aaa082f",
+    "native_version": "arXiv:2611.29417v1", "published_at": "2026-11-22",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、Scene-Entity-Shot脚本、切点/转场/一致性评测方法；未运行14系统比较",
+    "locator": "Introduction; Script schema; Evaluation dimensions", "archive_policy": "论文全文仅本地缓存"
+  },
+  {
+    "id": "visual-physics", "title": "PhyRubric：文生视频的物理常识诊断",
+    "url": "https://arxiv.org/html/2611.13576v1",
+    "version": "text-sha256:9562ae464bebbdd27249ca9b4158fb293c5e58d56cf843303b00de5dcb6bca89",
+    "text_sha256": "9562ae464bebbdd27249ca9b4158fb293c5e58d56cf843303b00de5dcb6bca89",
+    "native_version": "arXiv:2611.13576v1", "published_at": "2026-11-10",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、§3预先定义的rubric、语义/物理/可评价性与裁判边界；未训练或运行评测器",
+    "locator": "§3 Caption-specific rubric; Semantic adherence and physical commonsense",
+    "archive_policy": "论文全文仅本地缓存"
+  },
+  {
     "id": "industry-autoware-design", "title": "Autoware：公开分层架构设计",
     "url": "https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/",
     "version": "text-sha256:3808fd0b5674745c4bf2443469ff13005dd5100e73169cdb8bcd3146aab858c6",

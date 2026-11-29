@@ -1,0 +1,15 @@
+{
+  "id": "visual-seed",
+  "title": "Reproducible by Seed? Not on GPUs：图像生成批次差异",
+  "url": "https://arxiv.org/html/2611.30545v1",
+  "version": "text-sha256:51b8461e9129512fc1cb35c7449622a9577bf077748426add6295de100f6f432",
+  "text_sha256": "51b8461e9129512fc1cb35c7449622a9577bf077748426add6295de100f6f432",
+  "native_version": "arXiv:2611.30545v1",
+  "published_at": "2026-11-23",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、固定prompt/seed下的批次、精度和GPU比较及范围；未重跑数值实验",
+  "locator": "Abstract; Experimental design; Serving conditions",
+  "archive_policy": "论文全文仅本地缓存"
+}

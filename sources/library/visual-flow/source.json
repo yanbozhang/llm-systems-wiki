@@ -1,0 +1,16 @@
+{
+  "id": "visual-flow",
+  "title": "Flow Matching for Generative Modeling",
+  "url": "https://arxiv.org/html/2210.02747v2",
+  "version": "text-sha256:d473b6e19de4d131a7da98058f02ae7fa40b09c217cf770e1040d58f5602dc59",
+  "text_sha256": "d473b6e19de4d131a7da98058f02ae7fa40b09c217cf770e1040d58f5602dc59",
+  "native_version": "arXiv:2210.02747v2",
+  "published_at": null,
+  "version_date": "2023-02-08",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "概率路径、条件向量场及§3.1–3.2方法；正文公式标注为固定线性路径教学表达",
+  "locator": "§3 Conditional probability paths and conditional flow matching",
+  "archive_policy": "第三方全文只在本地缓存，不随仓库分发"
+}

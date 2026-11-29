@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-physics",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "3dadbeee83e359285465fd22cbc3bb7fe240dd36a72ae50ec16fc0080a598658",
+      "bytes": 633735,
+      "cache_file": "sources/.local/objects/3dadbeee83e359285465fd22cbc3bb7fe240dd36a72ae50ec16fc0080a598658.bin",
+      "requested_url": "https://arxiv.org/html/2611.13576v1",
+      "resolved_url": "https://arxiv.org/html/2611.13576v1",
+      "retrieved_at": "2026-11-29T03:38:24.079575+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:9562ae464bebbdd27249ca9b4158fb293c5e58d56cf843303b00de5dcb6bca89",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:38:24.079575+00:00",
+    "status": "saved"
+  }
+}

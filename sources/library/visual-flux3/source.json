@@ -1,0 +1,15 @@
+{
+  "id": "visual-flux3",
+  "title": "FLUX 3 Image Klein：模块化生成与参考图接口",
+  "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/flux3.md",
+  "version": "text-sha256:04b18f9caf0b9cf97e9b2567cce1748dc02d94f4c90999c00d35beb05eb1eaea",
+  "text_sha256": "04b18f9caf0b9cf97e9b2567cce1748dc02d94f4c90999c00d35beb05eb1eaea",
+  "native_version": "423ab90580b2847998591669b8326f47b6d14d8b",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "编码器、autoencoder、Transformer与单/多图条件接口；非模型质量排名，未运行",
+  "locator": "Overview; Modular pipeline; Reference conditioning",
+  "archive_policy": "第三方正文仅本地缓存"
+}

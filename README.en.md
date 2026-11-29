@@ -16,9 +16,9 @@ An open engineering field guide that connects research papers, official document
 
 New: [Post-training guide: SFT, reinforcement learning and OPD](docs/后训练学习路线.md) · [Research and version notes](wiki/frontiers/训练研究进展.md). The guide content is in Chinese.
 
-**A separate industry axis:** [Autonomous driving](industries/autonomous-driving/README.md) · [Embodied intelligence](industries/embodied-intelligence/README.md) · [Industry progress](industries/README.md). These application directions link to the eight foundation modules without becoming extra foundation modules or inflating knowledge-unit counts. Articles remain in Chinese.
+**A separate industry axis:** [Autonomous driving](industries/autonomous-driving/README.md) · [Embodied intelligence](industries/embodied-intelligence/README.md) · [Image & video generation](industries/image-video-generation/README.md) · [Industry progress](industries/README.md). These three application directions link to the eight foundation modules without inflating foundation or knowledge-unit counts. Articles remain in Chinese.
 
-[![Industry directions: autonomous driving and embodied intelligence](assets/industry-preview.png)](industries/README.md)
+[![Industry directions: driving, embodied intelligence, and image/video generation](assets/industry-preview.png)](industries/README.md)
 
 The update adds [Recursive Self-Improvement (RSI)](wiki/modules/RSI.md), organizes [Harness](wiki/modules/Harness.md) around eight responsibilities, and separates [GraphRAG](wiki/topics/GraphRAG与LLMWiki.md) from [LLMwiki](wiki/topics/LLMwiki知识编纂与更新.md).
 
@@ -68,7 +68,7 @@ The new reading collection connects 14 ICML/ACL 2026 papers and 14 open-source p
 | [Knowledge and RAG](wiki/modules/知识库.md) | 5 / 15 | Retrieval, source versions, hybrid search, separate GraphRAG and LLMwiki topics |
 | [Applied agents](wiki/modules/业务Agent.md) | 12 / 36 | Task completion, GUI, coding, failure analysis, eight implementation case studies |
 | [Evaluation](wiki/modules/Benchmark.md) | 11 / 33 | Protocols, statistics, contamination, model/agent/RAG/multimodal tasks, judges, systems, safety |
-| [RSI](wiki/modules/RSI.md) | 4 / 12 | Improvement loops, memory and skills, system and improver evolution, evaluation and attribution |
+| [Recursive Self-Improvement (RSI)](wiki/modules/RSI.md) | 4 / 12 | 递归自我改进: improvement loops, memory and skills, system and improver evolution, evaluation and attribution |
 
 Choose a path: [foundations](wiki/paths/基础入门路径.md), [systems engineering](wiki/paths/系统工程路径.md), [agent development](wiki/paths/Agent开发路径.md), [evaluation](wiki/paths/Benchmark学习路径.md), [GUI agents](wiki/paths/GUI智能体实践路径.md), or [coding agents](wiki/paths/AI编程智能体实践路径.md). The [resource guide](docs/系统学习资源指南.md) connects courses, papers, source code, and exercises.
 

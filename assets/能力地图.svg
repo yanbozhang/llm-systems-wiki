@@ -71,7 +71,7 @@
 <rect x="572" y="882" width="512" height="226" rx="12" fill="#f6f8fc" stroke="#ccd6e3"/>
 <rect x="590" y="903" width="36" height="30" rx="7" fill="#e5edfa"/>
 <text x="608" y="925" text-anchor="middle" font-size="18" fill="#3158a0">08</text>
-<text x="638" y="926" font-size="25" font-weight="650">RSI</text>
+<text x="638" y="926" font-size="25" font-weight="650">递归自我改进（RSI）</text>
 <text x="592" y="1087" font-size="18" fill="#607286">4 主题 / 12 知识点 / 4 能力</text>
 <text x="592" y="964" font-size="19">理解 · 区分任务重试、跨任务改进与改进器更新</text>
 <text x="592" y="991" font-size="19">推导 · 计算准入条件、能力保留与同预算改进效率</text>

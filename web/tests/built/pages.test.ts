@@ -92,6 +92,38 @@ test("行业：首页与侧栏独立呈现，不污染底层模块数量", async
   }
 });
 
+test("RSI首页标题保留中文名称与缩写，不另展示英文全称，路由不变", async () => {
+  await page('index.html', doc => {
+    const card = get(doc, `.module-card[href="${base}/modules/rsi/"]`);
+    const heading = get(card, 'h3');
+    assert.equal(heading.textContent, '递归自我改进（RSI）');
+    assert.equal(heading.getAttribute('data-en'), 'Recursive Self-Improvement');
+    assert.equal(card.querySelector('.module-english'), null);
+    assert.ok(!card.textContent?.includes('Recursive Self-Improvement'));
+    assert.equal(doc.querySelectorAll('.module-card .module-english').length, rawModules.length - 1);
+    assert.equal(doc.querySelectorAll('.module-nav a').length, rawModules.length);
+  });
+});
+
+test("第三行业：视觉生成卡片、进展、图标与来源在构建后保持独立", async () => {
+  const identity = 'image-video-generation';
+  for (const filename of ['index.html', 'industries/index.html']) {
+    await page(filename, doc => {
+      const card = get(doc, `[data-industry-card="${identity}"]`);
+      assert.equal(get(card, 'h3').textContent, '图片/视频生成');
+      assert.equal(card.getAttribute('href'), `${base}/industries/${identity}/`);
+      assert.ok(card.querySelector('svg'));
+      assert.ok(get(doc, `[data-industry-nav="${identity}"]`).querySelector('svg'));
+    });
+  }
+  await page(`industries/${identity}/index.html`, doc => {
+    assert.ok(doc.querySelector(`img[src="${base}/industry-${identity}.svg"]`));
+    assert.equal(doc.querySelectorAll('[data-progress-card]').length, industryProgress.filter(entry => entry.industry === identity).length);
+    assert.equal(doc.querySelectorAll('.katex-error').length, 0);
+    assert.ok(get(doc, '.markdown').textContent?.includes('少步采样'));
+  });
+});
+
 test("行业：所有进展可跳到正文，来源与基础关联都有真实页面", async () => {
   for (const industry of industries) {
     await page(`industries/${industry.id}/index.html`, doc => {

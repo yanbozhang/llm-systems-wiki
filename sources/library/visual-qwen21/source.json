@@ -1,0 +1,15 @@
+{
+  "id": "visual-qwen21",
+  "title": "Qwen-Image 2.1：条件图像与编辑管线",
+  "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/qwenimage21.md",
+  "version": "text-sha256:357eedd2e8171f9f2b75b629de9675f1ce461afb723f98eb81605190961b397c",
+  "text_sha256": "357eedd2e8171f9f2b75b629de9675f1ce461afb723f98eb81605190961b397c",
+  "native_version": "423ab90580b2847998591669b8326f47b6d14d8b",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "多模态编码、block-causal条件、参考顺序、guidance和sigma设置；未运行模型",
+  "locator": "Overview; Multiple condition images; Sampling sigmas",
+  "archive_policy": "第三方正文仅本地缓存"
+}

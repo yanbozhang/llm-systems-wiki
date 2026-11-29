@@ -1,0 +1,15 @@
+{
+  "id": "visual-vbench",
+  "title": "VBench：视频评测任务与版本区分",
+  "url": "https://raw.githubusercontent.com/Vchitect/VBench/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/README.md",
+  "version": "text-sha256:c3c6334c00955ed8f5626b2933c329949e0a035dd54f0d1e2fba756683868225",
+  "text_sha256": "c3c6334c00955ed8f5626b2933c329949e0a035dd54f0d1e2fba756683868225",
+  "native_version": "fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "benchmark_document",
+  "reading_scope": "VBench、VBench++、VBench-2.0与图生/长视频/可信性范围；未运行基准",
+  "locator": "Benchmark versions; evaluation dimensions",
+  "archive_policy": "第三方正文仅本地缓存"
+}

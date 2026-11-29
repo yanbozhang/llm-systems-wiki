@@ -4,6 +4,8 @@
 
 `industries/directions.json`与`progress.json`管理行业方向和进展；正文位于`industries/<id>/README.md`。网页提供`/industries/`及方向详情，首页和侧栏与底层知识分区展示。方向关联基础主题，Reader提供反向行业入口；行业数量不计入`modules`、`topics`或`units`。
 
+当前包括自动驾驶、具身智能和图片/视频生成。图标由`IndustryIcon.astro`集中映射，未知方向回退到通用图标；架构副标题、阶段标签与反馈语义可在清单中明确配置。RSI中文名称来自模块清单，首页卡片不另展示英文全称；英文界面翻译沿用展示元数据，ID及路由保持`rsi`。
+
 `site-search-index.json`组合基础索引与显式`kind="industry"`的行业记录；`search-index.json`保留原基础索引，供原目录契约和微基准使用。客户端校验每种结果的ID与精确站内路由，基础目录只接受基础记录，损坏的组合索引可重试。
 
 运行`python scripts/industry_check.py`和`python scripts/render_industry_map.py --check`检查行业合同及图示；CI另执行原有结构、来源与网站检查。全部数字来自清单，源代码不读取本地内部参考或缓存作为网站内容。

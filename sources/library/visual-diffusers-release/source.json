@@ -1,0 +1,15 @@
+{
+  "id": "visual-diffusers-release",
+  "title": "Diffusers v0.43.0：官方发布记录",
+  "url": "https://github.com/huggingface/diffusers/releases/tag/v0.43.0",
+  "version": "text-sha256:8f6d199c3dfa4932fb1f9d5283798fc01205e3dc451ac8af3c2222da44f3d991",
+  "text_sha256": "8f6d199c3dfa4932fb1f9d5283798fc01205e3dc451ac8af3c2222da44f3d991",
+  "native_version": "v0.43.0; 423ab90580b2847998591669b8326f47b6d14d8b",
+  "published_at": "2026-11-12",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "release_note",
+  "reading_scope": "通过GitHub发布API核对稳定版、模块化生成/编辑/音视频管线说明；未运行推理",
+  "locator": "GitHub release API JSON; feature sections",
+  "archive_policy": "发布元数据原始响应仅本地缓存"
+}

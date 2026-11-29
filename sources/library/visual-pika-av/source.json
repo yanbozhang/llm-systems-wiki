@@ -1,0 +1,15 @@
+{
+  "id": "visual-pika-av",
+  "title": "Pika H3 Flex：固定六步与音视频工作流",
+  "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/pika_h3_flex.md",
+  "version": "text-sha256:0fd547881af13458d1fdd74b93ee5539f100e3bd17aca116cf2f140072380b5f",
+  "text_sha256": "0fd547881af13458d1fdd74b93ee5539f100e3bd17aca116cf2f140072380b5f",
+  "native_version": "423ab90580b2847998591669b8326f47b6d14d8b",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "基础组件/LoRA、t2va/fl2va/ref2va、六步调度、重新加噪、双VAE与显存条件；未生成音视频",
+  "locator": "Overview; Loading; Sampling contract; Multimodal references",
+  "archive_policy": "第三方正文仅本地缓存"
+}

@@ -4,6 +4,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
 }
+.industry-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
 .industry-section-note {
   color: var(--muted);
   line-height: 1.85;

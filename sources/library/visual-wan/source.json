@@ -1,0 +1,15 @@
+{
+  "id": "visual-wan",
+  "title": "Wan2.2：视频模型结构与条件工作流",
+  "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/1ea34ff48f87168174e12956e200b1d908b1c5ff/README.md",
+  "version": "text-sha256:f5580249d7e371974ea9e2ede5297f75b26e0bc1c173016a1e8219ca8e4299e4",
+  "text_sha256": "f5580249d7e371974ea9e2ede5297f75b26e0bc1c173016a1e8219ca8e4299e4",
+  "native_version": "1ea34ff48f87168174e12956e200b1d908b1c5ff",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "MoE噪声阶段分工、视频压缩及文/图条件任务；作为2025路线背景，未运行权重",
+  "locator": "Introduction; Model architecture; T2V/I2V workflows",
+  "archive_policy": "第三方正文仅本地缓存"
+}

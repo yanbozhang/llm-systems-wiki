@@ -1,0 +1,15 @@
+{
+  "id": "visual-multishot",
+  "title": "MSBench：脚本控制的多镜头文生视频",
+  "url": "https://arxiv.org/html/2611.29417v1",
+  "version": "text-sha256:9ce69f6c3695ba7ed2cdecbe8b9477470af6770ca1881af9df358ce86aaa082f",
+  "text_sha256": "9ce69f6c3695ba7ed2cdecbe8b9477470af6770ca1881af9df358ce86aaa082f",
+  "native_version": "arXiv:2611.29417v1",
+  "published_at": "2026-11-22",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、Scene-Entity-Shot脚本、切点/转场/一致性评测方法；未运行14系统比较",
+  "locator": "Introduction; Script schema; Evaluation dimensions",
+  "archive_policy": "论文全文仅本地缓存"
+}

@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-minimax-image",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "2e7f941f11e1fe8f2a7369bf6cd6a99342a21b9aacba629a07d67fc2ad254341",
+      "bytes": 5770,
+      "cache_file": "sources/.local/objects/2e7f941f11e1fe8f2a7369bf6cd6a99342a21b9aacba629a07d67fc2ad254341.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/minimax_h3_image.md",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/minimax_h3_image.md",
+      "retrieved_at": "2026-11-29T03:39:31.295271+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:89f28c3fecd8dea8987ae710306b30efd45d4c1b9d9266953fced35909ccdb4a",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:39:31.295271+00:00",
+    "status": "saved"
+  }
+}

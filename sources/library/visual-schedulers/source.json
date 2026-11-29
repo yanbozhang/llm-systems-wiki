@@ -1,0 +1,15 @@
+{
+  "id": "visual-schedulers",
+  "title": "Diffusers：采样调度与checkpoint兼容性",
+  "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/using-diffusers/schedulers.md",
+  "version": "text-sha256:df216656031a6652951dc1e2b63ed1cab23259a638254c138d3aac3de9ea3ccf",
+  "text_sha256": "df216656031a6652951dc1e2b63ed1cab23259a638254c138d3aac3de9ea3ccf",
+  "native_version": "423ab90580b2847998591669b8326f47b6d14d8b",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "scheduler配置、from_config兼容性、FlowMatch与蒸馏管线约束；不作无条件参数推荐",
+  "locator": "Loading schedulers; compatibility notes",
+  "archive_policy": "第三方正文仅本地缓存"
+}

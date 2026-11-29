@@ -1,0 +1,15 @@
+{
+  "id": "visual-rl-skills",
+  "title": "Flow-GRPO后训练：按技能区分覆盖与成功概率",
+  "url": "https://arxiv.org/html/2611.33316v1",
+  "version": "text-sha256:b9d7d6bc813718af83e03673832d2850d82956ae25d2953a80b5de4af6aa655d",
+  "text_sha256": "b9d7d6bc813718af83e03673832d2850d82956ae25d2953a80b5de4af6aa655d",
+  "native_version": "arXiv:2611.33316v1",
+  "published_at": "2026-11-24",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、技能拆分、共享种子与pass@k方法及限制；未复现checkpoint结果",
+  "locator": "Introduction; Skill-wise coverage and sharpening",
+  "archive_policy": "论文全文仅本地缓存"
+}

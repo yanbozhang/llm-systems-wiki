@@ -1,0 +1,12 @@
+---
+import { Car, Bot, Clapperboard, Compass } from 'lucide-astro';
+interface Props { id: string; size?: number }
+const { id, size = 24 } = Astro.props;
+const icons = {
+  'autonomous-driving': Car,
+  'embodied-intelligence': Bot,
+  'image-video-generation': Clapperboard,
+};
+const Icon = icons[id as keyof typeof icons] || Compass;
+---
+<Icon size={size}/>

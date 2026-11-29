@@ -44,7 +44,7 @@
   },
   {
     "id": "rsi",
-    "title": "RSI",
+    "title": "递归自我改进（RSI）",
     "weekday": 3,
     "rotation_group": "agent-systems",
     "page": "wiki/modules/RSI.md"

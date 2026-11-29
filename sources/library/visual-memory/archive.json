@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-memory",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "c5c71096df7cb926eb1c0d95edbbc994e52429919283fa0ccde7861ff3ac9329",
+      "bytes": 27912,
+      "cache_file": "sources/.local/objects/c5c71096df7cb926eb1c0d95edbbc994e52429919283fa0ccde7861ff3ac9329.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/optimization/memory.md",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/optimization/memory.md",
+      "retrieved_at": "2026-11-29T03:39:35.472565+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:e24b527168be6546deb85d1df9a0a9e3db9c35bd28a3fa9e3eefc8a66bcc0a62",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:39:35.472565+00:00",
+    "status": "saved"
+  }
+}
