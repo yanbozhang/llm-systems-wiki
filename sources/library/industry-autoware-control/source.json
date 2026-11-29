@@ -1,0 +1,15 @@
+{
+  "id": "industry-autoware-control",
+  "title": "Autoware：控制、命令仲裁与风险处置",
+  "url": "https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/components/control/",
+  "version": "text-sha256:d537678833af55f4f02a286da149eb608298e1bdca57963907bcd3cfb2761bca",
+  "text_sha256": "d537678833af55f4f02a286da149eb608298e1bdca57963907bcd3cfb2761bca",
+  "native_version": "Live control design snapshot 2026-11-29",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "轨迹跟踪、vehicle command gate、状态切换、MRM与可选检查器；未实车验证",
+  "locator": "Control Component; Capabilities and vehicle requirements",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

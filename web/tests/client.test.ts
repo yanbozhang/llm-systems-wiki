@@ -23,6 +23,41 @@ test("搜索：索引中可执行的结果链接不能进入页面", async (t) =
   assert.match(q('#search-results').textContent||'',/搜索暂时不可用/);
 });
 
+test("全站搜索：行业结果独立标注，基础目录不混入行业卡片", async t => {
+  const industry = {
+    kind: 'industry', id: 'industry-autonomous-driving', industry: 'autonomous-driving',
+    title: '自动驾驶', englishTitle: 'Autonomous driving', keywords: ['VLA'],
+    text: '车端闭环与安全证据', url: '/llm-systems-wiki/industries/autonomous-driving/',
+    description: '按行业场景阅读，不是底层模块',
+  };
+  await boot(t, { fetch: async () => response([...rows, industry]) });
+  click('[data-open-search]');
+  input('#global-search', '自动驾驶');
+  await flush();
+  assert.equal(q<HTMLAnchorElement>('.search-result').getAttribute('href'), industry.url);
+  assert.match(q('.search-result small').textContent || '', /行业方向/);
+  input('[data-catalog-search]', '自动驾驶');
+  await flush();
+  assert.deepEqual(visibleCards(), []);
+});
+
+test("全站搜索：行业非法URL触发失败，后续重试仍可恢复", async t => {
+  let attempts = 0;
+  const industry = {
+    kind: 'industry', id: 'industry-driving', industry: 'driving', title: '行业',
+    englishTitle: 'Industry', keywords: [], text: '', description: '',
+    url: 'https://example.org/steal',
+  };
+  await boot(t, { fetch: async () => response(++attempts === 1 ? [industry] : rows) });
+  click('[data-open-search]');
+  await flush();
+  assert.match(q('#search-results').textContent || '', /搜索暂时不可用/);
+  input('#global-search', 'needle');
+  await flush();
+  assert.equal(attempts, 2);
+  assert.equal(q('#search-results a strong').textContent, 'KV Cache 缓存');
+});
+
 test("目录：离线筛选仍遵循NFKC与全部关键词匹配", async (t) => {
   mount(t);
   bindCatalog(async()=>{throw new Error('offline');},()=>[]);
@@ -139,7 +174,7 @@ async function boot(t:TestContext,options:Options={}) {
 }
 
 test("搜索：点击打开聚焦并可由关闭按钮关闭", async (t) => {
-  const env=await boot(t); click('[data-open-search]'); await flush(); assert.equal(q<HTMLDialogElement>('#search-dialog').open,true); assert.equal(document.activeElement,q('#global-search')); assert.equal(env.requests[0],'/llm-systems-wiki/search-index.json'); click('[data-close-search]'); assert.equal(q<HTMLDialogElement>('#search-dialog').open,false);
+  const env=await boot(t); click('[data-open-search]'); await flush(); assert.equal(q<HTMLDialogElement>('#search-dialog').open,true); assert.equal(document.activeElement,q('#global-search')); assert.equal(env.requests[0],'/llm-systems-wiki/site-search-index.json'); click('[data-close-search]'); assert.equal(q<HTMLDialogElement>('#search-dialog').open,false);
 });
 
 test("搜索：CtrlK快捷键打开并阻止默认行为", async (t) => {

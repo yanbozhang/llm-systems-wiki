@@ -1,0 +1,15 @@
+{
+  "id": "industry-alpamayo-edge",
+  "title": "Alpamayo 2 Edge：固定版本模型卡",
+  "url": "https://huggingface.co/nvidia/Alpamayo2-Edge/raw/b92b6aa326bd3e2235db28f248ad5a30b5890e64/README.md",
+  "version": "text-sha256:ef3485d5ef0ed1bae9fbb3e2e44f35cb9314c4c6b76525c757dd476c898b774e",
+  "text_sha256": "ef3485d5ef0ed1bae9fbb3e2e44f35cb9314c4c6b76525c757dd476c898b774e",
+  "native_version": "b92b6aa326bd3e2235db28f248ad5a30b5890e64",
+  "published_at": "2026-11-10",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "model_card",
+  "reading_scope": "输入输出、细分参数、模型与代码许可、部署定位及硬件测量条件；未下载权重或复现性能",
+  "locator": "Model Overview; Architecture; Input/Output; Hardware; Evaluation",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

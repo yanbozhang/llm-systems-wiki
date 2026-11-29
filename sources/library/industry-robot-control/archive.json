@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-robot-control",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "7dc92343ef17de7f4e3b19bd35b7907df433a70ad8d8b585296af5c5f3cede0b",
+      "bytes": 115333,
+      "cache_file": "sources/.local/objects/7dc92343ef17de7f4e3b19bd35b7907df433a70ad8d8b585296af5c5f3cede0b.bin",
+      "requested_url": "https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html",
+      "resolved_url": "https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html",
+      "retrieved_at": "2026-11-29T02:45:14.352871+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:13fe0b27f84ed6c9a2d201137a278e83916e16ddf062c2ef5293323bb49716cb",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:45:14.352871+00:00",
+    "status": "saved"
+  }
+}

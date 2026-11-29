@@ -16,6 +16,10 @@ An open engineering field guide that connects research papers, official document
 
 New: [Post-training guide: SFT, reinforcement learning and OPD](docs/后训练学习路线.md) · [Research and version notes](wiki/frontiers/训练研究进展.md). The guide content is in Chinese.
 
+**A separate industry axis:** [Autonomous driving](industries/autonomous-driving/README.md) · [Embodied intelligence](industries/embodied-intelligence/README.md) · [Industry progress](industries/README.md). These application directions link to the eight foundation modules without becoming extra foundation modules or inflating knowledge-unit counts. Articles remain in Chinese.
+
+[![Industry directions: autonomous driving and embodied intelligence](assets/industry-preview.png)](industries/README.md)
+
 The update adds [Recursive Self-Improvement (RSI)](wiki/modules/RSI.md), organizes [Harness](wiki/modules/Harness.md) around eight responsibilities, and separates [GraphRAG](wiki/topics/GraphRAG与LLMWiki.md) from [LLMwiki](wiki/topics/LLMwiki知识编纂与更新.md).
 
 The website supports search, module filters, learning paths, article navigation, code highlighting, mathematical notation, diagrams, saved articles, light/dark themes, and Chinese/English navigation. **The knowledge articles are currently written in Chinese.** This English README and the translated interface do not imply that the full library has been translated.

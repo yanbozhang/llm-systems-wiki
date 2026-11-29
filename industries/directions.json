@@ -1,0 +1,58 @@
+[
+  {
+    "id": "autonomous-driving",
+    "title": "自动驾驶",
+    "english": "Autonomous driving",
+    "question": "从“模型会开车”到“系统能安全运行”，还差什么？",
+    "summary": "沿传感、预测、规划、控制和云端改进，分开看驾驶能力、运行边界与实际证据。",
+    "english_summary": "Connect sensing, prediction, planning, control, and learning. Separate model capability from operating scope and evidence.",
+    "page": "industries/autonomous-driving/README.md",
+    "as_of": "2026-11-29",
+    "color": "blue",
+    "scope": ["乘用车驾驶辅助", "限定运行条件的无人驾驶", "车端系统与云端研发"],
+    "questions": ["端到端是否意味着不再需要模块？", "VLA会解释就一定会正确驾驶吗？", "仿真成绩能否说明道路安全？"],
+    "topic_ids": ["transformer", "sft", "policy-optimization", "on-policy-distillation", "inference-frameworks", "agent-loop", "ingestion", "agent-evaluation", "benchmark-protocol", "benchmark-systems", "rsi-loop"],
+    "source_ids": ["industry-autoware-design", "industry-autoware-control", "industry-alpamayo-edge", "industry-alpamayo-super", "industry-drive-consistency", "industry-drive-monitor"],
+    "architecture": {
+      "title": "自动驾驶：车端执行与云端改进",
+      "entry": "任务、路线与运行边界（ODD）",
+      "stages": [
+        {"title": "传感与状态", "detail": "时间、坐标、可信度"},
+        {"title": "感知与预测", "detail": "对象、空间、多种未来"},
+        {"title": "决策与规划", "detail": "规则、交互、可行轨迹"},
+        {"title": "控制与执行", "detail": "跟踪、底盘、结果回读"}
+      ],
+      "guard": "运行安全与健康监控：检查、降级、可执行的风险处置",
+      "offline": "离线改进：日志与场景 → 数据/仿真 → 训练与验证 → 版本准入",
+      "note": "参考职责图，不代表某个产品部署；端到端可合并实现，但不能省略物理责任。"
+    }
+  },
+  {
+    "id": "embodied-intelligence",
+    "title": "具身智能",
+    "english": "Embodied intelligence",
+    "question": "从“看懂指令”到“真的完成动作”，怎样建立闭环？",
+    "summary": "沿本体、感知、记忆、动作和控制，理解VLA、世界模型、执行反馈与真机验证。",
+    "english_summary": "Follow embodiment, perception, memory, action, and control to understand VLA, world models, feedback, and robot evaluation.",
+    "page": "industries/embodied-intelligence/README.md",
+    "as_of": "2026-11-29",
+    "color": "green",
+    "scope": ["固定机械臂", "移动操作机器人", "人形与全身协同"],
+    "questions": ["具身智能为什么不等于人形机器人？", "VLA、世界模型和控制器各做什么？", "成功演示为什么不等于可部署能力？"],
+    "topic_ids": ["transformer", "sft", "policy-optimization", "on-policy-distillation", "inference-frameworks", "agent-loop", "context", "memory", "ingestion", "agent-evaluation", "benchmark-protocol", "rsi-loop"],
+    "source_ids": ["industry-helix02", "industry-helix25", "industry-gemini25", "industry-robot-memory", "industry-memory-not-truth", "industry-gr00t2", "industry-lerobot-data", "industry-robot-control", "industry-behavior"],
+    "architecture": {
+      "title": "具身智能：从任务到物理结果",
+      "entry": "任务与约束、本体能力、环境条件",
+      "stages": [
+        {"title": "感知与状态", "detail": "视觉、触觉、本体感知"},
+        {"title": "记忆与规划", "detail": "新鲜证据、技能前置"},
+        {"title": "动作策略", "detail": "VLA、动作块、约束"},
+        {"title": "控制与执行", "detail": "接触、平衡、实际结果"}
+      ],
+      "guard": "运行安全与恢复：碰撞/力约束、异常检查、停止与重新观察",
+      "offline": "离线学习：示范/执行经验 → 数据与仿真 → 适配/后训练 → 真机验证",
+      "note": "参考职责图；身体形态、动作接口与控制频率依系统而定，不代表通用机器人已实现。"
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "industry-helix25",
+  "title": "Figure Helix 2.5：跨家庭泛化报告",
+  "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+  "version": "text-sha256:3177cbed1a9300c9abcc1db73e4fd0ef04afe85f0662079e3759773bff4ef113",
+  "text_sha256": "3177cbed1a9300c9abcc1db73e4fd0ef04afe85f0662079e3759773bff4ef113",
+  "native_version": "2026-09-17 article; snapshot 2026-11-29",
+  "published_at": "2026-09-17",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "vendor_report",
+  "reading_scope": "三类行为、30家庭、预训练与任务适配条件；不将新场景等同全新任务，未独立审计",
+  "locator": "Key Results; Generalization problem; Evaluation",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

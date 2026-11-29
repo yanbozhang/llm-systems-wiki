@@ -1,0 +1,15 @@
+{
+  "id": "industry-memory-not-truth",
+  "title": "Memory Is Not Ground Truth：导航记忆的可修订性",
+  "url": "https://arxiv.org/html/2611.34915v1",
+  "version": "text-sha256:e2673c930b8b07f54cb665c7628175e8c0c24405c7701e0d7d74a7cfa968fbca",
+  "text_sha256": "e2673c930b8b07f54cb665c7628175e8c0c24405c7701e0d7d74a7cfa968fbca",
+  "native_version": "arXiv:2611.34915v1",
+  "published_at": "2026-11-25",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、记忆actionability、三个匹配决策上下文及局限；不宣称整任务成功收益",
+  "locator": "Introduction; evaluation; limitations",
+  "archive_policy": "论文全文仅本地缓存，不公开分发"
+}

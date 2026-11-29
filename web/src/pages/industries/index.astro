@@ -1,0 +1,28 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import IndustryCard from '../../components/IndustryCard.astro';
+import IndustryProgress from '../../components/IndustryProgress.astro';
+import { industries, modules, industryProgress } from '../../lib/content';
+import { sitePath } from '../../lib/navigation';
+---
+<SiteLayout title="行业方向" active="industries" section="行业方向" description="把自动驾驶与具身智能放回完整系统，连接底层知识、研究进展和可核验的证据。">
+  <div class="content-wrap inner-page">
+    <header class="page-intro industry-intro">
+      <div class="eyebrow"><span class="eyebrow-line"></span><span>INDUSTRY FIELD NOTES</span></div>
+      <h1 data-zh="从底层原理，走进真实行业。" data-en="From foundations to physical systems.">从底层原理，走进真实行业。</h1>
+      <p data-zh="先理解一个场景，再拆解系统。用明确的问题组织研究，把进展、适用条件和未解决问题放在一起。" data-en="Start with a concrete scenario, then unpack the system. Read each development alongside its assumptions and open questions.">先理解一个场景，再拆解系统。用明确的问题组织研究，把进展、适用条件和未解决问题放在一起。</p>
+      <div class="industry-counts"><span>{industries.length} <span data-zh="个行业方向" data-en="industry directions">个行业方向</span></span><span>{industryProgress.length} <span data-zh="条进展选读" data-en="research notes">条进展选读</span></span><span data-zh="不计入底层知识模块" data-en="Separate from foundation modules">不计入底层知识模块</span></div>
+    </header>
+    <nav class="dimension-switch" aria-label="内容维度">
+      <a href={sitePath('/library/')} data-zh={`底层知识 · ${modules.length}个模块`} data-en={`Foundations · ${modules.length} modules`}>底层知识 · {modules.length}个模块</a>
+      <a href={sitePath('/industries/')} aria-current="page" data-zh="行业方向" data-en="Industry directions">行业方向</a>
+      <a href="#industry-progress" data-zh="直接看进展" data-en="Read progress notes">直接看进展</a>
+    </nav>
+    <div class="industry-grid">{industries.map(industry => <IndustryCard industry={industry}/>)}</div>
+    <section class="industry-bridge">
+      <div><span class="section-kicker">TWO AXES, SHARED FOUNDATIONS</span><h2 data-zh="不新增第九、第十个知识模块" data-en="Two axes, not two more foundation modules">不新增第九、第十个知识模块</h2><p>模型、训练、推理、Harness等属于可跨行业复用的基础。自动驾驶、具身智能按应用场景组织；一个行业会引用多个基础模块，一个基础主题也能被多个行业复用。自动驾驶在广义概念上涉及具身交互，但本库为阅读与证据管理划定不同场景范围，不宣称两者在学术上互斥。</p><a class="inline-link" href={sitePath('/行业方向地图.svg')} target="_blank" rel="noopener noreferrer">查看双维度地图 ↗</a></div>
+      <img src={sitePath('/行业方向地图.svg')} alt="底层知识与行业方向独立分类，通过基础主题引用建立多对多关联" loading="lazy"/>
+    </section>
+    <IndustryProgress/>
+  </div>
+</SiteLayout>

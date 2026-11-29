@@ -1,0 +1,15 @@
+{
+  "id": "industry-alpamayo-super",
+  "title": "Alpamayo 2 Super：固定版本模型卡",
+  "url": "https://huggingface.co/nvidia/Alpamayo2-Super/raw/00554695e729a6ff0b6281fd2c81b18d06e33dbe/README.md",
+  "version": "text-sha256:ef492e164031027f5cd8fdac0503c9f7b31de2a79bb1099a37a4c8ba7012cabc",
+  "text_sha256": "ef492e164031027f5cd8fdac0503c9f7b31de2a79bb1099a37a4c8ba7012cabc",
+  "native_version": "00554695e729a6ff0b6281fd2c81b18d06e33dbe",
+  "published_at": "2026-08-04",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "model_card",
+  "reading_scope": "任务定位、输入输出、H100内存配置、开环/闭环评测口径；未复现",
+  "locator": "Model Version; Evaluation; Memory requirements",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

@@ -109,10 +109,30 @@ def markdown_literal(text):
     return re.sub(r'([\\`*_{}\[\]()#+\-.!|<>~&])', r'\\\1', str(text))
 
 
+def source_industry_usage(root):
+    direction_path = inside(root, "industries/directions.json")
+    if not direction_path.is_file():
+        return {}
+    directions = read_json(direction_path)
+    by_id = {direction["id"]: direction for direction in directions}
+    usage = {}
+    for direction in directions:
+        for identity in direction.get("source_ids", []):
+            usage.setdefault(identity, set()).add(direction["id"])
+    progress_path = inside(root, "industries/progress.json")
+    if progress_path.is_file():
+        for entry in read_json(progress_path):
+            for identity in entry.get("source_ids", []):
+                usage.setdefault(identity, set()).add(entry["industry"])
+    return {identity: [by_id[direction] for direction in sorted(linked) if direction in by_id]
+            for identity, linked in usage.items()}
+
+
 def materialize(root):
     root = Path(root).resolve()
     sources = load_sources(root)
     usage = source_usage(root)
+    industry_usage = source_industry_usage(root)
     # Validate all destinations before creating directories.
     destinations = {s['id']: inside(root, f"sources/library/{s['id']}") for s in sources}
     index = []
@@ -126,10 +146,13 @@ def materialize(root):
             write_json(archive_path, {'source_id': sid, 'status': 'not_requested', 'captures': []})
         archive = read_json(archive_path)
         linked = usage.get(sid, [])
+        industry_links = industry_usage.get(sid, [])
         record = {'id': sid, 'title': source['title'], 'path': f'sources/library/{sid}/README.md',
                   'topic_ids': [t['id'] for t in linked],
                   'module_ids': sorted({t['module'] for t in linked}),
                   'archive_status': archive.get('status', 'not_requested')}
+        if industry_links:
+            record["industry_ids"] = [industry["id"] for industry in industry_links]
         index.append(record)
         state = {'saved': '已有来源快照的保存记录；取得时间见档案，新克隆需重新下载本地缓存',
                  'failed': '本轮未取得原文，保留原站入口',
@@ -137,7 +160,11 @@ def materialize(root):
         lines = [f"# {source['title']}", '', f"来源ID：`{sid}`", '',
                  f"[打开原始来源](<{source['url']}>) · [原始登记信息](source.json) · [保存记录](archive.json)", '',
                  '## 这份资料用在哪里', '']
-        lines += [f"- [{t['title']}](../../../{t['page']})" for t in linked] or ['尚未绑定基础主题；可能是课程入口或待编纂来源。']
+        lines += [f"- [{t['title']}](../../../{t['page']})" for t in linked] or ['尚未直接绑定基础主题；行业引用与基础知识引用分开记录。' if industry_links else '尚未绑定基础主题；可能是课程入口或待编纂来源。']
+        if industry_links:
+            lines += ["", "## 行业方向中的使用", ""]
+            lines += [f"- [{industry['title']}](../../../{industry['page']})" for industry in industry_links]
+            lines += ["", "这些是行业资料引用，不改变底层知识模块分类，也不代表相关系统已被本库独立复现。"]
         lines += ['', '## 阅读与版本', '',
                   f"- 实际登记的读取范围：{markdown_literal(source.get('reading_scope', '未登记'))}",
                   f"- 原生版本：`{source.get('native_version') or '未登记'}`",
@@ -307,9 +334,13 @@ def check_library(root, local=False):
                 or {r.get('id') for r in index} != source_ids):
             errors.append('来源索引与清单不一致')
         else:
+            industry_usage = source_industry_usage(root)
             for record in index:
                 if record.get('path') != f"sources/library/{record['id']}/README.md":
                     errors.append(f"{record['id']}: 索引路径无效")
+                expected_industries = [industry["id"] for industry in industry_usage.get(record["id"], [])]
+                if record.get("industry_ids", []) != expected_industries:
+                    errors.append(f"{record['id']}: 行业来源关联与权威清单不一致")
         topics = read_json(root / 'knowledge/topics.json')
         topic_ids = {t['id'] for t in topics}
         units = read_json(root / 'knowledge/units.json')

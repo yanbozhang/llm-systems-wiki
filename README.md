@@ -16,6 +16,10 @@
 
 后训练新入口：[从SFT、强化学习到OPD的学习路线](docs/后训练学习路线.md) · [版本与研究进展](wiki/frontiers/训练研究进展.md)。
 
+**新增独立行业维度：** [自动驾驶](industries/autonomous-driving/README.md) · [具身智能](industries/embodied-intelligence/README.md) · [行业方向与进展](industries/README.md)。行业按应用场景组织，关联底层知识；不把八个底层模块改成十个，不重复计算主题或知识点。
+
+[![独立行业入口：自动驾驶与具身智能，分别连接系统长文、进展证据和底层知识](assets/industry-preview.png)](industries/README.md)
+
 本轮新增 [RSI](wiki/modules/RSI.md)，按八个职责模块重组 [Harness](wiki/modules/Harness.md)，并将 [GraphRAG](wiki/topics/GraphRAG与LLMWiki.md) 与 [LLMwiki](wiki/topics/LLMwiki知识编纂与更新.md) 分为独立主题。
 
 [开始学习](docs/大模型持续学习知识库.md) · [全部知识点](docs/知识点索引.md) · [能力地图](docs/能力地图.md) · [Agent 方案导读](docs/Agent开源方案导读.md) · [版本变化](CHANGELOG.md)

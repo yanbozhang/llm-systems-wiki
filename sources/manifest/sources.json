@@ -1,5 +1,155 @@
 [
   {
+    "id": "industry-autoware-design", "title": "Autoware：公开分层架构设计",
+    "url": "https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/",
+    "version": "text-sha256:3808fd0b5674745c4bf2443469ff13005dd5100e73169cdb8bcd3146aab858c6",
+    "text_sha256": "3808fd0b5674745c4bf2443469ff13005dd5100e73169cdb8bcd3146aab858c6",
+    "native_version": "Architecture 1.0; live documentation snapshot 2026-11-29", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "架构职责、数据流、1.0与2.0关系及配置边界；未运行Autoware或实车",
+    "locator": "Introduction; High-level architecture design", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-autoware-control", "title": "Autoware：控制、命令仲裁与风险处置",
+    "url": "https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/components/control/",
+    "version": "text-sha256:d537678833af55f4f02a286da149eb608298e1bdca57963907bcd3cfb2761bca",
+    "text_sha256": "d537678833af55f4f02a286da149eb608298e1bdca57963907bcd3cfb2761bca",
+    "native_version": "Live control design snapshot 2026-11-29", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "轨迹跟踪、vehicle command gate、状态切换、MRM与可选检查器；未实车验证",
+    "locator": "Control Component; Capabilities and vehicle requirements", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-alpamayo-edge", "title": "Alpamayo 2 Edge：固定版本模型卡",
+    "url": "https://huggingface.co/nvidia/Alpamayo2-Edge/raw/b92b6aa326bd3e2235db28f248ad5a30b5890e64/README.md",
+    "version": "text-sha256:ef3485d5ef0ed1bae9fbb3e2e44f35cb9314c4c6b76525c757dd476c898b774e",
+    "text_sha256": "ef3485d5ef0ed1bae9fbb3e2e44f35cb9314c4c6b76525c757dd476c898b774e",
+    "native_version": "b92b6aa326bd3e2235db28f248ad5a30b5890e64", "published_at": "2026-11-10",
+    "checked_at": "2026-11-29", "status": "active", "kind": "model_card",
+    "reading_scope": "输入输出、细分参数、模型与代码许可、部署定位及硬件测量条件；未下载权重或复现性能",
+    "locator": "Model Overview; Architecture; Input/Output; Hardware; Evaluation", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-alpamayo-super", "title": "Alpamayo 2 Super：固定版本模型卡",
+    "url": "https://huggingface.co/nvidia/Alpamayo2-Super/raw/00554695e729a6ff0b6281fd2c81b18d06e33dbe/README.md",
+    "version": "text-sha256:ef492e164031027f5cd8fdac0503c9f7b31de2a79bb1099a37a4c8ba7012cabc",
+    "text_sha256": "ef492e164031027f5cd8fdac0503c9f7b31de2a79bb1099a37a4c8ba7012cabc",
+    "native_version": "00554695e729a6ff0b6281fd2c81b18d06e33dbe", "published_at": "2026-08-04",
+    "checked_at": "2026-11-29", "status": "active", "kind": "model_card",
+    "reading_scope": "任务定位、输入输出、H100内存配置、开环/闭环评测口径；未复现",
+    "locator": "Model Version; Evaluation; Memory requirements", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-drive-consistency", "title": "KITScenes LongTail：推理与动作一致性",
+    "url": "https://arxiv.org/html/2603.23607v3",
+    "version": "text-sha256:4a1d2cdad0547288593aa173224ab6ea18e5b8279d6c598870578b48bdceef8a",
+    "text_sha256": "4a1d2cdad0547288593aa173224ab6ea18e5b8279d6c598870578b48bdceef8a",
+    "native_version": "arXiv:2603.23607v3", "published_at": null, "version_date": "2026-08-28",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、推理/动作一致性与指标说明、§3.1开环非反应式限制；未逐表复核或复现",
+    "locator": "Abstract; Evaluation; §3.1 Limitations", "archive_policy": "论文全文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-drive-monitor", "title": "Auditing Latent-Space Monitors for Autonomous Driving",
+    "url": "https://arxiv.org/html/2609.30557v1",
+    "version": "text-sha256:200af5986b166e5de785c3d3d03333ced9f8a9f5bb62c7c371e4ffab499514d6",
+    "text_sha256": "200af5986b166e5de785c3d3d03333ced9f8a9f5bb62c7c371e4ffab499514d6",
+    "native_version": "arXiv:2609.30557v1", "published_at": "2026-09-24",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、输入/输出基线与latent增量比较、模型和错误定义边界；未复现",
+    "locator": "Abstract; Introduction; evaluation scope", "archive_policy": "论文全文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-helix02", "title": "Figure Helix 02：全身协同公开说明",
+    "url": "https://www.figure.ai/news/helix-02",
+    "version": "text-sha256:2d8b2b573180cb487bb1efbef4dc65b368e5266279d58d0289082091c80bcbc3",
+    "text_sha256": "2d8b2b573180cb487bb1efbef4dc65b368e5266279d58d0289082091c80bcbc3",
+    "native_version": "2026-01-27 article; snapshot 2026-11-29", "published_at": "2026-01-27",
+    "checked_at": "2026-11-29", "status": "active", "kind": "vendor_report",
+    "reading_scope": "全身任务、S2/S1/S0职责、控制与数据描述；厂商报告，未独立复现",
+    "locator": "Helix 02 architecture; System 0", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-helix25", "title": "Figure Helix 2.5：跨家庭泛化报告",
+    "url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+    "version": "text-sha256:3177cbed1a9300c9abcc1db73e4fd0ef04afe85f0662079e3759773bff4ef113",
+    "text_sha256": "3177cbed1a9300c9abcc1db73e4fd0ef04afe85f0662079e3759773bff4ef113",
+    "native_version": "2026-09-17 article; snapshot 2026-11-29", "published_at": "2026-09-17",
+    "checked_at": "2026-11-29", "status": "active", "kind": "vendor_report",
+    "reading_scope": "三类行为、30家庭、预训练与任务适配条件；不将新场景等同全新任务，未独立审计",
+    "locator": "Key Results; Generalization problem; Evaluation", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-gemini25", "title": "Gemini Robotics 2.5：原始发布与试点说明",
+    "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+    "version": "text-sha256:a60eae1247ca59bf146bbece1d37906c18ab675e6641ea81653b56a7f46b40af",
+    "text_sha256": "a60eae1247ca59bf146bbece1d37906c18ab675e6641ea81653b56a7f46b40af",
+    "native_version": "2026-11-10 release article", "published_at": "2026-11-10",
+    "checked_at": "2026-11-29", "status": "active", "kind": "vendor_report",
+    "reading_scope": "技能、灵巧操作、产线概念验证与安全评测说明；厂商报告未独立复现",
+    "locator": "Dexterity; Reliability; Proof of concept; Safety", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-robot-memory", "title": "RoboMME：长时程机器人记忆评测",
+    "url": "https://arxiv.org/html/2603.04639v3",
+    "version": "text-sha256:b251118d1fd5af24dc113794ff0a8e229ec693d3949547800966920b299e5d21",
+    "text_sha256": "b251118d1fd5af24dc113794ff0a8e229ec693d3949547800966920b299e5d21",
+    "native_version": "arXiv:2603.04639v3", "published_at": null, "version_date": "2026-05-26",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、记忆分类、表示与评测任务相关部分；未复现全部模型比较",
+    "locator": "Abstract; benchmark taxonomy; memory representations", "archive_policy": "论文全文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-memory-not-truth", "title": "Memory Is Not Ground Truth：导航记忆的可修订性",
+    "url": "https://arxiv.org/html/2611.34915v1",
+    "version": "text-sha256:e2673c930b8b07f54cb665c7628175e8c0c24405c7701e0d7d74a7cfa968fbca",
+    "text_sha256": "e2673c930b8b07f54cb665c7628175e8c0c24405c7701e0d7d74a7cfa968fbca",
+    "native_version": "arXiv:2611.34915v1", "published_at": "2026-11-25",
+    "checked_at": "2026-11-29", "status": "active", "kind": "paper",
+    "reading_scope": "摘要、记忆actionability、三个匹配决策上下文及局限；不宣称整任务成功收益",
+    "locator": "Introduction; evaluation; limitations", "archive_policy": "论文全文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-gr00t2", "title": "GR00T 2：世界动作模型项目说明",
+    "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+    "version": "text-sha256:24b1400b3d49792bf479f2f58ea79cd9aedff057fa97b9142155de5d1a016ae3",
+    "text_sha256": "24b1400b3d49792bf479f2f58ea79cd9aedff057fa97b9142155de5d1a016ae3",
+    "native_version": "November 2026 project page; snapshot 2026-11-29", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "vendor_report",
+    "reading_scope": "WAM架构、未来与动作联合预测、本体及适配范围；页面标注12月提供代码，未运行代码",
+    "locator": "Introducing GR00T 2; Architecture; Code availability", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-lerobot-data", "title": "LeRobotDataset v3：轨迹与数据契约",
+    "url": "https://huggingface.co/docs/lerobot/en/lerobot-dataset-v3",
+    "version": "text-sha256:962090b6ba8a4eb9745f8d4c4c1fe6bb690ba70da344f9699650d4ad7895c80f",
+    "text_sha256": "962090b6ba8a4eb9745f8d4c4c1fe6bb690ba70da344f9699650d4ad7895c80f",
+    "native_version": "LeRobotDataset v3; documentation snapshot 2026-11-29", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "Parquet/视频/元数据、episode边界、时间与数据字段；未运行机器人数据管线",
+    "locator": "Format v3; Directory layout; Metadata", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-robot-control", "title": "ros2_control：控制管理与运行约束",
+    "url": "https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html",
+    "version": "text-sha256:13fe0b27f84ed6c9a2d201137a278e83916e16ddf062c2ef5293323bb49716cb",
+    "text_sha256": "13fe0b27f84ed6c9a2d201137a278e83916e16ddf062c2ef5293323bb49716cb",
+    "native_version": "Rolling controller manager documentation snapshot 2026-11-29", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "official_document",
+    "reading_scope": "控制更新、确定性、硬件接口、错误处理及fallback相关部分；未部署真实控制系统",
+    "locator": "Determinism; Update rate; Hardware interfaces; Error handling", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
+    "id": "industry-behavior", "title": "BEHAVIOR 2026：官方评测协议",
+    "url": "https://behavior.stanford.edu/challenge/evaluation.html",
+    "version": "text-sha256:c34c1be2e4e7e9bff8ac4a24e886c7cbab82430cb18ef5e42f1e2c5b11dbfc1e",
+    "text_sha256": "c34c1be2e4e7e9bff8ac4a24e886c7cbab82430cb18ef5e42f1e2c5b11dbfc1e",
+    "native_version": "2026 challenge; evaluator v3.9.3 per documentation; snapshot 2026-11-29", "published_at": null,
+    "checked_at": "2026-11-29", "status": "active", "kind": "benchmark_document",
+    "reading_scope": "观察权限、训练/评测信息隔离、评测版本及实例设置；未提交或运行基准",
+    "locator": "Challenge Track; Allowed policy inputs; Running evaluations", "archive_policy": "第三方正文仅本地缓存，不公开分发"
+  },
+  {
     "id": "pt26-trl119-release", "title": "TRL v1.19.0 发布说明",
     "url": "https://github.com/huggingface/trl/releases/tag/v1.19.0",
     "version": "text-sha256:2e632d1e897b094dc64f1305017bd4e16254f0032e2a85551b44791d51926e7d",

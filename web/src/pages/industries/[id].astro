@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Reader from '../../components/Reader.astro';
+import IndustryProgress from '../../components/IndustryProgress.astro';
+import { industries, topics, modules } from '../../lib/content';
+import { sitePath } from '../../lib/navigation';
+export function getStaticPaths() {
+  return industries.map(industry => ({ params: { id: industry.id }, props: { industry } }));
+}
+const { industry } = Astro.props;
+const related = topics.filter(topic => industry.topic_ids.includes(topic.id));
+const foundations = modules.filter(module => related.some(topic => topic.module === module.id));
+---
+<SiteLayout title={industry.title} description={industry.summary} active={`industry-${industry.id}`} section={`行业方向 / ${industry.title}`}>
+  <div class="industry-reader">
+    <nav class="dimension-switch industry-breadcrumb" aria-label="行业阅读导航">
+      <a href={sitePath('/industries/')} data-zh="← 行业方向" data-en="← Industry directions">← 行业方向</a>
+      <a href="#industry-progress" data-zh="进展与证据" data-en="Progress and evidence">进展与证据</a>
+      <a href="#industry-foundations" data-zh="关联底层知识" data-en="Related foundations">关联底层知识</a>
+    </nav>
+    <Reader title={industry.title} file={industry.page} kicker={`INDUSTRY / ${industry.english.toUpperCase()}`} description={industry.question}>
+      <div class="industry-reader-evidence">
+        <IndustryProgress industryId={industry.id}/>
+        <section class="industry-foundations" id="industry-foundations">
+          <span class="section-kicker">FOLLOW THE CONNECTIONS</span>
+          <h2 data-zh="回到底层：按问题补基础" data-en="Explore the underlying ideas">回到底层：按问题补基础</h2>
+          <p>以下为学习关联，不表示基础主题已经实现完整行业系统；不重复计算为新的知识点。</p>
+          {foundations.map(module => <div class="industry-foundation-group"><h3><a href={sitePath(`/modules/${module.id}/`)}>{module.title}</a></h3><div class="guide-topic-links">{related.filter(topic => topic.module === module.id).map(topic => <a href={sitePath(`/read/${topic.id}/`)} data-industry-foundation={topic.id}>{topic.title} ↗</a>)}</div></div>)}
+        </section>
+      </div>
+    </Reader>
+  </div>
+</SiteLayout>

@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-drive-consistency",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "5271c40d97619590f4167c750f2aa4b6413285052c4d1b017c2f0d1c1559746a",
+      "bytes": 680774,
+      "cache_file": "sources/.local/objects/5271c40d97619590f4167c750f2aa4b6413285052c4d1b017c2f0d1c1559746a.bin",
+      "requested_url": "https://arxiv.org/html/2603.23607v3",
+      "resolved_url": "https://arxiv.org/html/2603.23607v3",
+      "retrieved_at": "2026-11-29T02:43:02.306542+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:4a1d2cdad0547288593aa173224ab6ea18e5b8279d6c598870578b48bdceef8a",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:43:02.306542+00:00",
+    "status": "saved"
+  }
+}

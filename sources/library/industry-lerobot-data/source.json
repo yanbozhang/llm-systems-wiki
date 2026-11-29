@@ -1,0 +1,15 @@
+{
+  "id": "industry-lerobot-data",
+  "title": "LeRobotDataset v3：轨迹与数据契约",
+  "url": "https://huggingface.co/docs/lerobot/en/lerobot-dataset-v3",
+  "version": "text-sha256:962090b6ba8a4eb9745f8d4c4c1fe6bb690ba70da344f9699650d4ad7895c80f",
+  "text_sha256": "962090b6ba8a4eb9745f8d4c4c1fe6bb690ba70da344f9699650d4ad7895c80f",
+  "native_version": "LeRobotDataset v3; documentation snapshot 2026-11-29",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "Parquet/视频/元数据、episode边界、时间与数据字段；未运行机器人数据管线",
+  "locator": "Format v3; Directory layout; Metadata",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

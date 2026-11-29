@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-helix25",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "4b87ba9c2087311bf6ad00830ae8bf8e5941a3da7ed712ae51b197404c84473f",
+      "bytes": 86404,
+      "cache_file": "sources/.local/objects/4b87ba9c2087311bf6ad00830ae8bf8e5941a3da7ed712ae51b197404c84473f.bin",
+      "requested_url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+      "resolved_url": "https://www.figure.ai/news/helix-2-5-zero-shot-30-home-generalization",
+      "retrieved_at": "2026-11-29T02:45:04.105339+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:3177cbed1a9300c9abcc1db73e4fd0ef04afe85f0662079e3759773bff4ef113",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:45:04.105339+00:00",
+    "status": "saved"
+  }
+}

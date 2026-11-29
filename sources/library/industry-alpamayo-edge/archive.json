@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-alpamayo-edge",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "924b0eaa92963db4f0fde84d14d4d6da7c3405a34ddd838285a8b13a50f2defa",
+      "bytes": 12213,
+      "cache_file": "sources/.local/objects/924b0eaa92963db4f0fde84d14d4d6da7c3405a34ddd838285a8b13a50f2defa.bin",
+      "requested_url": "https://huggingface.co/nvidia/Alpamayo2-Edge/raw/b92b6aa326bd3e2235db28f248ad5a30b5890e64/README.md",
+      "resolved_url": "https://huggingface.co/nvidia/Alpamayo2-Edge/raw/b92b6aa326bd3e2235db28f248ad5a30b5890e64/README.md",
+      "retrieved_at": "2026-11-29T02:50:27.374450+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:ef3485d5ef0ed1bae9fbb3e2e44f35cb9314c4c6b76525c757dd476c898b774e",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:50:27.374450+00:00",
+    "status": "saved"
+  }
+}

@@ -337,6 +337,16 @@ def inventory(root=ROOT):
     for name in ("知识地图", "能力地图"):
         for suffix in ("", "预览"):
             lines.append(f"| [{name}{suffix}.svg](../assets/{name}{suffix}.svg) | [knowledge 清单](../knowledge/README.md) | [render_maps.py](../scripts/render_maps.py) |")
+    industry_path = root / "industries/directions.json"
+    if industry_path.is_file():
+        lines.extend([
+            "", "## 独立行业维度图", "",
+            "行业图不改变底层模块数量；唯一内容源为行业清单，布局由独立脚本生成。", "",
+            "| 展示文件 | 内容源 | 生成 |", "| --- | --- | --- |",
+            "| [行业方向地图](../assets/行业方向地图.svg) | [行业清单](../industries/directions.json)与知识模块 | [render_industry_map.py](../scripts/render_industry_map.py) |",
+        ])
+        for industry in json.loads(industry_path.read_text()):
+            lines.append(f'| [{industry["title"]}参考架构](../assets/industry-{industry["id"]}.svg) | [行业清单](../industries/directions.json)；[引用正文](../{industry["page"]}) | [render_industry_map.py](../scripts/render_industry_map.py) |')
     lines.extend([
         "", "## 逐页权威源", "",
         "| Markdown 页面 | 图数 |", "| --- | ---: |",

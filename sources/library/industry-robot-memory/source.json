@@ -1,0 +1,16 @@
+{
+  "id": "industry-robot-memory",
+  "title": "RoboMME：长时程机器人记忆评测",
+  "url": "https://arxiv.org/html/2603.04639v3",
+  "version": "text-sha256:b251118d1fd5af24dc113794ff0a8e229ec693d3949547800966920b299e5d21",
+  "text_sha256": "b251118d1fd5af24dc113794ff0a8e229ec693d3949547800966920b299e5d21",
+  "native_version": "arXiv:2603.04639v3",
+  "published_at": null,
+  "version_date": "2026-05-26",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、记忆分类、表示与评测任务相关部分；未复现全部模型比较",
+  "locator": "Abstract; benchmark taxonomy; memory representations",
+  "archive_policy": "论文全文仅本地缓存，不公开分发"
+}

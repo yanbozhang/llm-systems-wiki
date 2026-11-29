@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-robot-memory",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "86a709dd7bbf773dc5530f0253936e5c0c60a93a14cfbc19fb87c1c4ecf5a7c5",
+      "bytes": 1050561,
+      "cache_file": "sources/.local/objects/86a709dd7bbf773dc5530f0253936e5c0c60a93a14cfbc19fb87c1c4ecf5a7c5.bin",
+      "requested_url": "https://arxiv.org/html/2603.04639v3",
+      "resolved_url": "https://arxiv.org/html/2603.04639v3",
+      "retrieved_at": "2026-11-29T02:45:08.575738+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:b251118d1fd5af24dc113794ff0a8e229ec693d3949547800966920b299e5d21",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:45:08.575738+00:00",
+    "status": "saved"
+  }
+}
