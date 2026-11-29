@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-book-distillation",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "db12625ae9fba3b62831535c4a64900ad64e27c1c37e89aed462e7cc3c27d1cb",
+      "bytes": 50019,
+      "cache_file": "sources/.local/objects/db12625ae9fba3b62831535c4a64900ad64e27c1c37e89aed462e7cc3c27d1cb.bin",
+      "requested_url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/12-synthetic-data.md",
+      "resolved_url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/12-synthetic-data.md",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:27:04+00:00",
+      "declared_source_version": "text-sha256:251002439176c8b692a8d5cbfe990910094d9a89b71d526d3c849be4a8dc347b",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:27:04+00:00",
+    "status": "saved"
+  }
+}

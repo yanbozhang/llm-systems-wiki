@@ -1,0 +1,16 @@
+{
+  "id": "pt26-care-opd",
+  "title": "CARE-OPD：Collect for Coverage, Replay with Evidence",
+  "url": "https://arxiv.org/html/2611.34756v1",
+  "version": "text-sha256:08e49ced34b36d2d0fd99b0973ab627dd5e9663782e6757fcc9059bb275d2989",
+  "text_sha256": "08e49ced34b36d2d0fd99b0973ab627dd5e9663782e6757fcc9059bb275d2989",
+  "native_version": "arXiv:2611.34756v1",
+  "published_at": "2026-11-25",
+  "version_date": "2026-11-25",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§1–4方法、主结果与成本，Appendix B–D模型/硬件/冷启动限制；未复现",
+  "locator": "§3–4; Tables 1–2; Appendix B–D",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

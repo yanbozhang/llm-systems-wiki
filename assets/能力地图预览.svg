@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960" role="img" aria-labelledby="title description">
-<title id="title">8模块能力地图</title><desc id="description">50个主题 · 150个知识点 · 32项分层能力；模块为学习分类，不表示严格执行顺序。预览每模块首项，完整地图保留全部条目。</desc>
+<title id="title">8模块能力地图</title><desc id="description">53个主题 · 159个知识点 · 32项分层能力；模块为学习分类，不表示严格执行顺序。预览每模块首项，完整地图保留全部条目。</desc>
 <rect width="1120" height="960" rx="16" fill="#ffffff"/>
 <g font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183654">
 <text x="36" y="36" font-size="15" letter-spacing="3" fill="#607286">LLM SYSTEMS / LEARNING ATLAS</text>
 <text x="36" y="77" font-size="32" font-weight="700">8模块能力地图</text>
-<text x="36" y="109" font-size="19" fill="#607286">50个主题 · 150个知识点 · 32项分层能力</text>
+<text x="36" y="109" font-size="19" fill="#607286">53个主题 · 159个知识点 · 32项分层能力</text>
 <rect x="36" y="138" width="512" height="176" rx="12" fill="#f6f8fc" stroke="#ccd6e3"/>
 <rect x="54" y="159" width="36" height="30" rx="7" fill="#e5edfa"/>
 <text x="72" y="181" text-anchor="middle" font-size="18" fill="#3158a0">01</text>
@@ -15,8 +15,8 @@
 <rect x="590" y="159" width="36" height="30" rx="7" fill="#e5edfa"/>
 <text x="608" y="181" text-anchor="middle" font-size="18" fill="#3158a0">02</text>
 <text x="638" y="182" font-size="25" font-weight="650">训练</text>
-<text x="592" y="293" font-size="18" fill="#607286">4 主题 / 12 知识点 / 4 能力</text>
-<text x="592" y="220" font-size="19">理解 · 区分预训练、SFT、偏好与策略优化</text>
+<text x="592" y="293" font-size="18" fill="#607286">7 主题 / 21 知识点 / 4 能力</text>
+<text x="592" y="220" font-size="19">理解 · 区分SFT、偏好、RL与OPD的信息来源</text>
 <rect x="36" y="336" width="512" height="176" rx="12" fill="#f6f8fc" stroke="#ccd6e3"/>
 <rect x="54" y="357" width="36" height="30" rx="7" fill="#e5edfa"/>
 <text x="72" y="379" text-anchor="middle" font-size="18" fill="#3158a0">03</text>

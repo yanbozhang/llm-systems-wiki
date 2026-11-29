@@ -2,13 +2,22 @@
 id: preference
 module: training
 status: published
-page_version: 3
-last_checked: 2026-10-24
+page_version: 4
+last_checked: 2026-11-28
 depth: worked
 practice_status: designed
-claim_ids: [claim-preference-v1, claim-preference-kl-mapping-v1, claim-preference-dpo-gradient-v1, claim-preference-sequence-ratio-v1]
+claim_ids: [claim-preference-v1, claim-preference-kl-mapping-v1, claim-preference-dpo-gradient-v1, claim-preference-sequence-ratio-v1, claim-preference-posttraining-2026]
 ---
 # 偏好学习与DPO
+
+**一句话：已有一对“更喜欢/不喜欢”的回答时，让策略相对参考模型更偏向被选中的回答。** DPO减少了标准离线训练环节中显式奖励模型和在线rollout的需求，但没有消除偏好数据、参考分布与泛化问题。
+
+| 路线 | 训练时主要需要什么 | 更值得先核验什么 |
+| --- | --- | --- |
+| SFT | 示范答案 | 标签是否正确、覆盖是否足够 |
+| 标准离线DPO | 同提示的偏好对与参考策略 | 标签标准、长度捷径、参考和mask |
+| 在线RLHF/RLVR | 新rollout与可用反馈 | 奖励可靠性、探索与系统成本 |
+| OPD | 学生rollout与教师分布 | 前缀覆盖、teacher质量、词表对齐 |
 
 DPO 用同一提示下的偏好回答与非偏好回答，优化当前策略相对参考策略的概率比。它把一类 KL 正则奖励优化改写成偏好似然，不需要在标准训练步骤中另训并在线查询独立奖励模型；这不表示没有偏好模型假设，也不表示偏好标签自动等同事实真值。[DPO 原论文第3至4节](https://arxiv.org/html/2305.18290v3#S4)
 
@@ -25,6 +34,25 @@ DPO 用同一提示下的偏好回答与非偏好回答，优化当前策略相�
 需要条件概率、对数、KL 散度与链式法则。记提示为 x，偏好回答为 $y_w$ ，非偏好回答为 $y_l$ ； $\pi_\theta$ 是当前模型， $\pi_{ref}$ 是参考策略， $\beta\gt 0$ 控制 KL 正则的尺度。本文先用有限回答空间推导，再连接语言模型的 token 序列；数值例子没有真正优化模型参数。
 
 ## 基本机制
+
+### 偏好对的数据合同
+
+同一prompt下的chosen/rejected应在同一评价标准下可比：更准确、更遵守约束、更安全，还是更符合风格？“两个都错，但一个更流畅”的偏好对不会神奇地教会模型正确解题。
+
+先审计重复prompt、回答长度差、裁判提示、平局处理、错误标注及训练/验证泄漏。对模型裁判产生的标签，保存裁判版本与提示模板；不要把模型同意率当成人类偏好或事实准确率。
+
+### 标准DPO与最新实现的边界
+
+下方固定源码定位来自 `1117c3b9…`，保留用于逐公式对照。截至2026-11-28另核对了TRL v1.19.0：标准 `sigmoid` 仍只是多种目标之一，支持不同噪声、长度与锚定设计。**换一个loss开关不等于复现整篇算法论文**，还需确认reference、数据采样、归约和超参数。
+
+| 变化轴 | 代表方向 | 不应混淆 |
+| --- | --- | --- |
+| 偏好噪声 | robust DPO、UDPO | 标签平滑不是任意噪声下的正确性保证 |
+| 长度与分数尺度 | 按长度归一、显式margin | 序列概率和平均token概率是不同目标 |
+| 概率锚 | 显式reference、reference-free方法 | 没有独立ref对象不一定没有reference分布 |
+| 数据更新 | 离线DPO、在线偏好优化 | 重新生成回答与固定偏好对不是同一数据条件 |
+
+2026年UDPO研究在特定偏好噪声模型下的修正，v1.19.0暴露 `loss_type="udpo"`。噪声假设及参数区间是使用前提，不能把“unbiased”扩展为对所有人群冲突、系统性偏见或裁判错误都无偏。[UDPO v2](https://arxiv.org/html/2607.03248v2) · [固定版本DPO文档](https://github.com/huggingface/trl/blob/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/dpo_trainer.md)
 
 标准离线 DPO 输入是 `(prompt,chosen,rejected)`。需先冻结参考模型身份和预处理，把同一个回答在当前/参考模型下的对数概率相减，再将两个回答的相对量相减。该版本 TRL 的标准分支使用 `f_divergence_type="reverse_kl"` 和 `loss_type="sigmoid"`；同一个 Trainer 还支持许多不同目标，不能从类名推断训练一定在执行原始 DPO。[TRL 相对log比值及标准sigmoid分支](https://github.com/huggingface/trl/blob/1117c3b9c1632ee9814c30f6c9fc884b792a54e5/trl/trainer/dpo_trainer.py#L1401-L1447) [TRL DPO目标类型说明](https://github.com/huggingface/trl/blob/1117c3b9c1632ee9814c30f6c9fc884b792a54e5/docs/source/dpo_trainer.md)
 
@@ -185,7 +213,11 @@ flowchart LR
 
 ## 实践任务
 
-交付二回答解析最优表、margin/loss/偏导表与不同长度的log比值表。再设计四类偏好对：正确性、格式、长短、两者皆错，分别说明标签教的是什么；训练与独立评测需分开。本组未运行示例，测试交由主 agent 常驻 UT；模型偏好优化保持已设计。
+交付二回答解析最优表、margin/loss/偏导表与不同长度的log比值表。再设计四类偏好对：正确性、格式、长短、两者皆错，分别说明标签教的是什么；训练与独立评测需分开。标准库函数有单元测试，真实模型偏好优化保持已设计。
+
+**自测。** DPO loss下降，chosen的绝对概率一定上升吗？不一定，目标比较的是相对reference的两回答margin。把回答log概率求和改成均值会怎样？改变长度权重与目标，不只是数值“更稳定”。同一裁判生成训练偏好并评估最终模型有什么风险？共享偏差，必须另加独立审计。
+
+**后续任务。** 先完成[奖励与验证器审计](奖励建模与可验证反馈.md)，再比较DPO和RLVR。使用相同的初始化、保留测试和预算；不要让某条路线额外看到测试答案。
 
 ## 掌握标准
 

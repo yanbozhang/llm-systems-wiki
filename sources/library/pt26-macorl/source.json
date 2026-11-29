@@ -1,0 +1,16 @@
+{
+  "id": "pt26-macorl",
+  "title": "Maco-RL：Mixed-Task Reinforcement Learning",
+  "url": "https://arxiv.org/html/2611.34703v1",
+  "version": "text-sha256:d306e276c4bf5742fbcddbb44bc055de17395b1477a0915a2d919fc5c9ea3a75",
+  "text_sha256": "d306e276c4bf5742fbcddbb44bc055de17395b1477a0915a2d919fc5c9ea3a75",
+  "native_version": "arXiv:2611.34703v1",
+  "published_at": "2026-11-25",
+  "version_date": "2026-11-25",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、§3配额调度与Tri-Buffer Sampling、§4相关评测口径；未复现",
+  "locator": "§3–4; Figure 1 caption",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-drgrpo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "e52872f771e9af9c05b5d9aa945f1c7531210d9d9e96673dfb36e460a3b6cbe9",
+      "bytes": 363567,
+      "cache_file": "sources/.local/objects/e52872f771e9af9c05b5d9aa945f1c7531210d9d9e96673dfb36e460a3b6cbe9.bin",
+      "requested_url": "https://arxiv.org/html/2503.20783",
+      "resolved_url": "https://arxiv.org/html/2503.20783",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:28:48+00:00",
+      "declared_source_version": "text-sha256:7dee67053d28ec9a8ddfaa1db7f93574c750832b5cd3c90d277fad927510b150",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:28:48+00:00",
+    "status": "saved"
+  }
+}

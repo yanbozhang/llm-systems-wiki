@@ -1,0 +1,16 @@
+{
+  "id": "pt26-retention",
+  "title": "Tune for Retention, Not Just Gain: SFT Forgets Far Less than You Think",
+  "url": "https://arxiv.org/html/2611.34579v1",
+  "version": "text-sha256:86059b5a82731ed10d96986bfb00482f7b71c78c72898979845776680ce4310c",
+  "text_sha256": "86059b5a82731ed10d96986bfb00482f7b71c78c72898979845776680ce4310c",
+  "native_version": "arXiv:2611.34579v1",
+  "published_at": "2026-11-25",
+  "version_date": "2026-11-25",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§1、§4–7及附录相关协议；核对ToolUse选择/报告共用97样本局限；未复现",
+  "locator": "§4–7; Appendix A–B",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

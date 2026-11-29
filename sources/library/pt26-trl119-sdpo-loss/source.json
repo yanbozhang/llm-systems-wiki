@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-sdpo-loss",
+  "title": "TRL v1.19.0：SDPO局部损失",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/experimental/sdpo/loss_utils.py",
+  "version": "text-sha256:721f17dcff4a23c4bfe104847b84b8cf69f8ca895dcd66593fb0948ec68f868d",
+  "text_sha256": "721f17dcff4a23c4bfe104847b84b8cf69f8ca895dcd66593fb0948ec68f868d",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "source_code",
+  "reading_scope": "完整阅读分布距离、top-k尾桶、采样token停止梯度和重要性裁剪函数",
+  "locator": "compute_divergence; compute_topk_self_distillation_loss; compute_sampled_token_self_distillation_loss",
+  "archive_policy": "源码仅本地缓存；未在本轮核对再分发许可"
+}

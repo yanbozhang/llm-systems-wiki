@@ -1,5 +1,671 @@
 [
   {
+    "id": "pt26-trl119-release",
+    "title": "TRL v1.19.0 发布说明",
+    "path": "sources/library/pt26-trl119-release/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-sft",
+    "title": "TRL v1.19.0：SFT文档",
+    "path": "sources/library/pt26-trl119-sft/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-sft-code",
+    "title": "TRL v1.19.0：SFT标签与模板实现",
+    "path": "sources/library/pt26-trl119-sft-code/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-grpo",
+    "title": "TRL v1.19.0：GRPO文档",
+    "path": "sources/library/pt26-trl119-grpo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-grpo-config",
+    "title": "TRL v1.19.0：GRPO配置契约",
+    "path": "sources/library/pt26-trl119-grpo-config/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-dpo",
+    "title": "TRL v1.19.0：DPO文档",
+    "path": "sources/library/pt26-trl119-dpo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-distillation",
+    "title": "TRL v1.19.0：DistillationTrainer",
+    "path": "sources/library/pt26-trl119-distillation/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-distillation-code",
+    "title": "TRL v1.19.0：分块蒸馏实现",
+    "path": "sources/library/pt26-trl119-distillation-code/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-sdpo-loss",
+    "title": "TRL v1.19.0：SDPO局部损失",
+    "path": "sources/library/pt26-trl119-sdpo-loss/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-asyncgrpo",
+    "title": "TRL v1.19.0：AsyncGRPO",
+    "path": "sources/library/pt26-trl119-asyncgrpo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-trl119-asyncdistillation",
+    "title": "TRL v1.19.0：AsyncDistillation",
+    "path": "sources/library/pt26-trl119-asyncdistillation/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-book-sft",
+    "title": "RLHF Book：Instruction Tuning",
+    "path": "sources/library/pt26-book-sft/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-book-reward",
+    "title": "RLHF Book：Reward Modeling",
+    "path": "sources/library/pt26-book-reward/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-book-distillation",
+    "title": "RLHF Book：Synthetic Data & Distillation",
+    "path": "sources/library/pt26-book-distillation/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-book-evaluation",
+    "title": "RLHF Book：Evaluation",
+    "path": "sources/library/pt26-book-evaluation/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-gkd",
+    "title": "GKD：从学生自生成前缀学习",
+    "path": "sources/library/pt26-gkd/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-opd-blog",
+    "title": "Thinking Machines：On-Policy Distillation",
+    "path": "sources/library/pt26-opd-blog/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-sdpo",
+    "title": "SDPO：Reinforcement Learning via Self-Distillation",
+    "path": "sources/library/pt26-sdpo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-sdft",
+    "title": "SDFT：Self-Distillation Enables Continual Learning",
+    "path": "sources/library/pt26-sdft/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-mopd",
+    "title": "MOPD：Multi-Teacher On-Policy Distillation",
+    "path": "sources/library/pt26-mopd/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-care-opd",
+    "title": "CARE-OPD：Collect for Coverage, Replay with Evidence",
+    "path": "sources/library/pt26-care-opd/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-effort",
+    "title": "Reasoning Effort：On-Policy Distillation or Reinforcement Learning?",
+    "path": "sources/library/pt26-effort/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-retention",
+    "title": "Tune for Retention, Not Just Gain: SFT Forgets Far Less than You Think",
+    "path": "sources/library/pt26-retention/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-macorl",
+    "title": "Maco-RL：Mixed-Task Reinforcement Learning",
+    "path": "sources/library/pt26-macorl/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-mismatch",
+    "title": "On the Origin and Evolution of Training-Inference Mismatch in LLM RL",
+    "path": "sources/library/pt26-mismatch/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-sql-reward",
+    "title": "Single-Database Rewards Are Hackable",
+    "path": "sources/library/pt26-sql-reward/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-gdpo",
+    "title": "GDPO：Group reward-Decoupled Normalization Policy Optimization",
+    "path": "sources/library/pt26-gdpo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-luspo",
+    "title": "LUSPO：Length-Unbiased Sequence Policy Optimization",
+    "path": "sources/library/pt26-luspo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-vespo",
+    "title": "VESPO：Variational Sequence-Level Soft Policy Optimization",
+    "path": "sources/library/pt26-vespo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-udpo",
+    "title": "Unbiased Alignment for Large Language Models with Noisy Preferences",
+    "path": "sources/library/pt26-udpo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-dapo",
+    "title": "DAPO：An Open-Source LLM Reinforcement Learning System at Scale",
+    "path": "sources/library/pt26-dapo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-drgrpo",
+    "title": "Understanding R1-Zero-Like Training：Dr. GRPO",
+    "path": "sources/library/pt26-drgrpo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-gspo",
+    "title": "Group Sequence Policy Optimization",
+    "path": "sources/library/pt26-gspo/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-dft",
+    "title": "Dynamic Fine-Tuning：SFT的奖励重解释",
+    "path": "sources/library/pt26-dft/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-r1",
+    "title": "DeepSeek-R1：推理强化学习与蒸馏配方",
+    "path": "sources/library/pt26-r1/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-rewardbench",
+    "title": "RewardBench：奖励模型分层评估",
+    "path": "sources/library/pt26-rewardbench/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
+    "id": "pt26-processreward",
+    "title": "Let's Verify Step by Step",
+    "path": "sources/library/pt26-processreward/README.md",
+    "topic_ids": [
+      "on-policy-distillation",
+      "policy-optimization",
+      "posttraining-systems",
+      "preference",
+      "pretraining",
+      "reward-modeling",
+      "sft"
+    ],
+    "module_ids": [
+      "training"
+    ],
+    "archive_status": "saved"
+  },
+  {
     "id": "wiki-pattern",
     "title": "Karpathy 的 LLM Wiki 模式",
     "path": "sources/library/wiki-pattern/README.md",
@@ -115,6 +781,7 @@
     "topic_ids": [
       "policy-optimization",
       "preference",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -3654,9 +4321,12 @@
     "title": "Reinforcement Learning with Verifiable Rewards: GRPO’s Loss, Dynamics, and Success Amplification",
     "path": "sources/library/2026-paper-training-grpo/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -3669,9 +4339,12 @@
     "title": "Rethinking Sample Polarity in Reinforcement Learning with Verifiable Rewards",
     "path": "sources/library/2026-paper-training-polarity/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -3684,9 +4357,12 @@
     "title": "Rethinking Sample Polarity in Reinforcement Learning with Verifiable Rewards：会议论文正文",
     "path": "sources/library/2026-full-training-polarity/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -4532,9 +5208,12 @@
     "title": "huggingface/trl：固定提交项目说明",
     "path": "sources/library/2026-repo-training-trl/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -4547,9 +5226,12 @@
     "title": "huggingface/trl：v1.16.0发布说明",
     "path": "sources/library/2026-release-training-trl/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -4562,9 +5244,12 @@
     "title": "volcengine/verl：固定提交项目说明",
     "path": "sources/library/2026-repo-training-verl/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -4577,9 +5262,12 @@
     "title": "volcengine/verl：v0.9.1发布说明",
     "path": "sources/library/2026-release-training-verl/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [
@@ -4592,9 +5280,12 @@
     "title": "volcengine/verl：verl/trainer/ppo/core_algos.py",
     "path": "sources/library/2026-code-training-verl/README.md",
     "topic_ids": [
+      "on-policy-distillation",
       "policy-optimization",
+      "posttraining-systems",
       "preference",
       "pretraining",
+      "reward-modeling",
       "sft"
     ],
     "module_ids": [

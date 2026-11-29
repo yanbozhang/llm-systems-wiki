@@ -1,0 +1,16 @@
+{
+  "id": "pt26-luspo",
+  "title": "LUSPO：Length-Unbiased Sequence Policy Optimization",
+  "url": "https://arxiv.org/html/2602.05261v1",
+  "version": "text-sha256:68297b98f4093bf20d0ee3a803ee54a3e16fd395e0f27b79c549d20a379c8d75",
+  "text_sha256": "68297b98f4093bf20d0ee3a803ee54a3e16fd395e0f27b79c549d20a379c8d75",
+  "native_version": "arXiv:2602.05261v1",
+  "published_at": null,
+  "version_date": "2026-02-05",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、序列长度偏差与目标定义相关章节；未复现",
+  "locator": "Method; length normalization",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

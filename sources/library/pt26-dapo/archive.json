@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-dapo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "9ff01d5839f64b7fe16ebce861b7bc82618fd1790d1f7a4c174f9cacbaf74689",
+      "bytes": 223336,
+      "cache_file": "sources/.local/objects/9ff01d5839f64b7fe16ebce861b7bc82618fd1790d1f7a4c174f9cacbaf74689.bin",
+      "requested_url": "https://arxiv.org/html/2503.14476",
+      "resolved_url": "https://arxiv.org/html/2503.14476",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:28:48+00:00",
+      "declared_source_version": "text-sha256:18722488ff21cf662c44db3e2b4d5d883dfacbf1e1df907680cf6ef72533e139",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:28:48+00:00",
+    "status": "saved"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-rewardbench",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "64b60e7f70639d27e90c90123b2bf49da98e022a51062699d2351ca104c6eee5",
+      "bytes": 850073,
+      "cache_file": "sources/.local/objects/64b60e7f70639d27e90c90123b2bf49da98e022a51062699d2351ca104c6eee5.bin",
+      "requested_url": "https://arxiv.org/html/2403.13787",
+      "resolved_url": "https://arxiv.org/html/2403.13787",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:35:29+00:00",
+      "declared_source_version": "text-sha256:eded61d4505920308080fda4c030d794bdd16f3dff3578c574920a0107b00cbd",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:35:29+00:00",
+    "status": "saved"
+  }
+}

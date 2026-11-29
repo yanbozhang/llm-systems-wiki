@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-sft",
+  "title": "TRL v1.19.0：SFT文档",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/sft_trainer.md",
+  "version": "text-sha256:0b81df4100c67463531684d1b27c055230b89bd93c5f6092eacadc27143948f9",
+  "text_sha256": "0b81df4100c67463531684d1b27c055230b89bd93c5f6092eacadc27143948f9",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "标签、assistant/completion监督、EOS、packing及DFT入口；未运行训练器",
+  "locator": "Computing the loss; Training on assistant messages only; Packing",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

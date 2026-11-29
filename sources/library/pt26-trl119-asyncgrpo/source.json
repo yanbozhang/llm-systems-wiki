@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-asyncgrpo",
+  "title": "TRL v1.19.0：AsyncGRPO",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/async_grpo_trainer.md",
+  "version": "text-sha256:b02b471e5b31f0d0ee717ca7414e8b05a8679b30c5e51c57bc5b18f050642ef6",
+  "text_sha256": "b02b471e5b31f0d0ee717ca7414e8b05a8679b30c5e51c57bc5b18f050642ef6",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "异步队列、staleness、processed_logprobs、top-k/top-p与计量；未部署集群",
+  "locator": "Concurrency; Staleness; Sampling distribution",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pt26-processreward",
+  "title": "Let's Verify Step by Step",
+  "url": "https://arxiv.org/html/2305.20050v1",
+  "version": "text-sha256:96804b76155d4044aaae09c21095866d854eee800ddef71a329e3a09e71de297",
+  "text_sha256": "96804b76155d4044aaae09c21095866d854eee800ddef71a329e3a09e71de297",
+  "native_version": "arXiv:2305.20050v1",
+  "published_at": null,
+  "version_date": "2023-05-31",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "v1摘要、过程/结果监督和评价条件相关段落；未复现",
+  "locator": "Process and outcome supervision",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

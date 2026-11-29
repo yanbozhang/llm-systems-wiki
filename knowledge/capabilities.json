@@ -265,13 +265,15 @@
     "id": "training-understand",
     "module": "training",
     "level": "understand",
-    "outcome": "区分预训练、SFT、偏好与策略优化",
-    "deliverable": "四类训练目标对照表与同一短序列的监督位置图。",
+    "outcome": "区分SFT、偏好、RL与OPD的信息来源",
+    "deliverable": "训练目标、前缀来源、反馈类型与监督位置对照表。",
     "topic_ids": [
       "pretraining",
       "sft",
       "preference",
-      "policy-optimization"
+      "policy-optimization",
+      "reward-modeling",
+      "on-policy-distillation"
     ],
     "status": "learning_target",
     "evidence_required": true,
@@ -279,22 +281,27 @@
       "pretraining-target-shift",
       "sft-label-mask",
       "preference-kl-mapping",
-      "policy-optimization-advantages"
+      "policy-optimization-advantages",
+      "reward-pairwise",
+      "opd-prefix"
     ],
     "learning_actions": [
-      "为预训练、SFT、DPO和GRPO各画一条数据到学习信号的路径。",
+      "为预训练、SFT、DPO、RLVR和OPD分别画出数据与反馈路径，区分谁生成前缀。",
       "说明每条路径使用的标签、参考策略、奖励及忽略位置。"
     ],
     "acceptance": [
       "下一token目标只错位一次，SFT监督由适用mask交集确定。",
       "DPO的参考分布须覆盖候选；GRPO组内基线不是外部标准答案。",
-      "奖励缺失与零奖励分别记录，不把外部文档积累叫权重训练。"
+      "奖励缺失与零奖励分别记录，不把外部文档积累叫权重训练。",
+      "能说明偏好分数不是正确率，回复on-policy不自动意味着历史on-policy。"
     ],
     "example_paths": [
       "examples/training/pretraining.py",
       "examples/training/sft.py",
       "examples/training/preference.py",
-      "examples/training/policy-optimization.py"
+      "examples/training/policy-optimization.py",
+      "examples/training/reward-modeling.py",
+      "examples/training/distillation.py"
     ],
     "example_functions": [
       {
@@ -316,7 +323,9 @@
         "unit_id": "policy-optimization-advantages",
         "path": "examples/training/policy-optimization.py",
         "function": "group_advantages"
-      }
+      },
+      {"unit_id": "reward-pairwise", "path": "examples/training/reward-modeling.py", "function": "pairwise_reward_loss"},
+      {"unit_id": "opd-prefix", "path": "examples/training/distillation.py", "function": "prefix_objective"}
     ],
     "learning_paths": [
       "wiki/paths/基础入门路径.md",
@@ -338,7 +347,9 @@
       {
         "unit_id": "policy-optimization-advantages",
         "scope": "同提示outcome奖励，示例ddof可选且缺失用None"
-      }
+      },
+      {"unit_id": "reward-pairwise", "scope": "同提示偏好模型，不声称绝对分数校准"},
+      {"unit_id": "opd-prefix", "scope": "固定有限前缀分布，不对生成过程求导"}
     ],
     "evidence_scope": "已编纂的标准库教学示例与实践设计；真实模型、设备及生产环境实验未执行，学习者达成状态需独立证据。"
   },
@@ -346,13 +357,15 @@
     "id": "training-derive",
     "module": "training",
     "level": "derive",
-    "outcome": "计算损失、低秩参数与相对优势",
-    "deliverable": "损失分母、低秩参数梯度、偏好margin与变长归约计算表。",
+    "outcome": "计算低秩梯度、组优势与蒸馏KL",
+    "deliverable": "监督分母、LoRA/DPO梯度、多奖励归一化与KL有限差分对照。",
     "topic_ids": [
       "pretraining",
       "sft",
       "preference",
-      "policy-optimization"
+      "policy-optimization",
+      "reward-modeling",
+      "on-policy-distillation"
     ],
     "status": "learning_target",
     "evidence_required": true,
@@ -360,22 +373,28 @@
       "pretraining-loss-denominator",
       "sft-lora-gradient",
       "preference-dpo-gradient",
-      "policy-optimization-kl-reduction"
+      "policy-optimization-kl-reduction",
+      "reward-normalization",
+      "opd-divergence"
     ],
     "learning_actions": [
       "对长短两个序列计算有效token平均损失与序列平均的区别。",
-      "手算LoRA、DPO梯度方向，并比较GRPO三种归约的权重。"
+      "手算LoRA、DPO梯度方向，并比较GRPO三种归约的权重。",
+      "比较多奖励聚合顺序，用有限差分核对固定前缀forward/reverse KL梯度。"
     ],
     "acceptance": [
       "分母只含有效目标；不能平均两个批均值冒充所有token均值。",
       "普通alpha/r缩放下检查A/B梯度和零初始化条件。",
-      "标准DPO的chosen/rejected梯度方向与margin一致；KL估计保留支持和采样假设。"
+      "标准DPO的chosen/rejected梯度方向与margin一致；KL估计保留支持和采样假设。",
+      "KL损失值相同不代表梯度相同；单组奖励算例不冒称完整GDPO。"
     ],
     "example_paths": [
       "examples/training/pretraining.py",
       "examples/training/sft.py",
       "examples/training/preference.py",
-      "examples/training/policy-optimization.py"
+      "examples/training/policy-optimization.py",
+      "examples/training/reward-modeling.py",
+      "examples/training/distillation.py"
     ],
     "example_functions": [
       {
@@ -397,7 +416,9 @@
         "unit_id": "policy-optimization-kl-reduction",
         "path": "examples/training/policy-optimization.py",
         "function": "grpo_loss_terms"
-      }
+      },
+      {"unit_id": "reward-normalization", "path": "examples/training/reward-modeling.py", "function": "multi_reward_advantages"},
+      {"unit_id": "opd-divergence", "path": "examples/training/distillation.py", "function": "distillation_terms"}
     ],
     "learning_paths": [
       "wiki/paths/基础入门路径.md",
@@ -419,7 +440,9 @@
       {
         "unit_id": "policy-optimization-kl-reduction",
         "scope": "共同支持、有限logp、教学只算已采样值和本地归约"
-      }
+      },
+      {"unit_id": "reward-normalization", "scope": "单提示完整奖励矩阵、ddof=0，无跨提示归一化"},
+      {"unit_id": "opd-divergence", "scope": "固定teacher和前缀，正温度，不额外乘T²"}
     ],
     "evidence_scope": "已编纂的标准库教学示例与实践设计；真实模型、设备及生产环境实验未执行，学习者达成状态需独立证据。"
   },
@@ -427,19 +450,25 @@
     "id": "training-build",
     "module": "training",
     "level": "build",
-    "outcome": "设计数据切分、模板与奖励检查",
+    "outcome": "设计数据、反馈与rollout版本审计",
     "deliverable": "切分审计候选表、LoRA合并对照与奖励有效性样例。",
     "topic_ids": [
       "pretraining",
       "sft",
-      "policy-optimization"
+      "policy-optimization",
+      "reward-modeling",
+      "on-policy-distillation",
+      "posttraining-systems"
     ],
     "status": "learning_target",
     "evidence_required": true,
     "unit_ids": [
       "pretraining-data-isolation",
       "sft-lora-merge",
-      "policy-optimization-advantages"
+      "policy-optimization-advantages",
+      "reward-audit",
+      "opd-support",
+      "posttrain-rollout"
     ],
     "learning_actions": [
       "在虚构文档中放入跨切分重复候选，并设计独立人工复核列。",
@@ -453,7 +482,10 @@
     "example_paths": [
       "examples/training/pretraining.py",
       "examples/training/sft.py",
-      "examples/training/policy-optimization.py"
+      "examples/training/policy-optimization.py",
+      "examples/training/reward-modeling.py",
+      "examples/training/distillation.py",
+      "examples/training/posttraining-systems.py"
     ],
     "example_functions": [
       {
@@ -470,7 +502,10 @@
         "unit_id": "policy-optimization-advantages",
         "path": "examples/training/policy-optimization.py",
         "function": "group_advantages"
-      }
+      },
+      {"unit_id": "reward-audit", "path": "examples/training/reward-modeling.py", "function": "verifier_audit"},
+      {"unit_id": "opd-support", "path": "examples/training/distillation.py", "function": "topk_distillation"},
+      {"unit_id": "posttrain-rollout", "path": "examples/training/posttraining-systems.py", "function": "rollout_admission"}
     ],
     "learning_paths": [
       "wiki/paths/基础入门路径.md",
@@ -488,7 +523,10 @@
       {
         "unit_id": "policy-optimization-advantages",
         "scope": "同提示outcome奖励，示例ddof可选且缺失用None"
-      }
+      },
+      {"unit_id": "reward-audit", "scope": "独立审计标签，None不混同任务失败"},
+      {"unit_id": "opd-support", "scope": "共同词表和索引，尾部桶不恢复内部差异"},
+      {"unit_id": "posttrain-rollout", "scope": "元数据门禁不是完整训练器"}
     ],
     "evidence_scope": "已编纂的标准库教学示例与实践设计；真实模型、设备及生产环境实验未执行，学习者达成状态需独立证据。"
   },
@@ -496,19 +534,22 @@
     "id": "training-evaluate",
     "module": "training",
     "level": "evaluate",
-    "outcome": "以独立任务和污染分析判断训练效果",
+    "outcome": "联合新能力、旧能力与成本验收后训练",
     "deliverable": "长度分层log比值表、污染候选复核表和同题比较协议。",
     "topic_ids": [
       "preference",
       "benchmark-contamination",
-      "benchmark-metrics"
+      "benchmark-metrics",
+      "posttraining-systems"
     ],
     "status": "learning_target",
     "evidence_required": true,
     "unit_ids": [
       "preference-sequence-ratio",
       "benchmark-contamination-ngrams",
-      "benchmark-metrics-paired"
+      "benchmark-metrics-paired",
+      "posttrain-importance",
+      "posttrain-selection"
     ],
     "learning_actions": [
       "冻结回复mask、EOS、模板和长度口径，再分层比较训练前后记录。",
@@ -522,7 +563,8 @@
     "example_paths": [
       "examples/training/preference.py",
       "examples/benchmark/benchmark-contamination.py",
-      "examples/benchmark/benchmark-metrics.py"
+      "examples/benchmark/benchmark-metrics.py",
+      "examples/training/posttraining-systems.py"
     ],
     "example_functions": [
       {
@@ -539,7 +581,9 @@
         "unit_id": "benchmark-metrics-paired",
         "path": "examples/benchmark/benchmark-metrics.py",
         "function": "paired_bootstrap"
-      }
+      },
+      {"unit_id": "posttrain-importance", "path": "examples/training/posttraining-systems.py", "function": "importance_diagnostics"},
+      {"unit_id": "posttrain-selection", "path": "examples/training/posttraining-systems.py", "function": "select_checkpoint"}
     ],
     "learning_paths": [
       "wiki/paths/基础入门路径.md",
@@ -557,7 +601,9 @@
       {
         "unit_id": "benchmark-metrics-paired",
         "scope": "教学函数按题目抽样且仅返回差值分布；聚类观测和最终区间方法需另行指定。"
-      }
+      },
+      {"unit_id": "posttrain-importance", "scope": "固定状态动作期望，裁剪有偏，ESS只是诊断"},
+      {"unit_id": "posttrain-selection", "scope": "仅用validation选点，逐项旧能力门禁，最终test独立"}
     ],
     "evidence_scope": "已编纂的标准库教学示例与实践设计；真实模型、设备及生产环境实验未执行，学习者达成状态需独立证据。"
   },

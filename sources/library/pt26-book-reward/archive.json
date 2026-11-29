@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-book-reward",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "83542f440b4140144e2c2b51f881b94dc99e6cc195a91546c4ab265e04cbaa9a",
+      "bytes": 44165,
+      "cache_file": "sources/.local/objects/83542f440b4140144e2c2b51f881b94dc99e6cc195a91546c4ab265e04cbaa9a.bin",
+      "requested_url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/05-reward-models.md",
+      "resolved_url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/05-reward-models.md",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:27:05+00:00",
+      "declared_source_version": "text-sha256:27f0c6ef543f31db1963c59b36c4d246ad2a1e220ac2ef395a73f838dd1e399d",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:27:05+00:00",
+    "status": "saved"
+  }
+}

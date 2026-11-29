@@ -2,13 +2,22 @@
 id: policy-optimization
 module: training
 status: published
-page_version: 4
-last_checked: 2026-10-25
+page_version: 5
+last_checked: 2026-11-28
 depth: worked
 practice_status: designed
-claim_ids: [claim-policy-optimization-v1, claim-policy-optimization-advantages-v1, claim-policy-optimization-clipping-v1, claim-policy-optimization-kl-reduction-v1]
+claim_ids: [claim-policy-optimization-v1, claim-policy-optimization-advantages-v1, claim-policy-optimization-clipping-v1, claim-policy-optimization-kl-reduction-v1, claim-policy-posttraining-2026]
 ---
 # 策略优化与GRPO
+
+**先看一次循环：自己生成 → 接收反馈 → 比较表现 → 更新生成概率 → 再生成。** 与只模仿固定答案不同，在线策略优化需要管理会不断变化的样本分布；奖励如何定义与损失如何计算同样重要。
+
+| 读到这里应回答 | 对应内容 |
+| --- | --- |
+| 同题多条回答怎样产生学习信号？ | 知识点一：组内优势与零方差 |
+| 为什么高奖励样本也不能无限提高概率？ | 知识点二：概率比、裁剪与old快照 |
+| 为什么同名GRPO的loss不能直接比较？ | 知识点三：KL、长度与归约分母 |
+| 新样本怎样安全地进入异步训练？ | [后训练系统与实验设计](后训练系统与实验设计.md) |
 
 GRPO 把同题多条采样回答的相对奖励转为优势，再用新旧策略概率比优化这些已采样 token。它省去独立价值模型，并不省去奖励定义、采样预算、旧策略或参考约束的管理。本页按 outcome supervision 推导三个数值单元，并与固定提交下的 TRL 分支对照。[DeepSeekMath 的GRPO机制](https://arxiv.org/html/2402.03300v3#S4.SS1)
 
@@ -25,6 +34,31 @@ GRPO 把同题多条采样回答的相对奖励转为优势，再用新旧策略
 同一提示记为 q，回答组大小为 G，第 i 个回答有效长度为 $T_i$ 。当前策略 $\pi_\theta$ 接收梯度；旧策略 $\pi_{old}$ 提供本批生成概率；参考策略 $\pi_{ref}$ 提供约束锚点。old 与 ref 即使某一时刻权重相同，也承担不同角色。奖励 $r_i$ 由规则或模型给出，不是语言模型的 token 概率。
 
 ## 基本机制
+
+### 从REINFORCE、PPO到GRPO：省掉的到底是什么
+
+REINFORCE提供用回报加权score function的基础思路；PPO通常用价值估计构造优势并限制更新。GRPO常用同一提示下多条回答的相对奖励作为基线，省去单独价值模型，但仍需要可靠奖励和足够有区分度的组内样本。
+
+RLHF、RLVR描述反馈来源与性质；PPO、GRPO描述优化机制，二者不是同一个分类轴。使用可验证奖励也不意味着不需要审计验证器。先读[奖励建模与可验证反馈](奖励建模与可验证反馈.md)，避免将“组内最高分”误认成“独立证明正确”。
+
+### 2026版方法地图：按改变了哪一项来读
+
+| 方法/方向 | 主要改变 | 对照时要固定 |
+| --- | --- | --- |
+| 原始GRPO | 同提示组内基线，token概率比，回答内归约 | 组大小、std约定、KL、长度 |
+| DAPO | 非对称裁剪、动态采样、token归约、超长处理 | 不仅是切换一个loss_type |
+| Dr. GRPO | 检查长度与问题难度相关偏差，调整归一化 | 是否去掉奖励std缩放与使用常数分母 |
+| GSPO | 使用基于序列log比值的长度归一化权重 | 这不是未归一化的完整轨迹重要性比 |
+| GDPO（2026） | 逐奖励维度归一化后组合，再做batch处理 | 奖励尺度、权重、缺失和聚合顺序 |
+| LUSPO / VESPO（2026） | 分别研究序列目标的长度影响、软权重与稳定性 | 具体估计器、版本、裁剪/加权及实验条件 |
+
+这是定位论文差异的地图，不是性能排行榜。基础来源：[DAPO](https://arxiv.org/html/2503.14476v2)、[Dr. GRPO](https://arxiv.org/html/2503.20783v2)、[GSPO](https://arxiv.org/html/2507.18071v2)、[GDPO](https://arxiv.org/html/2601.05242v1)、[LUSPO](https://arxiv.org/html/2602.05261v1)、[VESPO v3](https://arxiv.org/html/2602.10693v3)。
+
+### 当前默认值不等于论文定义
+
+截至2026-11-28核对的TRL v1.19.0配置默认包含 `loss_type="dapo"`、`scale_rewards="group"`、`importance_sampling_level="token"`、`beta=0.0`。因此默认调用 `GRPOTrainer` **不等于原始GRPO论文的完整目标，也不代表一定加载KL参考模型**。下方逐公式引用保留旧固定提交；当前行为以明确的v1.19.0配置和训练记录为准。[配置源码](https://github.com/huggingface/trl/blob/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/trainer/grpo_config.py)
+
+观察训练时至少同时看：组内全对/全错比例、真实验证指标、长度与截断比例、熵、KL/概率差异、有效token分母、梯度异常及总成本。“奖励上升、loss下降”不够判断是否学到了可迁移能力。
 
 DeepSeekMath 的原始组目标对每个回答内 token 求平均，再对组内回答平均，包含裁剪优势项与 KL 项；其算法还区分更新旧策略、采样、评分和多次策略更新。TRL 同名 Trainer 包含 `grpo`、`bnpo`、`dr_grpo` 等归约，配套文档也明确列出与论文的变化。本文显式指定分支，不把当前工具的默认配方当成原论文定义。[DeepSeekMath 算法1与目标式](https://arxiv.org/html/2402.03300v3#S4.SS1.SSS1) [TRL GRPO机制与loss类型](https://github.com/huggingface/trl/blob/1117c3b9c1632ee9814c30f6c9fc884b792a54e5/docs/source/grpo_trainer.md)
 
@@ -223,7 +257,11 @@ GRPO 的奖励上升不是独立任务成功的充分条件。需要保留验证
 
 ## 实践任务
 
-交付四项对照：总体/样本标准差优势、正负优势四个裁剪区域、两事件 KL 期望、不等长回复三种归约。再设计正确性奖励与格式奖励分开记录的算术任务，并列出格式正确答案错误、解析器误读、空输出和超长输出的失败样本。教学代码由主 agent 常驻 UT 核验，本组未运行；真实 rollout、策略训练与奖励投机评测保持已设计。
+交付四项对照：总体/样本标准差优势、正负优势四个裁剪区域、两事件 KL 期望、不等长回复三种归约。再设计正确性奖励与格式奖励分开记录的算术任务，并列出格式正确答案错误、解析器误读、空输出和超长输出的失败样本。标准库教学函数有单元测试；真实 rollout、策略训练与奖励投机评测保持已设计。
+
+**自测。** `old=current`、概率比数值等于1时，是否一定没有梯度？不是，old停止梯度、current可求导。组内全0时加epsilon能否创造学习信号？不能。GSPO长度归一比值能否直接代替任意全轨迹无偏IS权重？不能，必须回到它定义的优化目标。
+
+**训练前任务。** 先写一张不超过一页的配置差异表，再设计SFT基线、RL增量、独立验证和旧能力保留对照。长时程Agent还要分开处理环境执行成本、终局奖励、工具返回mask和rollout版本。
 
 ## 掌握标准
 

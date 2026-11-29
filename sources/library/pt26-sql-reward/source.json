@@ -1,0 +1,16 @@
+{
+  "id": "pt26-sql-reward",
+  "title": "Single-Database Rewards Are Hackable",
+  "url": "https://arxiv.org/html/2611.34363v1",
+  "version": "text-sha256:5e8e76832ea7d1537af0c16cba856ef99a481dc967a38febed10eac1ffb88888",
+  "text_sha256": "5e8e76832ea7d1537af0c16cba856ef99a481dc967a38febed10eac1ffb88888",
+  "native_version": "arXiv:2611.34363v1",
+  "published_at": null,
+  "version_date": "2026-11-25",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§1、方法与结果表、空结果及训练种子局限；未复现",
+  "locator": "§1; Tables 1–2; Appendix training seeds",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

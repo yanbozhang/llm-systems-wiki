@@ -1,0 +1,16 @@
+{
+  "id": "pt26-gdpo",
+  "title": "GDPO：Group reward-Decoupled Normalization Policy Optimization",
+  "url": "https://arxiv.org/html/2601.05242v1",
+  "version": "text-sha256:0c607a86f5c2dcac7d24d7ef61170a91968aff57f04bc143774bc414be85e181",
+  "text_sha256": "0c607a86f5c2dcac7d24d7ef61170a91968aff57f04bc143774bc414be85e181",
+  "native_version": "arXiv:2601.05242v1",
+  "published_at": null,
+  "version_date": "2026-01-08",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§2–3奖励聚合与batch归一化；实验任务范围，未复现",
+  "locator": "§2–3",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

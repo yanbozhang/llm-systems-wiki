@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-distillation-code",
+  "title": "TRL v1.19.0：分块蒸馏实现",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/trainer/distillation_trainer.py",
+  "version": "text-sha256:732acb14f659640c2fd33bb4864e46042670e8a432a10c29df32b453ecc47824",
+  "text_sha256": "732acb14f659640c2fd33bb4864e46042670e8a432a10c29df32b453ecc47824",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "source_code",
+  "reading_scope": "chunked_jsd_loss、词表形状、teacher路由、有效token与梯度路径；非全文件审计",
+  "locator": "chunked_jsd_loss; teacher setup; loss masks",
+  "archive_policy": "源码仅本地缓存；未在本轮核对再分发许可"
+}

@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-trl119-asyncgrpo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "08b3d6a0a5b3d1778dd4e514d5488a4ca707a2073015037ac541fc068f94bd41",
+      "bytes": 73825,
+      "cache_file": "sources/.local/objects/08b3d6a0a5b3d1778dd4e514d5488a4ca707a2073015037ac541fc068f94bd41.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/async_grpo_trainer.md",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/async_grpo_trainer.md",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:27:02+00:00",
+      "declared_source_version": "text-sha256:b02b471e5b31f0d0ee717ca7414e8b05a8679b30c5e51c57bc5b18f050642ef6",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:27:02+00:00",
+    "status": "saved"
+  }
+}

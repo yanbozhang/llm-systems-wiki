@@ -2,13 +2,22 @@
 id: sft
 module: training
 status: published
-page_version: 4
-last_checked: 2026-10-25
+page_version: 5
+last_checked: 2026-11-28
 depth: worked
 practice_status: designed
-claim_ids: [claim-sft-v1, claim-sft-label-mask-v1, claim-sft-lora-gradient-v1, claim-sft-lora-merge-v1]
+claim_ids: [claim-sft-v1, claim-sft-label-mask-v1, claim-sft-lora-gradient-v1, claim-sft-lora-merge-v1, claim-sft-posttraining-2026]
 ---
 # 监督微调与LoRA
+
+**先记住两个互不替代的问题：SFT决定学什么，LoRA决定哪些参数能改。** 像教一个客服模型：示范答案规定它应怎样回答，适配器只是一种节省参数更新的方式。少训练参数不代表少做数据审计，也不保证不遗忘。
+
+| 你遇到的问题 | 本页先看 |
+| --- | --- |
+| 模型学会复述用户、不会停、角色混乱 | 知识点一：模板、mask、EOS与目标位置 |
+| LoRA参数少却几乎不学习 | 知识点二：缩放、初始化与梯度 |
+| 训练正常，合并/加载后输出变了 | 知识点三：合并条件与执行路径 |
+| 新任务变好但旧任务退化 | [保留能力感知的选点](后训练系统与实验设计.md) |
 
 SFT 规定“学习哪些示范输出”，LoRA 规定“用哪些参数表达更新”。两者是不同维度：SFT 可以全参数训练或使用 LoRA；LoRA 也可用于其他训练目标。正确实施需同时核对监督位置、低秩梯度和推理时的适配器状态，不能只观察可训练参数数量。[InstructGPT 示范数据与SFT](https://arxiv.org/html/2203.02155v1#S3) [LoRA 低秩更新](https://arxiv.org/html/2106.09685v2#S4.SS1)
 
@@ -25,6 +34,39 @@ SFT 规定“学习哪些示范输出”，LoRA 规定“用哪些参数表达�
 需要下一 token 标签错位、交叉熵和矩阵链式法则。本文基础权重 $W_0\in\mathbb R^{d\times k}$ ，输入 $x\in\mathbb R^k$ ，A 为 `[r,k]`，B 为 `[d,r]`；注意 B 这里是低秩矩阵而非 batch。所有教学矩阵按输出维在前的约定存储。
 
 ## 基本机制
+
+### 从一条示范到一次更新
+
+1. 先定义模型的使用场景、拒答/工具调用边界和独立验收集，确认是否真的需要更新权重。
+2. 固定聊天模板，将完整对话分词；检查哪些assistant回复是要学习的目标。
+3. 生成labels和有效监督mask，核对EOS、padding、截断与多轮边界。
+4. 对这些位置做下一token预测；选择全参数更新或适配器更新。
+5. 先让极小干净样本可解释地拟合，再扩大数据，比较新任务、旧能力和成本。
+
+输入数据可以是人工示范，也可以是经过授权、去重与质量检查的教师生成答案。**把教师完整答案当标签做SFT，是序列蒸馏，不等于OPD。** [OPD中的前缀差异](OnPolicy蒸馏与自蒸馏.md)
+
+### 数据和训练方式分别选择
+
+| 维度 | 需要决定 | 不能由它自动推出 |
+| --- | --- | --- |
+| 数据 | 覆盖、准确性、来源许可、目标风格、困难样本与旧能力混合 | 更多条数一定更好 |
+| 监督范围 | full sequence、completion-only、assistant-only | 传入messages就一定只学assistant |
+| 参数更新 | 全参数、LoRA及量化相关方案 | LoRA是另一种训练目标 |
+| 计算组织 | padding、packing、梯度累积、分布式归约 | 打包后重置position_ids就已证明注意力隔离正确 |
+| 选点 | 任务验证与保留能力、成本约束 | 最低训练loss就是最佳部署检查点 |
+
+打包时要联合检查有效label、样本边界、注意力后端和token分母。模板、模型族、后端支持与版本共同决定实现；不能把某一个packing开关当作跨模型无条件配方。
+
+### 本页的源码版本怎样读
+
+下方逐知识点保留 `1117c3b9…` 的固定源码定位，用于解释已经核验过的机制，**不表示当前最新版仍对应那些行号**。截至2026-11-28，稳定版为TRL v1.19.0（`39c749ed…`）；新一轮核对了其标签准备、模板监督、停止token和packing变更：
+
+- completion-only默认由数据格式决定，assistant-only需要实际模板支持，两者可取交集。
+- `assistant_only_loss=True`不保证模板将回合结束token纳入监督；应检查真实mask及框架警告。
+- v1.19.0会在相应对话场景补充模板结束token到生成停止配置；这不能代替“训练时监督了结束token”的检查。
+- packing实现和内存布局在版本间改变；升级后重新检查有效监督位置和样本边界，而非只比较吞吐。
+
+[v1.19.0 SFT文档](https://github.com/huggingface/trl/blob/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/sft_trainer.md) · [标签与模板实现](https://github.com/huggingface/trl/blob/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/trainer/sft_trainer.py) · [发布说明](https://github.com/huggingface/trl/releases/tag/v1.19.0)
 
 SFT 使用示范数据拟合条件输出，通常保留提示供模型读取，仅对选定回复计算损失；是否如此必须由具体模板、label 与训练器确认。该版本 TRL 在 `_prepare_dataset` 构建文本 labels，已有 labels 则保留；文本 collator 主要做 padding 和打包相关处理。不能按旧版本经验只把 mask 字段传给 collator 就假定监督正确。[TRL 标签生成与跳过准备保护](https://github.com/huggingface/trl/blob/1117c3b9c1632ee9814c30f6c9fc884b792a54e5/trl/trainer/sft_trainer.py#L1455-L1482)
 
@@ -179,9 +221,19 @@ flowchart LR
 
 SFT 的低训练损失可能来自模板泄漏、答案记忆或分布过窄。LoRA 限制的是更新矩阵秩，不自动修复数据和偏好偏差，也不直接等价于奖励学习。论文效果和维护者版本的实现行为在本文分别注明，未声称复现了 InstructGPT 或 LoRA 的完整实验。
 
+### 2026年的两个值得跟进的问题
+
+**SFT一定比on-policy训练更容易遗忘吗？** 不能这样概括。11月的SFT/SDFT比较显示，在其模型和任务设置下，同时关注新任务增益与旧能力保留的调参会改变结果；激进地追求新任务峰值可能让两种方法都退化。需要看逐任务保留指标、学习率、batch和选点协议，而不是只看方法名称。[保留能力研究§4–7](https://arxiv.org/html/2611.34579v1)
+
+**换一个SFT损失是不是就变成了RL？** TRL支持DFT等变体，但API中同属SFTTrainer不意味着它们的梯度相同。DFT论文从奖励解释讨论token概率加权；使用时必须按具体目标比较，不能因名称含“Dynamic”就归类为在线rollout训练。[DFT论文](https://arxiv.org/html/2508.05629v3) · [SFT loss说明](https://github.com/huggingface/trl/blob/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/sft_trainer.md)
+
 ## 实践任务
 
-交付两条多轮对话的位置/label表、一份零B与双零初始化的梯度表、一个合并前后输出对照。先固定模板与数据，再设计不同秩的比较；不要同时修改学习率和监督位置。全部教学验证由主 agent 常驻 UT 管理，本组未运行；真实适配器训练和量化合并仍保持已设计。
+交付两条多轮对话的位置/label表、一份零B与双零初始化的梯度表、一个合并前后输出对照。先固定模板与数据，再设计不同秩的比较；不要同时修改学习率和监督位置。标准库教学函数有单元测试；真实适配器训练和量化合并仍保持已设计。
+
+**入门自测。** 一条样本在截断后只剩prompt，是否仍有有效监督？没有。真实EOS与padding共用ID时是否全部屏蔽？不能，按位置mask区分。teacher生成答案拿来做SFT是否属于on-policy？不属于，关键是学生是否生成了训练前缀。
+
+**实践升级。** 在现有三项手算之外，提交一份SFT数据卡：来源许可、去重键、目标字段、模板revision、有效token比例、截断比例、旧能力保留集及选点规则。执行指南见[后训练学习路线](../../docs/后训练学习路线.md)。
 
 ## 掌握标准
 

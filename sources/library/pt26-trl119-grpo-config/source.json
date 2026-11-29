@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-grpo-config",
+  "title": "TRL v1.19.0：GRPO配置契约",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/trainer/grpo_config.py",
+  "version": "text-sha256:66901bf7845d6d011f2fdc6ebb91ad131a0532e72b32b366fdcb6e443e2f1019",
+  "text_sha256": "66901bf7845d6d011f2fdc6ebb91ad131a0532e72b32b366fdcb6e443e2f1019",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "source_code",
+  "reading_scope": "beta、loss_type、scale_rewards、importance_sampling_level、multi_objective_aggregation及截断字段",
+  "locator": "GRPOConfig documentation and field defaults",
+  "archive_policy": "源码仅本地缓存；未在本轮核对再分发许可"
+}

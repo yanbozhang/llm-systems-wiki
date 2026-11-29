@@ -1,0 +1,16 @@
+{
+  "id": "pt26-sdpo",
+  "title": "SDPO：Reinforcement Learning via Self-Distillation",
+  "url": "https://arxiv.org/html/2601.20802v2",
+  "version": "text-sha256:03db2c69530ca7c00d957f74d73b5fa0032b9d16c12eb57ed4edf7fa33c43810",
+  "text_sha256": "03db2c69530ca7c00d957f74d73b5fa0032b9d16c12eb57ed4edf7fa33c43810",
+  "native_version": "arXiv:2601.20802v2",
+  "published_at": null,
+  "version_date": "2026-02-16",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§1–2方法、反馈条件、停止梯度与稳定性；实验设置局部阅读，未复现",
+  "locator": "§2; Eq.1; Algorithm 1",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

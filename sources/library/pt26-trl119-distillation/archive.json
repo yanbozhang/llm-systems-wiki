@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-trl119-distillation",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "e9db89302007d12e88482af58ad3e0be459419cd2961c9d33796ff705cf3f26c",
+      "bytes": 22308,
+      "cache_file": "sources/.local/objects/e9db89302007d12e88482af58ad3e0be459419cd2961c9d33796ff705cf3f26c.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/distillation_trainer.md",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/distillation_trainer.md",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:27:00+00:00",
+      "declared_source_version": "text-sha256:998c88cde884b694a4b9376ffca7a992cdbb63e0f7cfefa06ccebbb12a0c5792",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:27:00+00:00",
+    "status": "saved"
+  }
+}

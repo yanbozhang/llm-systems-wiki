@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-asyncdistillation",
+  "title": "TRL v1.19.0：AsyncDistillation",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/async_distillation_trainer.md",
+  "version": "text-sha256:14e95099f015851654db58517254667dad28f98c8636286e8c4bba236375a409",
+  "text_sha256": "14e95099f015851654db58517254667dad28f98c8636286e8c4bba236375a409",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "teacher服务、稀疏分布、样本队列及generated/forwarded/trained计量；未部署集群",
+  "locator": "The divergence; Samples; Metrics",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

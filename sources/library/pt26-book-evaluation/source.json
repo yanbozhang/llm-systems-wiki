@@ -1,0 +1,15 @@
+{
+  "id": "pt26-book-evaluation",
+  "title": "RLHF Book：Evaluation",
+  "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/16-evaluation.md",
+  "version": "text-sha256:0bebbb9e2b03e30edcf0cf5696a357534536d28902bc485d025b2802529db5fc",
+  "text_sha256": "0bebbb9e2b03e30edcf0cf5696a357534536d28902bc485d025b2802529db5fc",
+  "native_version": "b0926fd5f57c64295a086ebabcd8a04e4c71cce7",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "textbook",
+  "reading_scope": "固定提交的训练阶段评估、基准、偏好评价与局限相关段落；未完成全课程",
+  "locator": "Chapter 16",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

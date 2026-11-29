@@ -1,5 +1,77 @@
 [
   {
+    "id": "reward-pairwise", "topic": "reward-modeling",
+    "title": "知识点一：偏好概率来自分数差，不是单个绝对分数",
+    "example": "examples/training/reward-modeling.py", "function": "pairwise_reward_loss",
+    "source_ids": ["instructgpt", "pt26-book-reward"], "claim_id": "claim-reward-pairwise-v1",
+    "conditions": "同提示比较、固定标注语义，有限分数与软标签；不证明绝对正确率校准",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "reward-normalization", "topic": "reward-modeling",
+    "title": "知识点二：多奖励的归一化顺序会改变更新方向",
+    "example": "examples/training/reward-modeling.py", "function": "multi_reward_advantages",
+    "source_ids": ["pt26-gdpo", "pt26-trl119-grpo-config"], "claim_id": "claim-reward-normalization-v1",
+    "conditions": "单提示完整奖励矩阵、ddof=0；未实现GDPO跨提示batch归一化",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "reward-audit", "topic": "reward-modeling",
+    "title": "知识点三：验证器覆盖率与误接受必须单独审计",
+    "example": "examples/training/reward-modeling.py", "function": "verifier_audit",
+    "source_ids": ["pt26-sql-reward", "pt26-rewardbench"], "claim_id": "claim-reward-audit-v1",
+    "conditions": "独立0/1审计、[0,1]奖励；None仅指评分不可用而非任务协议规定的失败",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "opd-prefix", "topic": "on-policy-distillation",
+    "title": "知识点一：前缀分布决定学生在哪里得到指导",
+    "example": "examples/training/distillation.py", "function": "prefix_objective",
+    "source_ids": ["pt26-gkd", "pt26-opd-blog", "pt26-care-opd"], "claim_id": "claim-opd-prefix-v1",
+    "conditions": "有限固定前缀分布，不对采样分布求导；回复on-policy不保证历史on-policy",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "opd-divergence", "topic": "on-policy-distillation",
+    "title": "知识点二：KL方向、教师停止梯度与采样估计",
+    "example": "examples/training/distillation.py", "function": "distillation_terms",
+    "source_ids": ["pt26-gkd", "pt26-sdpo", "pt26-sdft", "pt26-trl119-sdpo-loss"], "claim_id": "claim-opd-divergence-v1",
+    "conditions": "共同词表、固定teacher与前缀，正温度，不额外乘T²；非完整轨迹总梯度",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "opd-support", "topic": "on-policy-distillation",
+    "title": "知识点三：top-k、词表和监督mask改变了什么",
+    "example": "examples/training/distillation.py", "function": "topk_distillation",
+    "source_ids": ["pt26-trl119-sdpo-loss", "pt26-trl119-distillation"], "claim_id": "claim-opd-support-v1",
+    "conditions": "正概率、共同token语义与共同索引；合并tail仍丢失内部差异",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "posttrain-importance", "topic": "posttraining-systems",
+    "title": "知识点一：重要性比值、有效样本量与裁剪偏差",
+    "example": "examples/training/posttraining-systems.py", "function": "importance_diagnostics",
+    "source_ids": ["pt26-trl119-asyncgrpo", "pt26-mismatch"], "claim_id": "claim-posttrain-importance-v1",
+    "conditions": "固定状态动作期望、共同支持及准确行为概率；裁剪有偏，未修正历史分布",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "posttrain-rollout", "topic": "posttraining-systems",
+    "title": "知识点二：样本准入要检查版本、词表和证据",
+    "example": "examples/training/posttraining-systems.py", "function": "rollout_admission",
+    "source_ids": ["pt26-trl119-asyncgrpo", "pt26-trl119-asyncdistillation"], "claim_id": "claim-posttrain-rollout-v1",
+    "conditions": "原创元数据教学门禁，不等于完整框架准入；通过不证明奖励或概率正确",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
+    "id": "posttrain-selection", "topic": "posttraining-systems",
+    "title": "知识点三：选模型同时约束新能力、旧能力和成本",
+    "example": "examples/training/posttraining-systems.py", "function": "select_checkpoint",
+    "source_ids": ["pt26-retention", "pt26-book-evaluation"], "claim_id": "claim-posttrain-selection-v1",
+    "conditions": "原创确定性教学规则，仅用validation；真实决策另需区间、重复种子和冻结test",
+    "implementation_scope": "teaching_model_with_source_reading"
+  },
+  {
     "id": "agent-loop-transition",
     "topic": "agent-loop",
     "title": "知识点一：把结果未知作为可恢复状态",

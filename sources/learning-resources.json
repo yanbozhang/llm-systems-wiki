@@ -1,5 +1,28 @@
 [
   {
+    "id": "pt26-rlhfbook-sft", "title": "RLHF Book：后训练概念与SFT",
+    "url": "https://rlhfbook.com/", "module_ids": ["training"],
+    "kind": "textbook", "reading_scope": "固定提交中的SFT章节及相关蒸馏/奖励/评估段落；未完成全课程",
+    "access": "公开教材，未执行GPU训练", "reviewed_at": "2026-11-28",
+    "source_id": "pt26-book-sft", "adopted_practice": "先概念与角色，再公式、算例、边界和自测"
+  },
+  {
+    "id": "pt26-trl119-learning", "title": "TRL v1.19.0：从机制到固定版本实现",
+    "url": "https://github.com/huggingface/trl/tree/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+    "module_ids": ["training"], "kind": "official_document",
+    "reading_scope": "SFT、DPO、GRPO、蒸馏及异步系统的相关文档和代码，不是全仓库审计",
+    "access": "公开文档与源码，未运行真实训练器", "reviewed_at": "2026-11-28",
+    "source_id": "pt26-trl119-sft", "adopted_practice": "区分论文目标、框架默认值和实际训练配置"
+  },
+  {
+    "id": "pt26-opd-intuition", "title": "Thinking Machines：OPD直觉与成本",
+    "url": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+    "module_ids": ["training"], "kind": "author_blog",
+    "reading_scope": "学生前缀、教师指导、成本比较与2026年模型更换说明",
+    "access": "公开作者文章，实验结论未独立复现", "reviewed_at": "2026-11-28",
+    "source_id": "pt26-opd-blog", "adopted_practice": "用同一问题比较信息来源，不把比喻当作普适定理"
+  },
+  {
     "id": "d2l",
     "title": "动手学深度学习",
     "url": "https://zh.d2l.ai/",

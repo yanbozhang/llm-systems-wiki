@@ -1,0 +1,15 @@
+{
+  "id": "pt26-opd-blog",
+  "title": "Thinking Machines：On-Policy Distillation",
+  "url": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+  "version": "text-sha256:5fcd9840e58a8a364b88d6d078e2526f4c039c949234206e59784282a74a6cc7",
+  "text_sha256": "5fcd9840e58a8a364b88d6d078e2526f4c039c949234206e59784282a74a6cc7",
+  "native_version": "2025-10-27 article; 2026-06 model availability addendum",
+  "published_at": "2025-10-27",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "author_blog",
+  "reading_scope": "前缀差异、推理蒸馏、成本核算与2026年模型替换附注；作者实验未复现",
+  "locator": "On-policy distillation; Distillation for reasoning; Compute",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

@@ -12,7 +12,9 @@
 [![版本](https://img.shields.io/github/v/release/yanbozhang/llm-systems-wiki)](https://github.com/yanbozhang/llm-systems-wiki/releases)
 [![Stars](https://img.shields.io/github/stars/yanbozhang/llm-systems-wiki?style=social)](https://github.com/yanbozhang/llm-systems-wiki/stargazers)
 
-**当前版本：8 个模块 · 50 个主题 · 150 个知识点 · 50 份 Python 教学示例。** 模块先呈现系统架构与说明；主题先给出整体介绍，再展开公式、代码、结构图与边界条件。历史 v1.0 保留原发布清单。
+**当前版本：8 个模块 · 53 个主题 · 159 个知识点 · 53 份 Python 教学示例。** 模块先呈现系统架构与说明；主题先给出整体介绍，再展开公式、代码、结构图与边界条件。历史 v1.0 保留原发布清单。
+
+后训练新入口：[从SFT、强化学习到OPD的学习路线](docs/后训练学习路线.md) · [版本与研究进展](wiki/frontiers/训练研究进展.md)。
 
 本轮新增 [RSI](wiki/modules/RSI.md)，按八个职责模块重组 [Harness](wiki/modules/Harness.md)，并将 [GraphRAG](wiki/topics/GraphRAG与LLMWiki.md) 与 [LLMwiki](wiki/topics/LLMwiki知识编纂与更新.md) 分为独立主题。
 
@@ -54,7 +56,7 @@
 | 模块 | 主题 / 知识点 | 内容 |
 |---|---:|---|
 | [模型网络](wiki/modules/模型网络.md) | 4 / 12 | Transformer、注意力头、RoPE、FFN 与归一化 |
-| [训练](wiki/modules/训练.md) | 4 / 12 | 预训练、SFT、LoRA、DPO、GRPO |
+| [训练](wiki/modules/训练.md) | 7 / 21 | SFT、偏好与奖励、RL、OPD/自蒸馏、实验设计及预训练基础 |
 | [推理](wiki/modules/推理.md) | 4 / 12 | Prefill/Decode、KV 缓存、分页、调度与性能 |
 | [Harness](wiki/modules/Harness.md) | 6 / 18 | 状态、上下文、记忆、工具、LangGraph、AutoGen |
 | [知识库](wiki/modules/知识库.md) | 5 / 15 | RAG、来源版本、混合检索、GraphRAG、独立的 LLMwiki |

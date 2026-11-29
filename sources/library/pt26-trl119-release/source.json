@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-release",
+  "title": "TRL v1.19.0 发布说明",
+  "url": "https://github.com/huggingface/trl/releases/tag/v1.19.0",
+  "version": "text-sha256:2e632d1e897b094dc64f1305017bd4e16254f0032e2a85551b44791d51926e7d",
+  "text_sha256": "2e632d1e897b094dc64f1305017bd4e16254f0032e2a85551b44791d51926e7d",
+  "native_version": "v1.19.0",
+  "published_at": "2026-11-25",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "release_note",
+  "reading_scope": "通过GitHub发布API读取多教师/Agent蒸馏、SFT packing、EOS与模板变更；无性能复现",
+  "locator": "Features; fingerprint representation: GitHub release API JSON",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

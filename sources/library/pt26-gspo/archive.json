@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-gspo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "3108f216def349b1da20eaaa56a6707463ce159da866f3eee05d5776ce351559",
+      "bytes": 145970,
+      "cache_file": "sources/.local/objects/3108f216def349b1da20eaaa56a6707463ce159da866f3eee05d5776ce351559.bin",
+      "requested_url": "https://arxiv.org/html/2507.18071",
+      "resolved_url": "https://arxiv.org/html/2507.18071",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:28:49+00:00",
+      "declared_source_version": "text-sha256:7d4d35a14b73bfde3d543f73209da61eb9ad943a09de7596cf739424582933c2",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:28:49+00:00",
+    "status": "saved"
+  }
+}

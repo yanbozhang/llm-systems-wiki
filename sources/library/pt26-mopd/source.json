@@ -1,0 +1,16 @@
+{
+  "id": "pt26-mopd",
+  "title": "MOPD：Multi-Teacher On-Policy Distillation",
+  "url": "https://arxiv.org/html/2606.30406v1",
+  "version": "text-sha256:c373385f5c98f8b07cb6dcc4ababbd3a12a4697927e830762b7dca228ed74ee1",
+  "text_sha256": "c373385f5c98f8b07cb6dcc4ababbd3a12a4697927e830762b7dca228ed74ee1",
+  "native_version": "arXiv:2606.30406v1",
+  "published_at": null,
+  "version_date": "2026-06-29",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§3分阶段配方、任务路由与蒸馏实现；§4相关条件，未复现",
+  "locator": "§3–4",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

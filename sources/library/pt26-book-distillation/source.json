@@ -1,0 +1,15 @@
+{
+  "id": "pt26-book-distillation",
+  "title": "RLHF Book：Synthetic Data & Distillation",
+  "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/12-synthetic-data.md",
+  "version": "text-sha256:251002439176c8b692a8d5cbfe990910094d9a89b71d526d3c849be4a8dc347b",
+  "text_sha256": "251002439176c8b692a8d5cbfe990910094d9a89b71d526d3c849be4a8dc347b",
+  "native_version": "b0926fd5f57c64295a086ebabcd8a04e4c71cce7",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "textbook",
+  "reading_scope": "固定提交的蒸馏分类、OPD、自蒸馏与评价边界；未完成全课程",
+  "locator": "Chapter 12: Distillation",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pt26-rewardbench",
+  "title": "RewardBench：奖励模型分层评估",
+  "url": "https://arxiv.org/html/2403.13787v2",
+  "version": "text-sha256:eded61d4505920308080fda4c030d794bdd16f3dff3578c574920a0107b00cbd",
+  "text_sha256": "eded61d4505920308080fda4c030d794bdd16f3dff3578c574920a0107b00cbd",
+  "native_version": "arXiv:2403.13787v2",
+  "published_at": null,
+  "version_date": "2024-06-08",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "v2引言、数据与分层评估机制；未重跑基准",
+  "locator": "Dataset; evaluation categories",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

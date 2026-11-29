@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-r1",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "38ca5d719df50820457e65b9263fd7fc37895f7af4db9d358c45942efd7e327e",
+      "bytes": 2063472,
+      "cache_file": "sources/.local/objects/38ca5d719df50820457e65b9263fd7fc37895f7af4db9d358c45942efd7e327e.bin",
+      "requested_url": "https://arxiv.org/html/2501.12948",
+      "resolved_url": "https://arxiv.org/html/2501.12948",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:28:50+00:00",
+      "declared_source_version": "text-sha256:c02c7cce2aa44b4fb40126855db8a2735bfb1d54a947a493dfcd4606ce38adee",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:28:50+00:00",
+    "status": "saved"
+  }
+}

@@ -37,6 +37,7 @@ export const paths: Document[] = [
   {id:'coding',title:'AI 编程智能体',english:'Coding agents',page:'wiki/paths/AI编程智能体实践路径.md',description:'阅读 Codex、Claude Code 与编程工具的实现。',steps:'上下文 → 编辑 → 反馈',level:'专项深入',url:'/paths/coding/'}
 ];
 export const guides: Document[] = [
+  {id:'post-training',title:'后训练学习路线',english:'Post-training guide',page:'docs/后训练学习路线.md',description:'从SFT、偏好与奖励，到强化学习、OPD和独立验收。',url:'/guides/post-training/'},
   {id:'tour',title:'仓库导览',english:'Start here',page:'docs/仓库导览.md',description:'从学习、研究进展和来源三个入口理解这本手册。',url:'/guides/tour/'},
   {id:'map',title:'能力地图',english:'Capability map',page:'docs/能力地图.md',description:`${capabilities.length}项能力，连接知识点与可提交的实践成果。`,url:'/guides/map/'},
   {id:'resources',title:'学习资源',english:'Learning resources',page:'docs/系统学习资源指南.md',description:'课程、论文、官方文档与源码的系统阅读入口。',url:'/guides/resources/'},

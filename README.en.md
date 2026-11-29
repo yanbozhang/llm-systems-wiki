@@ -12,7 +12,9 @@ An open engineering field guide that connects research papers, official document
 [![Release](https://img.shields.io/github/v/release/yanbozhang/llm-systems-wiki)](https://github.com/yanbozhang/llm-systems-wiki/releases)
 [![Stars](https://img.shields.io/github/stars/yanbozhang/llm-systems-wiki?style=social)](https://github.com/yanbozhang/llm-systems-wiki/stargazers)
 
-**8 areas · 50 topics · 150 knowledge units · 50 Python examples · 6 learning paths.** Modules start with system architecture and explanation; topics start with an overview before equations, code, diagrams and boundaries. Historical v1.0 release manifests remain unchanged.
+**8 areas · 53 topics · 159 knowledge units · 53 Python examples · 6 learning paths.** Modules start with system architecture and explanation; topics start with an overview before equations, code, diagrams and boundaries. Historical v1.0 release manifests remain unchanged.
+
+New: [Post-training guide: SFT, reinforcement learning and OPD](docs/后训练学习路线.md) · [Research and version notes](wiki/frontiers/训练研究进展.md). The guide content is in Chinese.
 
 The update adds [Recursive Self-Improvement (RSI)](wiki/modules/RSI.md), organizes [Harness](wiki/modules/Harness.md) around eight responsibilities, and separates [GraphRAG](wiki/topics/GraphRAG与LLMWiki.md) from [LLMwiki](wiki/topics/LLMwiki知识编纂与更新.md).
 
@@ -54,7 +56,7 @@ The new reading collection connects 14 ICML/ACL 2026 papers and 14 open-source p
 | Area | Topics / units | Coverage |
 |---|---:|---|
 | [Architecture](wiki/modules/模型网络.md) | 4 / 12 | Transformers, attention heads, RoPE, feed-forward networks, normalization |
-| [Training](wiki/modules/训练.md) | 4 / 12 | Pretraining, SFT, LoRA, DPO, GRPO |
+| [Training](wiki/modules/训练.md) | 7 / 21 | SFT, preferences and rewards, RL, on-policy/self-distillation, experiment design, pretraining foundations |
 | [Inference](wiki/modules/推理.md) | 4 / 12 | Prefill/decode, KV cache, paging, scheduling, performance |
 | [Agent harnesses](wiki/modules/Harness.md) | 6 / 18 | State, context, memory, tools, LangGraph, AutoGen |
 | [Knowledge and RAG](wiki/modules/知识库.md) | 5 / 15 | Retrieval, source versions, hybrid search, separate GraphRAG and LLMwiki topics |

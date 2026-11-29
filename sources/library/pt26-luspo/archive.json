@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-luspo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "c79a9ab7d4670a971ba00bcc730e12ef8ff100421a988a204093f90798ee37fb",
+      "bytes": 179111,
+      "cache_file": "sources/.local/objects/c79a9ab7d4670a971ba00bcc730e12ef8ff100421a988a204093f90798ee37fb.bin",
+      "requested_url": "https://arxiv.org/html/2602.05261",
+      "resolved_url": "https://arxiv.org/html/2602.05261",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:35:18+00:00",
+      "declared_source_version": "text-sha256:68297b98f4093bf20d0ee3a803ee54a3e16fd395e0f27b79c549d20a379c8d75",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:35:18+00:00",
+    "status": "saved"
+  }
+}

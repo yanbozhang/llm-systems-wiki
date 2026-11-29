@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-sdpo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "a1122ab9d6e811ca661e47981109f84e12da032bf2061b9dd4db6492ffbbdbd7",
+      "bytes": 962521,
+      "cache_file": "sources/.local/objects/a1122ab9d6e811ca661e47981109f84e12da032bf2061b9dd4db6492ffbbdbd7.bin",
+      "requested_url": "https://arxiv.org/html/2601.20802",
+      "resolved_url": "https://arxiv.org/html/2601.20802",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:28:45+00:00",
+      "declared_source_version": "text-sha256:03db2c69530ca7c00d957f74d73b5fa0032b9d16c12eb57ed4edf7fa33c43810",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:28:45+00:00",
+    "status": "saved"
+  }
+}

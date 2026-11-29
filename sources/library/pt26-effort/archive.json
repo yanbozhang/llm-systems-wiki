@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-effort",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "620d3baad0ef653edd646fe2695a76b78395c2fcf37c6fbbc1ba0e5bae8f35f1",
+      "bytes": 945174,
+      "cache_file": "sources/.local/objects/620d3baad0ef653edd646fe2695a76b78395c2fcf37c6fbbc1ba0e5bae8f35f1.bin",
+      "requested_url": "https://arxiv.org/html/2611.32131v1",
+      "resolved_url": "https://arxiv.org/html/2611.32131v1",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:25:15+00:00",
+      "declared_source_version": "text-sha256:00809a34aeed0f67dcc3e3f3b7e9169a74a8b18cec0196282e89ed0e9679acae",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:25:15+00:00",
+    "status": "saved"
+  }
+}

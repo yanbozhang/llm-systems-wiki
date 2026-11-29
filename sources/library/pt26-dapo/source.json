@@ -1,0 +1,16 @@
+{
+  "id": "pt26-dapo",
+  "title": "DAPO：An Open-Source LLM Reinforcement Learning System at Scale",
+  "url": "https://arxiv.org/html/2503.14476v2",
+  "version": "text-sha256:18722488ff21cf662c44db3e2b4d5d883dfacbf1e1df907680cf6ef72533e139",
+  "text_sha256": "18722488ff21cf662c44db3e2b4d5d883dfacbf1e1df907680cf6ef72533e139",
+  "native_version": "arXiv:2503.14476v2",
+  "published_at": null,
+  "version_date": "2025-05-20",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "v2 §1–3四项配方、动态采样和归约；未复现",
+  "locator": "§3",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

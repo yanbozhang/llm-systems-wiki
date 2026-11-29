@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-distillation",
+  "title": "TRL v1.19.0：DistillationTrainer",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/distillation_trainer.md",
+  "version": "text-sha256:998c88cde884b694a4b9376ffca7a992cdbb63e0f7cfefa06ccebbb12a0c5792",
+  "text_sha256": "998c88cde884b694a4b9376ffca7a992cdbb63e0f7cfefa06ccebbb12a0c5792",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "目标、PEFT边界、多教师teacher_id、Agent工具mask与词表约束；未运行训练器",
+  "locator": "Computing the loss; Multi-teacher distillation; Agent training",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

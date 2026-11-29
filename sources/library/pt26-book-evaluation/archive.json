@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-book-evaluation",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "31bd28620807efee1768209c51699376640d38bbd8d74f35405b4b5acd7e4498",
+      "bytes": 26872,
+      "cache_file": "sources/.local/objects/31bd28620807efee1768209c51699376640d38bbd8d74f35405b4b5acd7e4498.bin",
+      "requested_url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/16-evaluation.md",
+      "resolved_url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/16-evaluation.md",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:27:06+00:00",
+      "declared_source_version": "text-sha256:0bebbb9e2b03e30edcf0cf5696a357534536d28902bc485d025b2802529db5fc",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:27:06+00:00",
+    "status": "saved"
+  }
+}

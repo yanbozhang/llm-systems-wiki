@@ -8,6 +8,7 @@
 
 - [策略优化与GRPO](../../../wiki/topics/策略优化与GRPO.md)
 - [偏好学习与DPO](../../../wiki/topics/偏好学习与DPO.md)
+- [奖励建模与可验证反馈](../../../wiki/topics/奖励建模与可验证反馈.md)
 - [监督微调与LoRA](../../../wiki/topics/监督微调与LoRA.md)
 
 ## 阅读与版本
