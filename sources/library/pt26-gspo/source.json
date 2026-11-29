@@ -1,0 +1,16 @@
+{
+  "id": "pt26-gspo",
+  "title": "Group Sequence Policy Optimization",
+  "url": "https://arxiv.org/html/2507.18071v2",
+  "version": "text-sha256:7d4d35a14b73bfde3d543f73209da61eb9ad943a09de7596cf739424582933c2",
+  "text_sha256": "7d4d35a14b73bfde3d543f73209da61eb9ad943a09de7596cf739424582933c2",
+  "native_version": "arXiv:2507.18071v2",
+  "published_at": null,
+  "version_date": "2025-07-28",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "v2 §2–4概率比、序列长度归一化与裁剪；未复现",
+  "locator": "§2–4",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

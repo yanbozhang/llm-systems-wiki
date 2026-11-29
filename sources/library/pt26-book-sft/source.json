@@ -1,0 +1,15 @@
+{
+  "id": "pt26-book-sft",
+  "title": "RLHF Book：Instruction Tuning",
+  "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/04-instruction-tuning.md",
+  "version": "text-sha256:34cd28dc0e1e97881e42f660ac85757976ca17c163d9b9a985e08bbe8fce849d",
+  "text_sha256": "34cd28dc0e1e97881e42f660ac85757976ca17c163d9b9a985e08bbe8fce849d",
+  "native_version": "b0926fd5f57c64295a086ebabcd8a04e4c71cce7",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "textbook",
+  "reading_scope": "固定提交的SFT章节概念、数据与实践组织；未完成全课程",
+  "locator": "Chapter 4",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

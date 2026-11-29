@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-sft-code",
+  "title": "TRL v1.19.0：SFT标签与模板实现",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/trainer/sft_trainer.py",
+  "version": "text-sha256:3803b20c99cba667cab5844041b165a7c2ae3ae71fed81a2b1bc8308774da03f",
+  "text_sha256": "3803b20c99cba667cab5844041b165a7c2ae3ae71fed81a2b1bc8308774da03f",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "source_code",
+  "reading_scope": "模板警告、停止token、build_labels、截断与packing相关路径；非全文件逐行审计",
+  "locator": "SFTTrainer.__init__; _prepare_dataset; build_labels",
+  "archive_policy": "源码仅本地缓存；未在本轮核对再分发许可"
+}

@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-trl119-grpo-config",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "a7c7e1ec8e612e481e8378f464bafbb6a39ebbf446b9a0142a3057876c744d28",
+      "bytes": 75290,
+      "cache_file": "sources/.local/objects/a7c7e1ec8e612e481e8378f464bafbb6a39ebbf446b9a0142a3057876c744d28.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/trainer/grpo_config.py",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/trainer/grpo_config.py",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "source_code",
+      "retrieved_at": "2026-11-28T11:30:03+00:00",
+      "declared_source_version": "text-sha256:66901bf7845d6d011f2fdc6ebb91ad131a0532e72b32b366fdcb6e443e2f1019",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:30:03+00:00",
+    "status": "saved"
+  }
+}

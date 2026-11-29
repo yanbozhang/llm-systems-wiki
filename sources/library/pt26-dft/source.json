@@ -1,0 +1,16 @@
+{
+  "id": "pt26-dft",
+  "title": "Dynamic Fine-Tuning：SFT的奖励重解释",
+  "url": "https://arxiv.org/html/2508.05629v3",
+  "version": "text-sha256:ec95f34e2b6bbd85feeabf9b0d740d6351f4a32f36e75215398fd3d80e095f94",
+  "text_sha256": "ec95f34e2b6bbd85feeabf9b0d740d6351f4a32f36e75215398fd3d80e095f94",
+  "native_version": "arXiv:2508.05629v3",
+  "published_at": null,
+  "version_date": "2026-02-27",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "v3损失与token概率加权相关段落，结合TRL文档；未复现",
+  "locator": "Dynamic Fine-Tuning objective",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pt26-vespo",
+  "title": "VESPO：Variational Sequence-Level Soft Policy Optimization",
+  "url": "https://arxiv.org/html/2602.10693v3",
+  "version": "text-sha256:ab7433c423b4e3dc63b08d48b3db7e1c38caca730de625907dff98b64580cc52",
+  "text_sha256": "ab7433c423b4e3dc63b08d48b3db7e1c38caca730de625907dff98b64580cc52",
+  "native_version": "arXiv:2602.10693v3",
+  "published_at": null,
+  "version_date": "2026-05-08",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "v3摘要、序列软权重方法与支持边界相关段落；未复现",
+  "locator": "Method; sequence-level soft weighting",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

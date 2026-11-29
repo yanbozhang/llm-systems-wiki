@@ -1,4 +1,11 @@
 [
+  {"id": "rel-sft-opd", "from": "sft", "to": "on-policy-distillation", "type": "prerequisite", "basis": "先理解条件监督、mask和参数更新，再区分学生前缀蒸馏", "version": 1},
+  {"id": "rel-sft-reward", "from": "sft", "to": "reward-modeling", "type": "related", "basis": "从示范监督扩展到偏好与可验证反馈，不声称方法优劣", "version": 1},
+  {"id": "rel-reward-policy", "from": "reward-modeling", "to": "policy-optimization", "type": "related", "basis": "策略更新需要先明确奖励语义与审计边界", "version": 1},
+  {"id": "rel-reward-preference", "from": "reward-modeling", "to": "preference", "type": "related", "basis": "成对偏好与奖励重参数化的共同假设", "version": 1},
+  {"id": "rel-policy-posttrain", "from": "policy-optimization", "to": "posttraining-systems", "type": "prerequisite", "basis": "概率比、old/reference和归约是异步训练审计的前置", "version": 1},
+  {"id": "rel-opd-posttrain", "from": "on-policy-distillation", "to": "posttraining-systems", "type": "related", "basis": "蒸馏也需版本、预算、词表和独立验收", "version": 1},
+  {"id": "rel-posttrain-protocol", "from": "posttraining-systems", "to": "benchmark-protocol", "type": "related", "basis": "冻结配置、独立测试与可复查证据", "version": 1},
   {
     "id": "rel-transformer-pretraining",
     "from": "transformer",

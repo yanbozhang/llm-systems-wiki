@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-grpo",
+  "title": "TRL v1.19.0：GRPO文档",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/grpo_trainer.md",
+  "version": "text-sha256:8ee448d921f24c98dcc3880953de08c60fa3df69875aff786476c1ac6d0fd899",
+  "text_sha256": "8ee448d921f24c98dcc3880953de08c60fa3df69875aff786476c1ac6d0fd899",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "优势、loss类型、奖励缩放与主要实现边界；未运行训练器",
+  "locator": "Advantages; Loss; GRPOConfig",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

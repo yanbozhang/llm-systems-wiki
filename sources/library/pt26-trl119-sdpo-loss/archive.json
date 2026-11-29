@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-trl119-sdpo-loss",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "530b571c0001bbf85bb0c78725d32645a4d7155660e22e41580fab5c9f7041e4",
+      "bytes": 6049,
+      "cache_file": "sources/.local/objects/530b571c0001bbf85bb0c78725d32645a4d7155660e22e41580fab5c9f7041e4.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/experimental/sdpo/loss_utils.py",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/trl/experimental/sdpo/loss_utils.py",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "source_code",
+      "retrieved_at": "2026-11-28T11:29:02+00:00",
+      "declared_source_version": "text-sha256:721f17dcff4a23c4bfe104847b84b8cf69f8ca895dcd66593fb0948ec68f868d",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:29:02+00:00",
+    "status": "saved"
+  }
+}

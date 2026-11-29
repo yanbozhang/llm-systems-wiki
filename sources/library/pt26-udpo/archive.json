@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-udpo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "91784606352b219cf605c28d54b34802f6fd824408f7995d234fe3b20d6a0eb1",
+      "bytes": 589417,
+      "cache_file": "sources/.local/objects/91784606352b219cf605c28d54b34802f6fd824408f7995d234fe3b20d6a0eb1.bin",
+      "requested_url": "https://arxiv.org/html/2607.03248",
+      "resolved_url": "https://arxiv.org/html/2607.03248",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:35:24+00:00",
+      "declared_source_version": "text-sha256:be2f956e7003a1ca6ddc126080eb4baa6792dd43e681216990ec68ffbd1d1f57",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:35:24+00:00",
+    "status": "saved"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "pt26-effort",
+  "title": "Reasoning Effort：On-Policy Distillation or Reinforcement Learning?",
+  "url": "https://arxiv.org/html/2611.32131v1",
+  "version": "text-sha256:00809a34aeed0f67dcc3e3f3b7e9169a74a8b18cec0196282e89ed0e9679acae",
+  "text_sha256": "00809a34aeed0f67dcc3e3f3b7e9169a74a8b18cec0196282e89ed0e9679acae",
+  "native_version": "arXiv:2611.32131v1",
+  "published_at": "2026-11-24",
+  "version_date": "2026-11-24",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§1–5中压缩、分档、状态覆盖与稠密锚的相关段落；非全文逐图复核，未复现",
+  "locator": "§3–5",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

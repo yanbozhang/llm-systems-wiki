@@ -1,0 +1,16 @@
+{
+  "id": "pt26-r1",
+  "title": "DeepSeek-R1：推理强化学习与蒸馏配方",
+  "url": "https://arxiv.org/html/2501.12948v2",
+  "version": "text-sha256:c02c7cce2aa44b4fb40126855db8a2735bfb1d54a947a493dfcd4606ce38adee",
+  "text_sha256": "c02c7cce2aa44b4fb40126855db8a2735bfb1d54a947a493dfcd4606ce38adee",
+  "native_version": "arXiv:2501.12948v2",
+  "published_at": null,
+  "version_date": "2026-01-04",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "v2摘要与R1-Zero、冷启动、RL及蒸馏阶段说明；未复现训练和成绩",
+  "locator": "R1-Zero; R1 training stages; Distillation",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

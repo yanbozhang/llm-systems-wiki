@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-gkd",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "ad08bcefedd6def0bf0b730c8e46ab43fa481af41c3d84e2c5a01b7cf10daf2d",
+      "bytes": 227570,
+      "cache_file": "sources/.local/objects/ad08bcefedd6def0bf0b730c8e46ab43fa481af41c3d84e2c5a01b7cf10daf2d.bin",
+      "requested_url": "https://arxiv.org/html/2306.13649",
+      "resolved_url": "https://arxiv.org/html/2306.13649",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:28:43+00:00",
+      "declared_source_version": "text-sha256:e84fd906f22e987085c633b797b28b7ddaea0dd2d1102e10d1f543ee7f17308c",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:28:43+00:00",
+    "status": "saved"
+  }
+}

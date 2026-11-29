@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-sdft",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "f5374dc28de3d27ab143d9b005dcb0ebb5e08059a83b0e396c69dd25024d7a8d",
+      "bytes": 296191,
+      "cache_file": "sources/.local/objects/f5374dc28de3d27ab143d9b005dcb0ebb5e08059a83b0e396c69dd25024d7a8d.bin",
+      "requested_url": "https://arxiv.org/html/2601.19897",
+      "resolved_url": "https://arxiv.org/html/2601.19897",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:33:42+00:00",
+      "declared_source_version": "text-sha256:10ae645c8d1c2f4e18d5486de53e6b69e7585c4e9f38c74b718b10dfb9b3c05a",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:33:42+00:00",
+    "status": "saved"
+  }
+}

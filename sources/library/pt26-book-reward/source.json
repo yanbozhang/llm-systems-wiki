@@ -1,0 +1,15 @@
+{
+  "id": "pt26-book-reward",
+  "title": "RLHF Book：Reward Modeling",
+  "url": "https://raw.githubusercontent.com/natolambert/rlhf-book/b0926fd5f57c64295a086ebabcd8a04e4c71cce7/book/chapters/05-reward-models.md",
+  "version": "text-sha256:27f0c6ef543f31db1963c59b36c4d246ad2a1e220ac2ef395a73f838dd1e399d",
+  "text_sha256": "27f0c6ef543f31db1963c59b36c4d246ad2a1e220ac2ef395a73f838dd1e399d",
+  "native_version": "b0926fd5f57c64295a086ebabcd8a04e4c71cce7",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "textbook",
+  "reading_scope": "固定提交的Bradley–Terry、ORM/PRM与实现边界；未完成全课程",
+  "locator": "Chapter 5",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

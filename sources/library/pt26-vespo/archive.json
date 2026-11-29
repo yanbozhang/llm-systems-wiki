@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-vespo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "c208cbbc88f08107d04fd2673963f19d1a20bcde15e92d0df65fda018f6bff6b",
+      "bytes": 501444,
+      "cache_file": "sources/.local/objects/c208cbbc88f08107d04fd2673963f19d1a20bcde15e92d0df65fda018f6bff6b.bin",
+      "requested_url": "https://arxiv.org/html/2602.10693",
+      "resolved_url": "https://arxiv.org/html/2602.10693",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:35:24+00:00",
+      "declared_source_version": "text-sha256:ab7433c423b4e3dc63b08d48b3db7e1c38caca730de625907dff98b64580cc52",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:35:24+00:00",
+    "status": "saved"
+  }
+}

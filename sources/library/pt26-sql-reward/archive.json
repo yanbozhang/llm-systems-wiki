@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-sql-reward",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "36839d1f87cfce9da89fdcc4494cd05f5d6fef99088f6e1ff7cd60ab400e2ba9",
+      "bytes": 258863,
+      "cache_file": "sources/.local/objects/36839d1f87cfce9da89fdcc4494cd05f5d6fef99088f6e1ff7cd60ab400e2ba9.bin",
+      "requested_url": "https://arxiv.org/html/2611.34363",
+      "resolved_url": "https://arxiv.org/html/2611.34363",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:33:35+00:00",
+      "declared_source_version": "text-sha256:5e8e76832ea7d1537af0c16cba856ef99a481dc967a38febed10eac1ffb88888",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:33:35+00:00",
+    "status": "saved"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-opd-blog",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "80354c2f7d24e4b83e35d354068919c34608670a0b44a6930a841f9601f67680",
+      "bytes": 174050,
+      "cache_file": "sources/.local/objects/80354c2f7d24e4b83e35d354068919c34608670a0b44a6930a841f9601f67680.bin",
+      "requested_url": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+      "resolved_url": "https://thinkingmachines.ai/blog/on-policy-distillation/",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:28:59+00:00",
+      "declared_source_version": "text-sha256:5fcd9840e58a8a364b88d6d078e2526f4c039c949234206e59784282a74a6cc7",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:28:59+00:00",
+    "status": "saved"
+  }
+}

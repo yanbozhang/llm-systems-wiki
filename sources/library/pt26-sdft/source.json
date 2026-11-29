@@ -1,0 +1,16 @@
+{
+  "id": "pt26-sdft",
+  "title": "SDFT：Self-Distillation Enables Continual Learning",
+  "url": "https://arxiv.org/html/2601.19897v2",
+  "version": "text-sha256:10ae645c8d1c2f4e18d5486de53e6b69e7585c4e9f38c74b718b10dfb9b3c05a",
+  "text_sha256": "10ae645c8d1c2f4e18d5486de53e6b69e7585c4e9f38c74b718b10dfb9b3c05a",
+  "native_version": "arXiv:2601.19897v2",
+  "published_at": null,
+  "version_date": "2026-08-07",
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "§3、EMA教师与forward/reverse KL选择，结合后续保留能力研究；未复现",
+  "locator": "§3 Practical Implementation",
+  "archive_policy": "第三方全文仅本地保存，不随仓库分发"
+}

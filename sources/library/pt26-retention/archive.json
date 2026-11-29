@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-retention",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "f31f4f2b9fa372c7b019cbbcbe1d6f93c4a05068654f1fc374819f403a1c7567",
+      "bytes": 434800,
+      "cache_file": "sources/.local/objects/f31f4f2b9fa372c7b019cbbcbe1d6f93c4a05068654f1fc374819f403a1c7567.bin",
+      "requested_url": "https://arxiv.org/html/2611.34579v1",
+      "resolved_url": "https://arxiv.org/html/2611.34579v1",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:25:16+00:00",
+      "declared_source_version": "text-sha256:86059b5a82731ed10d96986bfb00482f7b71c78c72898979845776680ce4310c",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:25:16+00:00",
+    "status": "saved"
+  }
+}

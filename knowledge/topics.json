@@ -129,8 +129,8 @@
       "LoRA"
     ],
     "coverage": "source_guided",
-    "page_version": 4,
-    "last_checked": "2026-10-25",
+    "page_version": 5,
+    "last_checked": "2026-11-28",
     "learning_objectives": [
       "核验模板mask和监督目标",
       "推导LoRA参数梯度",
@@ -153,8 +153,8 @@
     "page": "wiki/topics/偏好学习与DPO.md",
     "aliases": [],
     "coverage": "source_guided",
-    "page_version": 3,
-    "last_checked": "2026-10-24",
+    "page_version": 4,
+    "last_checked": "2026-11-28",
     "learning_objectives": [
       "推导KL重参数化",
       "核算DPO稳定损失和梯度",
@@ -177,8 +177,8 @@
     "page": "wiki/topics/策略优化与GRPO.md",
     "aliases": [],
     "coverage": "source_guided",
-    "page_version": 4,
-    "last_checked": "2026-10-25",
+    "page_version": 5,
+    "last_checked": "2026-11-28",
     "learning_objectives": [
       "计算组优势及缺失奖励边界",
       "推导裁剪梯度与old冻结作用",
@@ -193,6 +193,51 @@
       "policy-optimization-clipping",
       "policy-optimization-kl-reduction"
     ]
+  },
+  {
+    "id": "reward-modeling",
+    "title": "奖励建模与可验证反馈",
+    "module": "training",
+    "page": "wiki/topics/奖励建模与可验证反馈.md",
+    "aliases": ["Reward Modeling", "RLHF", "RLVR", "PRM"],
+    "coverage": "source_guided",
+    "page_version": 1,
+    "last_checked": "2026-11-28",
+    "learning_objectives": ["区分比较分数与真值", "计算多奖励归一化顺序的影响", "审计验证器覆盖和误接受"],
+    "depth": "worked", "practice_status": "designed",
+    "deliverable": "偏好梯度、多奖励优势和验证器审计三张对照表",
+    "example": "examples/training/reward-modeling.py",
+    "unit_ids": ["reward-pairwise", "reward-normalization", "reward-audit"]
+  },
+  {
+    "id": "on-policy-distillation",
+    "title": "On-Policy蒸馏与自蒸馏",
+    "module": "training",
+    "page": "wiki/topics/OnPolicy蒸馏与自蒸馏.md",
+    "aliases": ["OPD", "On-Policy Distillation", "GKD", "SDPO", "SDFT", "MOPD"],
+    "coverage": "source_guided",
+    "page_version": 1,
+    "last_checked": "2026-11-28",
+    "learning_objectives": ["比较示范与学生前缀分布", "核对KL方向与学生梯度", "解释top-k尾部及词表对齐边界"],
+    "depth": "worked", "practice_status": "designed",
+    "deliverable": "前缀覆盖、KL梯度和top-k反例及教师信息合同",
+    "example": "examples/training/distillation.py",
+    "unit_ids": ["opd-prefix", "opd-divergence", "opd-support"]
+  },
+  {
+    "id": "posttraining-systems",
+    "title": "后训练系统与实验设计",
+    "module": "training",
+    "page": "wiki/topics/后训练系统与实验设计.md",
+    "aliases": ["post-training", "异步训练", "staleness", "retention"],
+    "coverage": "source_guided",
+    "page_version": 1,
+    "last_checked": "2026-11-28",
+    "learning_objectives": ["核算概率比与ESS", "审计rollout版本与反馈合同", "在验证集联合旧能力和成本选点"],
+    "depth": "worked", "practice_status": "designed",
+    "deliverable": "采样诊断、样本准入记录和保留能力感知的实验协议",
+    "example": "examples/training/posttraining-systems.py",
+    "unit_ids": ["posttrain-importance", "posttrain-rollout", "posttrain-selection"]
   },
   {
     "id": "prefill-decode",

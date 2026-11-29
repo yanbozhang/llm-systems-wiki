@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-gdpo",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "622b150cf7c1b9d8b8df5170a42ebf86f6867416b963a38bdcf55706d517fb8f",
+      "bytes": 337610,
+      "cache_file": "sources/.local/objects/622b150cf7c1b9d8b8df5170a42ebf86f6867416b963a38bdcf55706d517fb8f.bin",
+      "requested_url": "https://arxiv.org/html/2601.05242",
+      "resolved_url": "https://arxiv.org/html/2601.05242",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:35:18+00:00",
+      "declared_source_version": "text-sha256:0c607a86f5c2dcac7d24d7ef61170a91968aff57f04bc143774bc414be85e181",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:35:18+00:00",
+    "status": "saved"
+  }
+}

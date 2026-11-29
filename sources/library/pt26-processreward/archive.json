@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-processreward",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "7fa28b0bff9046fe3421da1918048b455f3d948fbbc024068593d416532910f5",
+      "bytes": 157569,
+      "cache_file": "sources/.local/objects/7fa28b0bff9046fe3421da1918048b455f3d948fbbc024068593d416532910f5.bin",
+      "requested_url": "https://arxiv.org/html/2305.20050",
+      "resolved_url": "https://arxiv.org/html/2305.20050",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:35:31+00:00",
+      "declared_source_version": "text-sha256:96804b76155d4044aaae09c21095866d854eee800ddef71a329e3a09e71de297",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:35:31+00:00",
+    "status": "saved"
+  }
+}

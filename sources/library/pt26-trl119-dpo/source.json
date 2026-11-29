@@ -1,0 +1,15 @@
+{
+  "id": "pt26-trl119-dpo",
+  "title": "TRL v1.19.0：DPO文档",
+  "url": "https://raw.githubusercontent.com/huggingface/trl/39c749ed9ce139c594b4e8540fecd0b3cbcf19c9/docs/source/dpo_trainer.md",
+  "version": "text-sha256:43812e394360c47f16f7d7118dd0a15810bd3342534b1a5085630f2f94b892c0",
+  "text_sha256": "43812e394360c47f16f7d7118dd0a15810bd3342534b1a5085630f2f94b892c0",
+  "native_version": "39c749ed9ce139c594b4e8540fecd0b3cbcf19c9",
+  "published_at": null,
+  "checked_at": "2026-11-28",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "标准sigmoid、长度/噪声变体、UDPO及参考模型说明；未运行训练器",
+  "locator": "Loss Types; Compatibility and constraints",
+  "archive_policy": "第三方正文仅本地保存，不随仓库分发"
+}

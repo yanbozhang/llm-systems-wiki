@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-care-opd",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "8f963179415f770013148d5012006191c967498f1b5234721f64d39beb81f374",
+      "bytes": 290783,
+      "cache_file": "sources/.local/objects/8f963179415f770013148d5012006191c967498f1b5234721f64d39beb81f374.bin",
+      "requested_url": "https://arxiv.org/html/2611.34756v1",
+      "resolved_url": "https://arxiv.org/html/2611.34756v1",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:25:14+00:00",
+      "declared_source_version": "text-sha256:08e49ced34b36d2d0fd99b0973ab627dd5e9663782e6757fcc9059bb275d2989",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:25:14+00:00",
+    "status": "saved"
+  }
+}

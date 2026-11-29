@@ -6,9 +6,12 @@
 
 ## 这份资料用在哪里
 
+- [On-Policy蒸馏与自蒸馏](../../../wiki/topics/OnPolicy蒸馏与自蒸馏.md)
 - [策略优化与GRPO](../../../wiki/topics/策略优化与GRPO.md)
+- [后训练系统与实验设计](../../../wiki/topics/后训练系统与实验设计.md)
 - [偏好学习与DPO](../../../wiki/topics/偏好学习与DPO.md)
 - [预训练目标与数据](../../../wiki/topics/预训练目标与数据.md)
+- [奖励建模与可验证反馈](../../../wiki/topics/奖励建模与可验证反馈.md)
 - [监督微调与LoRA](../../../wiki/topics/监督微调与LoRA.md)
 
 ## 阅读与版本

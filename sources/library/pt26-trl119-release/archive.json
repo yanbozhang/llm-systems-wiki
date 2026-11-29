@@ -1,0 +1,22 @@
+{
+  "source_id": "pt26-trl119-release",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "7b2c60221563fcae05a58dcdbb5662f9215e2562e791672f7624623c831a30d6",
+      "bytes": 14963,
+      "cache_file": "sources/.local/objects/7b2c60221563fcae05a58dcdbb5662f9215e2562e791672f7624623c831a30d6.bin",
+      "requested_url": "https://api.github.com/repos/huggingface/trl/releases/latest",
+      "resolved_url": "https://api.github.com/repos/huggingface/trl/releases/latest",
+      "content_type": "application/json; charset=utf-8",
+      "representation": "public_document",
+      "retrieved_at": "2026-11-28T11:23:45+00:00",
+      "declared_source_version": "text-sha256:2e632d1e897b094dc64f1305017bd4e16254f0032e2a85551b44791d51926e7d",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-28T11:23:45+00:00",
+    "status": "saved"
+  }
+}

@@ -1,5 +1,128 @@
 [
   {
+    "id": "claim-reward-pairwise-v1", "topic": "reward-modeling",
+    "text": "Bradley–Terry偏好模型由同提示的奖励分数差得到成对偏好概率，共同分数偏移不可辨识；该概率不自动等于任务正确率。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "有限分数、明确的成对标注协议；不声称真实偏好必然可传递或已经校准",
+    "evidence": [
+      {"source_id": "instructgpt", "source_version": "text-sha256:67c4a350fdd70e374d887083045be465d3a6da270bc2d0883a8e980d8d279029", "locator": "§3.5 Reward modeling"},
+      {"source_id": "pt26-book-reward", "source_version": "text-sha256:27f0c6ef543f31db1963c59b36c4d246ad2a1e220ac2ef395a73f838dd1e399d", "locator": "Training a Bradley-Terry Reward Model"}
+    ]
+  },
+  {
+    "id": "claim-reward-normalization-v1", "topic": "reward-modeling",
+    "text": "多奖励先求和再归一化与逐奖励归一化再组合一般产生不同优势；单组算例不包含完整GDPO的跨提示batch归一化。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "固定奖励方向、尺度、权重和std约定；不宣称逐维归一化对所有任务更优",
+    "evidence": [
+      {"source_id": "pt26-gdpo", "source_version": "text-sha256:0c607a86f5c2dcac7d24d7ef61170a91968aff57f04bc143774bc414be85e181", "locator": "§2–3"},
+      {"source_id": "pt26-trl119-grpo-config", "source_version": "text-sha256:66901bf7845d6d011f2fdc6ebb91ad131a0532e72b32b366fdcb6e443e2f1019", "locator": "multi_objective_aggregation"}
+    ]
+  },
+  {
+    "id": "claim-reward-audit-v1", "topic": "reward-modeling",
+    "text": "验证器覆盖、误接受和误拒绝应与训练奖励分开审计；更可靠的代理奖励不自动保证训练后的独立任务收益。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "独立审计标签和明确故障协议；SQL论文仅在其数据库、任务与种子条件下报告结果",
+    "evidence": [
+      {"source_id": "pt26-sql-reward", "source_version": "text-sha256:5e8e76832ea7d1537af0c16cba856ef99a481dc967a38febed10eac1ffb88888", "locator": "§1; Tables 1–2; training seed limitations"},
+      {"source_id": "pt26-rewardbench", "source_version": "text-sha256:eded61d4505920308080fda4c030d794bdd16f3dff3578c574920a0107b00cbd", "locator": "Dataset and evaluation categories"}
+    ]
+  },
+  {
+    "id": "claim-opd-prefix-v1", "topic": "on-policy-distillation",
+    "text": "OPD让教师在学生生成的前缀上提供指导；固定历史上新生成的回复可在回复层on-policy，但不保证整个环境历史on-policy。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "固定前缀上的局部梯度，未对采样分布反传；teacher可靠性与历史覆盖另需验证",
+    "evidence": [
+      {"source_id": "pt26-gkd", "source_version": "text-sha256:e84fd906f22e987085c633b797b28b7ddaea0dd2d1102e10d1f543ee7f17308c", "locator": "§3 Eq.4–5; Algorithm 1"},
+      {"source_id": "pt26-opd-blog", "source_version": "text-sha256:5fcd9840e58a8a364b88d6d078e2526f4c039c949234206e59784282a74a6cc7", "locator": "On-policy versus off-policy"},
+      {"source_id": "pt26-care-opd", "source_version": "text-sha256:08e49ced34b36d2d0fd99b0973ab627dd5e9663782e6757fcc9059bb275d2989", "locator": "§3.1–3.4"}
+    ]
+  },
+  {
+    "id": "claim-opd-divergence-v1", "topic": "on-policy-distillation",
+    "text": "OPD的前缀来源与KL方向是独立设计轴；固定teacher上的forward/reverse KL梯度不同，采样token的停止梯度估计也不同于直接求导log概率差。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "固定前缀、共同词表、正温度；局部梯度不声称是完整轨迹期望总梯度",
+    "evidence": [
+      {"source_id": "pt26-gkd", "source_version": "text-sha256:e84fd906f22e987085c633b797b28b7ddaea0dd2d1102e10d1f543ee7f17308c", "locator": "§3.1"},
+      {"source_id": "pt26-sdpo", "source_version": "text-sha256:03db2c69530ca7c00d957f74d73b5fa0032b9d16c12eb57ed4edf7fa33c43810", "locator": "§2 Eq.1"},
+      {"source_id": "pt26-sdft", "source_version": "text-sha256:10ae645c8d1c2f4e18d5486de53e6b69e7585c4e9f38c74b718b10dfb9b3c05a", "locator": "§3 Practical Implementation"},
+      {"source_id": "pt26-trl119-sdpo-loss", "source_version": "text-sha256:721f17dcff4a23c4bfe104847b84b8cf69f8ca895dcd66593fb0948ec68f868d", "locator": "compute_divergence; compute_sampled_token_self_distillation_loss"}
+    ]
+  },
+  {
+    "id": "claim-opd-support-v1", "topic": "on-policy-distillation",
+    "text": "top-k重归一化只比较条件分布，尾部桶保留遗漏总质量但丢失其内部差异；同词表大小不能代替token语义对齐。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "共同前缀、共同索引和正概率；仅计算局部reverse KL，不实现跨tokenizer蒸馏",
+    "evidence": [
+      {"source_id": "pt26-trl119-sdpo-loss", "source_version": "text-sha256:721f17dcff4a23c4bfe104847b84b8cf69f8ca895dcd66593fb0948ec68f868d", "locator": "add_tail_bucket; compute_topk_self_distillation_loss"},
+      {"source_id": "pt26-trl119-distillation", "source_version": "text-sha256:998c88cde884b694a4b9376ffca7a992cdbb63e0f7cfefa06ccebbb12a0c5792", "locator": "Vocabulary constraints; Computing the loss"}
+    ]
+  },
+  {
+    "id": "claim-posttrain-importance-v1", "topic": "posttraining-systems",
+    "text": "准确行为概率与共同支持下，动作级重要性加权可重写固定状态的期望；裁剪改变估计，ESS改善不等于无偏或任务更好。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "有限动作与log概率，不修复历史分布；训练推理数值差异与策略滞后需分开诊断",
+    "evidence": [
+      {"source_id": "pt26-trl119-asyncgrpo", "source_version": "text-sha256:b02b471e5b31f0d0ee717ca7414e8b05a8679b30c5e51c57bc5b18f050642ef6", "locator": "Sampling distribution; importance ratios"},
+      {"source_id": "pt26-mismatch", "source_version": "text-sha256:93de19fbd38f91ad97b1b26d4748e60d5c088315952d6a1295faf3b52c639401", "locator": "§1–3 discrepancy and lag"}
+    ]
+  },
+  {
+    "id": "claim-posttrain-rollout-v1", "topic": "posttraining-systems",
+    "text": "异步后训练需保留样本生成版本、行为概率、tokenizer、反馈版本与有效mask；元数据准入通过不能代替奖励或数值正确性验证。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "教学门禁不是完整框架调度器；实际协议还需模板、任务/轮次、截断与采样支持",
+    "evidence": [
+      {"source_id": "pt26-trl119-asyncgrpo", "source_version": "text-sha256:b02b471e5b31f0d0ee717ca7414e8b05a8679b30c5e51c57bc5b18f050642ef6", "locator": "Concurrency; Staleness"},
+      {"source_id": "pt26-trl119-asyncdistillation", "source_version": "text-sha256:14e95099f015851654db58517254667dad28f98c8636286e8c4bba236375a409", "locator": "Samples; generated/forwarded/trained tokens"}
+    ]
+  },
+  {
+    "id": "claim-posttrain-selection-v1", "topic": "posttraining-systems",
+    "text": "后训练选点应分别检查新任务、各旧能力与总成本；只优化新任务峰值会改变SFT与自蒸馏比较，最终测试不应参与选点。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_and_original_teaching_model", "replicated": false,
+    "conditions": "本库门禁为原创设计建议；来源论文ToolUse子实验共用选择/报告集，不冒称全实验严格隔离",
+    "evidence": [
+      {"source_id": "pt26-retention", "source_version": "text-sha256:86059b5a82731ed10d96986bfb00482f7b71c78c72898979845776680ce4310c", "locator": "§4–7"},
+      {"source_id": "pt26-book-evaluation", "source_version": "text-sha256:0bebbb9e2b03e30edcf0cf5696a357534536d28902bc485d025b2802529db5fc", "locator": "Chapter 16"}
+    ]
+  },
+  {
+    "id": "claim-sft-posttraining-2026", "topic": "sft",
+    "text": "SFT的模板监督、停止token与packing行为需固定实现版本；学习率和选点协议也会影响新任务收益与旧能力保留的比较。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_or_synthesis", "replicated": false,
+    "conditions": "TRL v1.19.0特定实现；SFT/SDFT研究限于作者模型任务与调参范围",
+    "evidence": [
+      {"source_id": "pt26-trl119-sft-code", "source_version": "text-sha256:3803b20c99cba667cab5844041b165a7c2ae3ae71fed81a2b1bc8308774da03f", "locator": "Template checks; build_labels"},
+      {"source_id": "pt26-retention", "source_version": "text-sha256:86059b5a82731ed10d96986bfb00482f7b71c78c72898979845776680ce4310c", "locator": "§4–7"}
+    ]
+  },
+  {
+    "id": "claim-preference-posttraining-2026", "topic": "preference",
+    "text": "当前DPOTrainer支持不同噪声与长度目标，类名不足以确定标准DPO；UDPO的无偏讨论依赖明确的偏好噪声模型与参数条件。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_or_synthesis", "replicated": false,
+    "conditions": "固定TRL v1.19.0和UDPO v2；不推广为任意裁判偏差下的保证",
+    "evidence": [
+      {"source_id": "pt26-trl119-dpo", "source_version": "text-sha256:43812e394360c47f16f7d7118dd0a15810bd3342534b1a5085630f2f94b892c0", "locator": "Loss Types"},
+      {"source_id": "pt26-udpo", "source_version": "text-sha256:be2f956e7003a1ca6ddc126080eb4baa6792dd43e681216990ec68ffbd1d1f57", "locator": "Noise model and parameter assumptions"}
+    ]
+  },
+  {
+    "id": "claim-policy-posttraining-2026", "topic": "policy-optimization",
+    "text": "GRPO系列应按优势、概率比、更新约束和归约分母分别比较；TRL v1.19.0默认dapo归约和beta=0不能冒称原始GRPO全目标。",
+    "version": 1, "status": "active", "evidence_mode": "source_statement_or_synthesis", "replicated": false,
+    "conditions": "框架默认值不是性能推荐，论文完整配方也不由一个loss_type复现",
+    "evidence": [
+      {"source_id": "pt26-trl119-grpo-config", "source_version": "text-sha256:66901bf7845d6d011f2fdc6ebb91ad131a0532e72b32b366fdcb6e443e2f1019", "locator": "GRPOConfig field defaults"},
+      {"source_id": "pt26-dapo", "source_version": "text-sha256:18722488ff21cf662c44db3e2b4d5d883dfacbf1e1df907680cf6ef72533e139", "locator": "§3"}
+    ]
+  },
+  {
     "id": "claim-transformer-v1",
     "topic": "transformer",
     "text": "因果自注意力用掩码阻止位置访问未来 token。",
