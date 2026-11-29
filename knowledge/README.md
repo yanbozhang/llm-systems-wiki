@@ -1,6 +1,12 @@
 # 知识清单
 
-这个目录供网站和检查工具使用。普通读者可直接打开[知识点索引](../docs/知识点索引.md)或[阅读网站](https://yanbozhang.github.io/llm-systems-wiki/)。
+本目录管理底层知识的身份、层级与关联，供网站和检查工具共同使用。普通读者先看[系统介绍](../docs/大模型持续学习知识库.md)或[知识点索引](../docs/知识点索引.md)，无需直接阅读JSON。
+
+## 基础层级
+
+`modules.json → topics.json → units.json`分别管理模块、主题和知识点。模块是同一维度的工程职责分类；主题归属模块，知识点归属主题。正文位于`wiki/`，教学函数位于`examples/`，清单只登记关系，不复制正文。
+
+## 清单职责
 
 | 文件 | 管理的对象 |
 |---|---|
@@ -12,4 +18,8 @@
 | relations.json | 前置知识和相关阅读关系 |
 | frontiers.json | 模块研究进展、截止日期、基础主题与来源 |
 
-来源身份的唯一清单是[sources.json](../sources/manifest/sources.json)。不要手工维护另一份正文副本；修改正文时同步受影响的清单和引用，流程见[贡献指南](../CONTRIBUTING.md)。
+## 跨维度关联
+
+[行业方向与进展](../industries/README.md)使用独立清单，通过`topic_ids`复用基础主题，不加入模块或知识点计数。能力目标、研究综述和学习路径也是关联视图，而不是额外的底层模块。
+
+来源身份的唯一清单是[sources.json](../sources/manifest/sources.json)。关键声明引用来源版本与定位；来源资料卡记录实际读取范围。修改正文时同步受影响的清单和引用，流程见[贡献指南](../CONTRIBUTING.md)。

@@ -1,12 +1,12 @@
 ---
-import {ArrowRight,ArrowUpRight,GitBranch,BookOpen,Route} from 'lucide-astro';
+import {ArrowRight,ArrowUpRight,GitBranch,BookOpen} from 'lucide-astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SystemVisual from '../components/SystemVisual.astro';
 import ModuleIcon from '../components/ModuleIcon.astro';
 import TopicCard from '../components/TopicCard.astro';
 import GuideFeature from '../components/GuideFeature.astro';
 import IndustryCard from '../components/IndustryCard.astro';
-import {modules,topics,units,paths,moduleGuides,industries} from '../lib/content';
+import {modules,topics,units,paths,moduleGuides,industries,systemOverview} from '../lib/content';
 import {sitePath,REPOSITORY} from '../lib/navigation';
 const selected=['transformer','kv-cache','codex-cli','mobile-agent','rag','benchmark-metrics'].map(id=>topics.find(t=>t.id===id)!);
 ---
@@ -15,8 +15,8 @@ const selected=['transformer','kv-cache','codex-cli','mobile-agent','rag','bench
   <section class="hero">
     <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span><span data-zh="为好奇心，构建一张知识地图" data-en="A FIELD GUIDE FOR CURIOUS BUILDERS">为好奇心，构建一张知识地图</span></div>
       <h1 class="hero-title"><span data-zh="从一个公式，" data-en="Understand the ideas.">从一个公式，</span><br/><em data-zh="走进整个系统。" data-en="Build the systems.">走进整个系统。</em></h1>
-      <p class="hero-description" data-zh="把大模型的论文、公式与源码，连接成真正理解的路径。从 Transformer 到 Agent，每一份好奇，都有一个深入的入口。" data-en="Connect the papers, equations, and source code behind large language models. From Transformers to agents, find a path from curiosity to understanding.">把大模型的论文、公式与源码，连接成真正理解的路径。从 Transformer 到 Agent，每一份好奇，都有一个深入的入口。</p>
-      <div class="hero-actions"><a class="button primary" href={sitePath('/library/')}><span data-zh="开始探索" data-en="Explore the library">开始探索</span><ArrowRight size={17}/></a><a class="button text-button" href={sitePath('/paths/')}><Route size={17}/><span data-zh="找到你的学习路径" data-en="Find your learning path">找到你的学习路径</span></a></div>
+      <p class="hero-description" data-zh={systemOverview.description} data-en={systemOverview.englishDescription}>{systemOverview.description}</p>
+      <div class="hero-actions"><a class="button primary" href={sitePath('/library/')}><span data-zh="开始探索" data-en="Explore the library">开始探索</span><ArrowRight size={17}/></a><a class="button text-button" data-system-overview href={sitePath(systemOverview.url)}><BookOpen size={17}/><span data-zh={systemOverview.title} data-en={systemOverview.english}>{systemOverview.title}</span></a></div>
       <div class="hero-note"><span class="tiny-stack"><i></i><i></i><i></i></span><span data-zh="开源 · 可查证 · 可实践" data-en="Open source. Traceable. Hands-on.">开源 · 可查证 · 可实践</span></div>
     </div><SystemVisual/>
   </section>
