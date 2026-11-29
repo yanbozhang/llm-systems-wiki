@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -67,6 +68,34 @@ class DiagramTests(unittest.TestCase):
     def test_parser_rejects_unknown_endpoints(self):
         with self.assertRaises(ValueError):
             render_diagrams.parse_graph('```mermaid\nflowchart LR\n A["输入"] --> Missing\n```')
+
+    def test_knowledge_preview_keeps_every_topic_including_post_training(self):
+        document = ET.fromstring(render_maps.render(preview=True))
+        text = "".join("".join(node.itertext()) for node in document.findall(".//svg:text", NAMESPACE))
+        for topic in json.loads((ROOT / "knowledge/topics.json").read_text()):
+            self.assertIn(topic["title"], text, topic["id"])
+        self.assertIn("On-Policy蒸馏与自蒸馏", text)
+        self.assertNotIn("预览仅列各模块首项", text)
+
+    def test_compact_preview_wraps_between_topics_without_splitting_opd(self):
+        titles = ["偏好学习与DPO", "策略优化与GRPO", "On-Policy蒸馏与自蒸馏"]
+        lines = render_maps.compact_lines(titles)
+        for title in titles:
+            self.assertTrue(any(title in line for line in lines))
+        self.assertLessEqual(len(lines), len(titles))
+
+    def test_preview_includes_a_new_registry_topic_without_manual_updates(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "knowledge").mkdir()
+            for name in ("modules", "topics", "units", "capabilities"):
+                rows = json.loads((ROOT / "knowledge" / f"{name}.json").read_text())
+                if name == "topics":
+                    rows.append({"id": "future-training", "module": "training", "title": "未来训练 A&B"})
+                (root / "knowledge" / f"{name}.json").write_text(json.dumps(rows))
+            document = ET.fromstring(render_maps.render(root=root, preview=True))
+            text = "".join("".join(node.itertext()) for node in document.findall(".//svg:text", NAMESPACE))
+            self.assertIn("未来训练 A&B", text)
 
     def test_parser_never_silently_drops_unsupported_edges(self):
         with self.assertRaises(ValueError):

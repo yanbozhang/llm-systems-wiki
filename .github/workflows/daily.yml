@@ -1,7 +1,5 @@
-name: 每日来源巡检
+name: 手动来源巡检（定时已停用）
 on:
-  schedule:
-    - cron: '0 0 * * *'
   workflow_dispatch:
 permissions:
   contents: write

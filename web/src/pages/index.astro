@@ -4,7 +4,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import SystemVisual from '../components/SystemVisual.astro';
 import ModuleIcon from '../components/ModuleIcon.astro';
 import TopicCard from '../components/TopicCard.astro';
-import {modules,topics,units,paths} from '../lib/content';
+import GuideFeature from '../components/GuideFeature.astro';
+import {modules,topics,units,paths,moduleGuides} from '../lib/content';
 import {sitePath,REPOSITORY} from '../lib/navigation';
 const selected=['transformer','kv-cache','codex-cli','mobile-agent','rag','benchmark-metrics'].map(id=>topics.find(t=>t.id===id)!);
 ---
@@ -19,7 +20,8 @@ const selected=['transformer','kv-cache','codex-cli','mobile-agent','rag','bench
     </div><SystemVisual/>
   </section>
   <section class="stats-strip" aria-label="知识库概况"><div><strong>{modules.length}<span>/</span></strong><span data-zh="知识模块" data-en="Knowledge areas">知识模块</span></div><div><strong>{topics.length}<span>/</span></strong><span data-zh="深入主题" data-en="In-depth topics">深入主题</span></div><div><strong>{units.length}<span>/</span></strong><span data-zh="可探索知识点" data-en="Knowledge units">可探索知识点</span></div><div><strong>{paths.length}<span>/</span></strong><span data-zh="系统学习路径" data-en="Learning paths">系统学习路径</span></div><p data-zh="每个知识点，连接\n公式、代码与结构图。" data-en="Every idea connects\nequations, code, and diagrams.">每个知识点，连接<br/>公式、代码与结构图。</p></section>
-  <section class="home-section"><div class="section-heading"><div><span class="section-kicker">01 / THE KNOWLEDGE STACK</span><h2 data-zh={`一张地图，${modules.length}个入口。`} data-en={`One map. ${modules.length} ways in.`}>一张地图，{modules.length}个入口。</h2></div><a class="inline-link" href={sitePath('/guides/map/')}><span data-zh="查看能力地图" data-en="View capability map">查看能力地图</span><ArrowUpRight size={16}/></a></div>
+  {moduleGuides.map(guide => <GuideFeature guide={guide}/>)}
+  <section class="home-section"><div class="section-heading"><div><span class="section-kicker">01 / THE KNOWLEDGE STACK</span><h2 data-zh={`一张地图，${modules.length}个入口。`} data-en={`One map. ${modules.length} ways in.`}>一张地图，{modules.length}个入口。</h2></div><div class="section-map-links"><a class="inline-link" data-knowledge-map href={sitePath('/知识地图.svg')} target="_blank" rel="noopener noreferrer"><span data-zh="查看完整知识地图" data-en="View knowledge map">查看完整知识地图</span><ArrowUpRight size={16}/></a><a class="inline-link" href={sitePath('/guides/map/')}><span data-zh="查看能力地图" data-en="View capability map">查看能力地图</span><ArrowUpRight size={16}/></a></div></div>
     <div class="module-grid">{modules.map(m=>{const count=topics.filter(t=>t.module===m.id).length;const unitCount=units.filter(u=>topics.find(t=>t.id===u.topic)?.module===m.id).length;return <a href={sitePath(`/modules/${m.id}/`)} class="module-card"><div class="module-card-head"><span class={`module-icon ${m.color}`}><ModuleIcon id={m.id} size={24}/></span><span class="module-number">{m.number}</span></div><div class="module-card-body"><div class="module-name-line"><h3 data-zh={m.title} data-en={m.english}>{m.title}</h3><span class="module-english">{m.english}</span></div><p>{m.subtitle}</p></div><div class="module-card-foot"><span data-zh={`${count} 个主题 · ${unitCount} 个知识点`} data-en={`${count} topics · ${unitCount} units`}>{count} 个主题 · {unitCount} 个知识点</span><ArrowUpRight size={19}/></div></a>})}</div>
   </section>
   <section class="home-section"><div class="section-heading"><div><span class="section-kicker">02 / FOLLOW YOUR CURIOSITY</span><h2 data-zh="从一个具体问题开始。" data-en="Start with a real question.">从一个具体问题开始。</h2></div><a class="inline-link" href={sitePath('/library/')}><span data-zh="浏览全部主题" data-en="Browse all topics">浏览全部主题</span><ArrowRight size={16}/></a></div><div class="topic-grid">{selected.map(t=><TopicCard topic={t}/>)}</div></section>

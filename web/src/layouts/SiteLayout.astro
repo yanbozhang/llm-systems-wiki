@@ -2,7 +2,7 @@
 import {Search, ArrowUpRight, Github, Sun, Moon, Menu, House, Library, Route, Map, Layers, BookOpen, ExternalLink} from 'lucide-astro';
 import Logo from '../components/Logo.astro';
 import ModuleIcon from '../components/ModuleIcon.astro';
-import {modules,topics,units} from '../lib/content';
+import {modules,topics,units,moduleGuides} from '../lib/content';
 import {sitePath,REPOSITORY} from '../lib/navigation';
 import '../styles/global.css';
 import 'katex/dist/katex.min.css';
@@ -32,6 +32,9 @@ const canonical=new URL(Astro.url.pathname,'https://yanbozhang.github.io');
   <div class="nav-label" data-zh="知识模块" data-en="THE KNOWLEDGE STACK">知识模块</div>
   <nav class="module-nav">{modules.map(m=><a class:list={['nav-link module-link',{active:active===m.id}]} href={sitePath(`/modules/${m.id}/`)} aria-current={active===m.id?'page':undefined}><span class={`module-symbol ${m.color}`}><ModuleIcon id={m.id} size={17}/></span><span data-zh={m.title} data-en={m.english}>{m.title}</span><span class="nav-count">{topics.filter(t=>t.module===m.id).length}</span></a>)}</nav>
   <div class="nav-label" data-zh="继续深入" data-en="GO DEEPER">继续深入</div>
+  <nav class="guide-nav" aria-label="专题学习">
+    {moduleGuides.map(guide => <a class:list={['nav-link',{active:active===guide.id}]} data-guide-nav={guide.id} href={sitePath(guide.url)} aria-current={active===guide.id?'page':undefined}><Route size={18}/><span data-zh={guide.title} data-en={guide.english}>{guide.title}</span></a>)}
+  </nav>
   <nav class="secondary-nav"><a class="nav-link" href={sitePath('/guides/tour/')}><House size={18}/><span data-zh="第一次来，从这里开始" data-en="Start here">第一次来，从这里开始</span></a><a class:list={['nav-link',{active:active==='frameworks'}]} href={sitePath('/guides/frameworks/')}><Layers size={18}/><span data-zh="Agent 方案导读" data-en="Agent frameworks">Agent 方案导读</span></a><a class:list={['nav-link',{active:active==='resources'}]} href={sitePath('/guides/resources/')}><BookOpen size={18}/><span data-zh="课程与资料" data-en="Courses & resources">课程与资料</span></a><a class="nav-link" href={sitePath('/sources/')}><ExternalLink size={18}/><span data-zh="来源资料库" data-en="Source library">来源资料库</span></a></nav>
   <a class="sidebar-footer" href={`${REPOSITORY}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noreferrer"><span class="contributor-symbol">+</span><span><strong data-zh="让知识一起生长" data-en="Build this library with us">让知识一起生长</strong><small data-zh="贡献一个问题、推导或反例" data-en="Contribute a note or an idea">贡献一个问题、推导或反例</small></span><ArrowUpRight size={16}/></a>
 </aside>

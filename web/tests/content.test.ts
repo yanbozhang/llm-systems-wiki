@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, writeFileSync, rmSy
 import { tmpdir } from 'node:os';
 import { resolve, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { modules, topics, units, paths, guides, routes, frontiers, sourceCards, readDocument, readModuleOverview, splitTopicContent, topicDescription, topicIntroduction, buildSearchIndex, type Topic, type Unit } from '../src/lib/content';
+import { modules, topics, units, paths, guides, moduleGuides, routes, frontiers, sourceCards, readDocument, readModuleOverview, splitTopicContent, topicDescription, topicIntroduction, buildSearchIndex, type Topic, type Unit } from '../src/lib/content';
 import { resolveLink, type SearchItem } from '../src/lib/navigation';
 import { GET } from '../src/pages/search-index.json.js';
 
@@ -16,6 +16,19 @@ const manifestPaths=['knowledge/modules.json','knowledge/topics.json','knowledge
 const rawModules=JSON.parse(readFileSync(resolve(repo,manifestPaths[0]),'utf8')) as {id:string;title:string;page:string}[];
 const rawTopics=JSON.parse(readFileSync(resolve(repo,manifestPaths[1]),'utf8')) as Topic[];
 const rawUnits=JSON.parse(readFileSync(resolve(repo,manifestPaths[2]),'utf8')) as Unit[];
+test("专题入口：复用指南注册与权威模块、主题，不维护另一份数量", () => {
+  const guide = moduleGuides.find(entry => entry.id === 'post-training');
+  assert.ok(guide);
+  assert.equal(guide.module, 'training');
+  assert.ok(guides.includes(guide));
+  assert.equal(routes[guide.page], guide.url);
+  assert.ok(guide.englishDescription);
+  for (const entry of moduleGuides) {
+    assert.ok(modules.some(module => module.id === entry.module));
+    assert.ok(topics.some(topic => topic.module === entry.module));
+  }
+});
+
 function withDocument(source: string, assertion: (path:string)=>void): void {
   const directory=mkdtempSync(join(tmpdir(),'llmwiki-content-'));
   try { const path=join(directory,'document.md'); writeFileSync(path,source,'utf8'); assertion(path); }
