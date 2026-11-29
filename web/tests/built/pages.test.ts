@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { createRequire } from 'node:module';
 import { setImmediate as yieldEventLoop } from 'node:timers/promises';
-import { paths, guides, type Topic, type Unit, type Frontier, type SourceCard } from '../../src/lib/content';
+import { paths, guides, moduleGuides, type Topic, type Unit, type Frontier, type SourceCard } from '../../src/lib/content';
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
 const base='/llm-systems-wiki';
 const read=<T>(path:string):T=>JSON.parse(readFileSync(resolve(repo,path),'utf8')) as T;
@@ -36,6 +36,47 @@ function decodedSource(href:string){
   if(url.origin!=='https://github.com')return '';
   return decodeURIComponent(url.pathname).replace(/^\/yanbozhang\/llm-systems-wiki\/blob\/main\//,'');
 }
+test("后训练入口：首页、路径页和模块页都能直接到达指南及全部主题", async () => {
+  for (const guide of moduleGuides) {
+    const expected = rawTopics.filter(topic => topic.module === guide.module);
+    const identities = new Set(expected.map(topic => topic.id));
+    const unitCount = rawUnits.filter(unit => identities.has(unit.topic)).length;
+    for (const filename of ['index.html', 'paths/index.html', `modules/${guide.module}/index.html`]) {
+      await page(filename, doc => {
+        const feature = get(doc, `[data-guide-feature="${guide.id}"]`);
+        assert.equal(get(feature, '[data-guide-entry]').getAttribute('href'), base + guide.url);
+        assert.deepEqual([...feature.querySelectorAll<HTMLAnchorElement>('[data-guide-topic]')].map(link => link.dataset.guideTopic), expected.map(topic => topic.id));
+        assert.match(get(feature, '.guide-feature-meta strong').textContent || '', new RegExp(`${expected.length} 个主题 · ${unitCount} 个知识点`));
+        for (const topic of expected) {
+          const link = get(feature, `[data-guide-topic="${topic.id}"]`);
+          assert.equal(link.getAttribute('href'), `${base}/read/${topic.id}/`);
+          assert.equal(get(link, 'span').textContent, topic.title);
+        }
+      });
+    }
+  }
+});
+
+test("后训练入口：侧栏存在且指南页激活，站点地图预览包含OPD", async () => {
+  const guide = guides.find(entry => entry.id === 'post-training')!;
+  for (const filename of ['index.html', 'library/index.html', 'read/on-policy-distillation/index.html', 'guides/post-training/index.html']) {
+    await page(filename, doc => {
+      const link = get(doc, '[data-guide-nav="post-training"]');
+      assert.equal(link.getAttribute('href'), base + guide.url);
+      assert.equal(get(link, 'span').getAttribute('data-en'), guide.english);
+      if (filename === 'guides/post-training/index.html') assert.equal(link.getAttribute('aria-current'), 'page');
+    });
+  }
+  const svg = readFileSync(resolve(repo, 'web/dist/知识地图预览.svg'), 'utf8');
+  const text = svg.replace(/<[^>]*>/g, '').replace(/\s+/g, '');
+  assert.ok(text.includes('On-Policy蒸馏与自蒸馏'));
+  assert.ok(text.includes('奖励建模与可验证反馈'));
+  assert.ok(text.includes('后训练系统与实验设计'));
+  await page('index.html', doc => {
+    assert.equal(get(doc, '[data-knowledge-map]').getAttribute('href'), base + '/知识地图.svg');
+  });
+});
+
 function validateCards(doc:Document){
   for(const card of doc.querySelectorAll<HTMLElement>('[data-topic-card]')){
     const topic=rawTopics.find(t=>t.id===card.dataset.id);assert.ok(topic);

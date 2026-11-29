@@ -20,6 +20,10 @@ PR运行可复用的check工作流，包含Python检查和测试、网站类型�
 
 ## 图示展示
 
+首页、学习路径页和模块页通过`GuideFeature.astro`展示已登记的专题指南，全站侧栏提供同一入口。指南绑定模块，主题与数量由`knowledge`自动派生；新增主题不需要另维护一组首页列表。当前后训练入口可直接进入OPD、奖励与实验设计等所有训练主题。
+
+知识地图的紧凑预览也保留全部主题，而不是只显示每模块首项。更新内容后运行生成脚本、构建和产物测试，分别核验文件预览和网站导航；源码合入并完成Pages部署后才代表线上更新。
+
 全部正文图示共用 `src/client/diagrams.ts` 控件；Mermaid 主题和长横向流程的纵向适配位于 `src/lib/diagram-theme.ts`。静态 SVG 与局部 Mermaid 都支持缩放、原始比例、适应宽度、全屏、原图下载和键盘操作。深色页面保留浅色图纸，不对图内语义色反色。
 
 模块使用 `assets/architecture-*.svg` 固定布局，原 Markdown 的折叠 Mermaid 是唯一内容源，网站不重复渲染源码区。修改模块源图后在仓库根目录运行 `python scripts/render_diagrams.py --write`；地图运行 `python scripts/render_maps.py --write`。CI 检查导出是否同步，构建测试核对站点子路径与真实产物。详细规范与验证边界见 [绘图标准](../docs/GitHub仓库绘图标准指南.md) 和 [验收记录](../docs/绘图优化与验收记录.md)。

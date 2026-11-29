@@ -24,6 +24,8 @@ The website supports search, module filters, learning paths, article navigation,
 
 [Full knowledge diagram](assets/知识地图.svg) · [Full capability diagram](assets/能力地图.svg) · [Editable diagram sources](docs/图示索引.md). Diagram labels remain in Chinese.
 
+The [compact knowledge map](assets/知识地图预览.svg) includes every topic, including SFT, reinforcement learning, OPD/self-distillation, rewards, and post-training experiment design.
+
 [![Knowledge library website preview](assets/site-preview.png)](https://yanbozhang.github.io/llm-systems-wiki/)
 
 ## Choose a starting point

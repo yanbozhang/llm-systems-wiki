@@ -21,6 +21,20 @@ def text_lines(text, limit=25):
     return lines + ([current] if current else [])
 
 
+def compact_lines(entries, limit=25):
+    lines, current = [], ""
+    for entry in entries:
+        candidate = f"{current} · {entry}" if current else entry
+        width = sum(1 if unicodedata.east_asian_width(character) in "WF" else 0.55 for character in candidate)
+        if current and width > limit:
+            lines.append(current)
+            current = ""
+        wrapped = text_lines(entry if not current else candidate, limit)
+        lines.extend(wrapped[:-1])
+        current = wrapped[-1] if wrapped else ""
+    return lines + ([current] if current else [])
+
+
 def render(root=ROOT, capabilities=False, preview=False):
     def load(name):
         return json.loads((Path(root) / "knowledge" / (name + ".json")).read_text(encoding="utf-8"))
@@ -37,7 +51,10 @@ def render(root=ROOT, capabilities=False, preview=False):
             f'{levels.get(goal["level"], goal["level"])} · {goal["outcome"]}'
             for goal in selected_goals
         ] if capabilities else [topic["title"] for topic in selected]
-        lines = [line for entry in (entries[:1] if preview else entries) for line in text_lines(entry)]
+        if preview and not capabilities:
+            lines = compact_lines(entries)
+        else:
+            lines = [line for entry in (entries[:1] if preview else entries) for line in text_lines(entry)]
         count = sum(unit["topic"] in selected_ids for unit in units)
         detail = f'{len(selected)} 主题 / {count} 知识点 / {len(selected_goals)} 能力'
         cards.append((module, lines, detail))
@@ -48,7 +65,7 @@ def render(root=ROOT, capabilities=False, preview=False):
     height = 190 + sum(row_heights) + max(0, len(row_heights) - 1) * 22
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="{height}" viewBox="0 0 1120 {height}" role="img" aria-labelledby="title description">',
-        f'<title id="title">{title}</title><desc id="description">{subtitle}；模块为学习分类，不表示严格执行顺序。{"预览每模块首项，完整地图保留全部条目。" if preview else "全部条目由权威清单生成。"}</desc>',
+        f'<title id="title">{title}</title><desc id="description">{subtitle}；模块为学习分类，不表示严格执行顺序。{"能力预览仅列每模块首项目标。" if preview and capabilities else "全部主题或目标由权威清单生成。"}</desc>',
         f'<rect width="1120" height="{height}" rx="16" fill="#ffffff"/>',
         '<g font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183654">',
         '<text x="36" y="36" font-size="15" letter-spacing="3" fill="#607286">LLM SYSTEMS / LEARNING ATLAS</text>',
@@ -69,7 +86,12 @@ def render(root=ROOT, capabilities=False, preview=False):
         ])
         for index, line in enumerate(lines):
             parts.append(f'<text x="{left + 20}" y="{top + 82 + index * 27}" font-size="19">{escape(line)}</text>')
-    footer = "预览仅列各模块首项；完整清单见原图。学习目标不等于已完成真实复现实验。" if preview else "由 knowledge 清单生成；编号表示目录顺序，不代表依赖关系或学习成果。"
+    if preview and capabilities:
+        footer = "能力预览仅列各模块首项；完整目标见原图。学习目标不等于已完成真实复现实验。"
+    elif preview:
+        footer = "紧凑预览保留全部主题；分行阅读见完整图。编号表示目录顺序，不代表学习成果。"
+    else:
+        footer = "由 knowledge 清单生成；编号表示目录顺序，不代表依赖关系或学习成果。"
     parts.extend([f'<text x="36" y="{height - 19}" font-size="18" fill="#607286">{footer}</text>', '</g></svg>'])
     return "\n".join(parts) + "\n"
 

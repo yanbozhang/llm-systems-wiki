@@ -1,0 +1,31 @@
+---
+import { ArrowRight, ArrowUpRight } from 'lucide-astro';
+import { topics, units, modules, type Document } from '../lib/content';
+import { sitePath } from '../lib/navigation';
+interface Props { guide: Document }
+const { guide } = Astro.props;
+const items = topics.filter(topic => topic.module === guide.module);
+const identities = new Set(items.map(topic => topic.id));
+const unitCount = units.filter(unit => identities.has(unit.topic)).length;
+const module = modules.find(module => module.id === guide.module);
+---
+<section class="guide-feature" data-guide-feature={guide.id} aria-label={guide.title}>
+  <div class="guide-feature-copy">
+    <span class="section-kicker" data-zh="专题学习 · 从整体到细节" data-en="A GUIDED ROUTE · FROM IDEAS TO PRACTICE">专题学习 · 从整体到细节</span>
+    <h2 data-zh={guide.title} data-en={guide.english}>{guide.title}</h2>
+    <p data-zh={guide.description} data-en={guide.englishDescription || guide.description}>{guide.description}</p>
+    <div class="guide-feature-actions">
+      <a class="button primary" data-guide-entry href={sitePath(guide.url)}><span data-zh="按路线开始学习" data-en="Start with the guide">按路线开始学习</span><ArrowRight size={17}/></a>
+      {module && <a class="inline-link" href={sitePath(`/modules/${module.id}/`)}><span data-zh="查看模块架构" data-en="Explore the module">查看模块架构</span><ArrowUpRight size={15}/></a>}
+    </div>
+  </div>
+  <div class="guide-feature-topics">
+    <div class="guide-feature-meta">
+      <strong data-zh={`${items.length} 个主题 · ${unitCount} 个知识点`} data-en={`${items.length} topics · ${unitCount} knowledge units`}>{items.length} 个主题 · {unitCount} 个知识点</strong>
+      <span data-zh="主题标题与正文为中文" data-en="Topic titles and articles are in Chinese">主题标题与正文为中文</span>
+    </div>
+    <nav class="guide-topic-links" aria-label={guide.title}>
+      {items.map(topic => <a href={sitePath(`/read/${topic.id}/`)} data-guide-topic={topic.id}><span>{topic.title}</span><ArrowUpRight size={14}/></a>)}
+    </nav>
+  </div>
+</section>
