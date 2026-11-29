@@ -54,6 +54,26 @@ test('行业搜索覆盖名称、英文、正文及进展，不把它伪装为�
   assert.equal(search('automotive-does-not-exist-unique').length, 0);
 });
 
+test('图片视频生成：中英文与方法关键词均可检索，仍保持独立行业类型', () => {
+  const search = createSiteSearch(parseSiteSearchIndex(buildSiteSearchIndex()));
+  for (const query of ['文生图', '文生视频', 'text-to-image', 'image video generation', 'DiT', 'Flow Matching', 'MSBench']) {
+    assert.ok(search(query).some(row => row.id === 'industry-image-video-generation'), query);
+  }
+  const index = buildIndustrySearchIndex();
+  const media = index.find(row => row.industry === 'image-video-generation')!;
+  assert.equal(media.kind, 'industry');
+  assert.equal(media.url, sitePath('/industries/image-video-generation/'));
+  assert.equal('module' in media, false);
+});
+
+test('视觉生成：所有新增公式可渲染而非作为错误源码展示', async () => {
+  const industry = industries.find(row => row.id === 'image-video-generation')!;
+  const rendered = await renderMarkdown(readDocument(industry.page), industry.page, routes);
+  assert.ok(rendered.html.includes('class="katex'));
+  assert.equal(rendered.html.includes('katex-error'), false);
+  assert.ok(rendered.html.includes('/llm-systems-wiki/industry-image-video-generation.svg'));
+});
+
 test('站点索引拒绝跨维度混淆、注入链接、未知类型与ID碰撞', () => {
   const entry: IndustrySearchItem = buildIndustrySearchIndex()[0];
   const malformed = [

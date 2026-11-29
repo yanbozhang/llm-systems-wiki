@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="830" viewBox="0 0 1040 830" role="img" aria-labelledby="title description">
-<title id="title">RSI · 系统架构</title><desc id="description">候选不能改写验证器；改进器更新另做同起点、同预算对照，不由系统增益直接推出。</desc>
+<title id="title">递归自我改进（RSI） · 系统架构</title><desc id="description">候选不能改写验证器；改进器更新另做同起点、同预算对照，不由系统增益直接推出。</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#596f88" stroke-width="1.5"/></marker></defs>
 <rect width="1040" height="830" rx="16" fill="#ffffff"/>
 <g font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183654">
-<text x="32" y="49" font-size="30" font-weight="700">RSI · 系统架构</text>
+<text x="32" y="49" font-size="30" font-weight="700">递归自我改进（RSI） · 系统架构</text>
 <text x="32" y="81" font-size="17" fill="#607286">先看边界与主路径，再看状态、反馈与约束</text>
 <rect x="28" y="112" width="984" height="644" rx="12" fill="#f4effc" fill-opacity=".4" stroke="#aa91ce" stroke-opacity=".45"/>
 <text x="46" y="141" font-size="17" font-weight="600" fill="#664492">跨任务改进 · 候选与准入分离</text>

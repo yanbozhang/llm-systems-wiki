@@ -1,5 +1,192 @@
 [
   {
+    "id": "visual-ldm",
+    "title": "Latent Diffusion：潜空间图像生成",
+    "path": "sources/library/visual-ldm/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-dit",
+    "title": "DiT：Scalable Diffusion Models with Transformers",
+    "path": "sources/library/visual-dit/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-flow",
+    "title": "Flow Matching for Generative Modeling",
+    "path": "sources/library/visual-flow/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-wan",
+    "title": "Wan2.2：视频模型结构与条件工作流",
+    "path": "sources/library/visual-wan/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-vbench",
+    "title": "VBench：视频评测任务与版本区分",
+    "path": "sources/library/visual-vbench/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-diffusers-release",
+    "title": "Diffusers v0.43.0：官方发布记录",
+    "path": "sources/library/visual-diffusers-release/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-qwen21",
+    "title": "Qwen-Image 2.1：条件图像与编辑管线",
+    "path": "sources/library/visual-qwen21/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-flux3",
+    "title": "FLUX 3 Image Klein：模块化生成与参考图接口",
+    "path": "sources/library/visual-flux3/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-minimax-image",
+    "title": "MiniMax-H3-Image：生成、编辑与提示增强",
+    "path": "sources/library/visual-minimax-image/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-pika-av",
+    "title": "Pika H3 Flex：固定六步与音视频工作流",
+    "path": "sources/library/visual-pika-av/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-memory",
+    "title": "Diffusers：显存与设备卸载的工程权衡",
+    "path": "sources/library/visual-memory/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-schedulers",
+    "title": "Diffusers：采样调度与checkpoint兼容性",
+    "path": "sources/library/visual-schedulers/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-rl-skills",
+    "title": "Flow-GRPO后训练：按技能区分覆盖与成功概率",
+    "path": "sources/library/visual-rl-skills/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-bestofn",
+    "title": "Best-of-N与图像RL：采样预算和实际选择器",
+    "path": "sources/library/visual-bestofn/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-seed",
+    "title": "Reproducible by Seed? Not on GPUs：图像生成批次差异",
+    "path": "sources/library/visual-seed/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-multishot",
+    "title": "MSBench：脚本控制的多镜头文生视频",
+    "path": "sources/library/visual-multishot/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
+    "id": "visual-physics",
+    "title": "PhyRubric：文生视频的物理常识诊断",
+    "path": "sources/library/visual-physics/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "image-video-generation"
+    ]
+  },
+  {
     "id": "industry-autoware-design",
     "title": "Autoware：公开分层架构设计",
     "path": "sources/library/industry-autoware-design/README.md",

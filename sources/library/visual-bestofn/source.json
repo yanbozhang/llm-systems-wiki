@@ -1,0 +1,15 @@
+{
+  "id": "visual-bestofn",
+  "title": "Best-of-N与图像RL：采样预算和实际选择器",
+  "url": "https://arxiv.org/html/2611.33232v1",
+  "version": "text-sha256:578b800ba723e726f8f6e87a2b3563665288f7bbae5ea0c26925a338d34e48b8",
+  "text_sha256": "578b800ba723e726f8f6e87a2b3563665288f7bbae5ea0c26925a338d34e48b8",
+  "native_version": "arXiv:2611.33232v1",
+  "published_at": "2026-11-24",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、§3模型/提示/裁判、预算与oracle区别、§7限制；未复现或推广为统一排名",
+  "locator": "§3 Models, prompts and judges; §7 Discussion and limitations",
+  "archive_policy": "论文全文仅本地缓存"
+}

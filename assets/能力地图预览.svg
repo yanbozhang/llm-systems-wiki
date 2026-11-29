@@ -50,7 +50,7 @@
 <rect x="572" y="732" width="512" height="176" rx="12" fill="#f6f8fc" stroke="#ccd6e3"/>
 <rect x="590" y="753" width="36" height="30" rx="7" fill="#e5edfa"/>
 <text x="608" y="775" text-anchor="middle" font-size="18" fill="#3158a0">08</text>
-<text x="638" y="776" font-size="25" font-weight="650">RSI</text>
+<text x="638" y="776" font-size="25" font-weight="650">递归自我改进（RSI）</text>
 <text x="592" y="887" font-size="18" fill="#607286">4 主题 / 12 知识点 / 4 能力</text>
 <text x="592" y="814" font-size="19">理解 · 区分任务重试、跨任务改进与改进器更新</text>
 <text x="36" y="941" font-size="18" fill="#607286">能力预览仅列各模块首项；完整目标见原图。学习目标不等于已完成真实复现实验。</text>

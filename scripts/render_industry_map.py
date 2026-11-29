@@ -1,4 +1,4 @@
-"""从行业与知识清单生成双维度导航图及两类行业参考架构。"""
+"""从行业与知识清单生成双维度导航图及行业参考架构。"""
 import argparse
 from html import escape
 import json
@@ -28,11 +28,11 @@ def architecture(direction):
     data = direction["architecture"]
     parts = svg_start(1120, 690, data["title"], data["note"])
     parts.extend([
-        text(32, 81, "在线闭环与离线学习分开；颜色辅助分区，不替代职责说明", 17, "#607286"),
+        text(32, 81, data.get("subtitle", "在线闭环与离线学习分开；颜色辅助分区，不替代职责说明"), 17, "#607286"),
         '<rect x="32" y="110" width="1056" height="56" rx="9" fill="#f6f8fc" stroke="#ccd6e3"/>',
         text(560, 145, data["entry"], 21, center=True),
         '<rect x="32" y="187" width="1056" height="278" rx="12" fill="#f7faff" stroke="#ccd6e3"/>',
-        text(52, 219, "运行系统 · 概念数据流", 17),
+        text(52, 219, data.get("stage_label", "运行系统 · 概念数据流"), 17),
     ])
     for index, stage in enumerate(data["stages"]):
         left = 54 + index * 263
@@ -45,7 +45,7 @@ def architecture(direction):
             parts.append(f'<path d="M{left + 223} 308H{left + 258}" fill="none" stroke="#596f88" stroke-width="2" marker-end="url(#arrow)"/>')
     parts.extend([
         '<path d="M951 358V415H165V358" fill="none" stroke="#596f88" stroke-width="2" marker-end="url(#arrow)"/>',
-        text(560, 438, "根据实际结果重新观察与修正", 17, "#425a73", True),
+        text(560, 438, data.get("feedback", "根据实际结果重新观察与修正"), 17, "#425a73", True),
         '<rect x="32" y="489" width="1056" height="57" rx="9" fill="#fff4e5" stroke="#d8a56b"/>',
         text(560, 524, data["guard"], 19, "#8b5219", True),
         '<rect x="32" y="571" width="1056" height="57" rx="9" fill="#f4effc" stroke="#aa91ce"/>',
@@ -63,7 +63,7 @@ def taxonomy(root=ROOT):
     height = max(600, 285 + len(modules) * 40, 260 + len(directions) * 88)
     parts = svg_start(1000, height, "同一知识库，两条组织轴", "底层知识按可复用原理分类；行业方向按场景分类，通过主题引用建立多对多关联。")
     parts.extend([
-        text(32, 82, "不是把行业加成第九、第十个底层模块", 18, "#607286"),
+        text(32, 82, "行业按场景组织，不追加为底层知识模块", 18, "#607286"),
         f'<rect x="32" y="118" width="340" height="{height - 212}" rx="12" fill="#eef4ff" stroke="#728eb7"/>',
         f'<rect x="628" y="118" width="340" height="{height - 212}" rx="12" fill="#eaf7f5" stroke="#74aaa4"/>',
         text(56, 156, f"底层知识 · {len(modules)}个模块", 23),

@@ -1,0 +1,15 @@
+{
+  "id": "visual-physics",
+  "title": "PhyRubric：文生视频的物理常识诊断",
+  "url": "https://arxiv.org/html/2611.13576v1",
+  "version": "text-sha256:9562ae464bebbdd27249ca9b4158fb293c5e58d56cf843303b00de5dcb6bca89",
+  "text_sha256": "9562ae464bebbdd27249ca9b4158fb293c5e58d56cf843303b00de5dcb6bca89",
+  "native_version": "arXiv:2611.13576v1",
+  "published_at": "2026-11-10",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、§3预先定义的rubric、语义/物理/可评价性与裁判边界；未训练或运行评测器",
+  "locator": "§3 Caption-specific rubric; Semantic adherence and physical commonsense",
+  "archive_policy": "论文全文仅本地缓存"
+}

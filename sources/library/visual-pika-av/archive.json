@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-pika-av",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "8e12d181e2b704b9b27207133c95944f957ac4c01ed66bf7dc863eaf9de6b10c",
+      "bytes": 15860,
+      "cache_file": "sources/.local/objects/8e12d181e2b704b9b27207133c95944f957ac4c01ed66bf7dc863eaf9de6b10c.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/pika_h3_flex.md",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/pika_h3_flex.md",
+      "retrieved_at": "2026-11-29T03:39:31.914933+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:0fd547881af13458d1fdd74b93ee5539f100e3bd17aca116cf2f140072380b5f",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:39:31.914933+00:00",
+    "status": "saved"
+  }
+}

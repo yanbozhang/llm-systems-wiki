@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-flow",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "8a4f27444cfb13dc823a51e3334c971e039218aef08a011f816da4d8c90b378f",
+      "bytes": 580568,
+      "cache_file": "sources/.local/objects/8a4f27444cfb13dc823a51e3334c971e039218aef08a011f816da4d8c90b378f.bin",
+      "requested_url": "https://arxiv.org/html/2210.02747v2",
+      "resolved_url": "https://arxiv.org/html/2210.02747v2",
+      "retrieved_at": "2026-11-29T03:38:28.506130+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:d473b6e19de4d131a7da98058f02ae7fa40b09c217cf770e1040d58f5602dc59",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:38:28.506130+00:00",
+    "status": "saved"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-rl-skills",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "16460743b69252f962cf20ab8e433ae92f72038b61b5d7595a7cf2aa2cc530fa",
+      "bytes": 677711,
+      "cache_file": "sources/.local/objects/16460743b69252f962cf20ab8e433ae92f72038b61b5d7595a7cf2aa2cc530fa.bin",
+      "requested_url": "https://arxiv.org/html/2611.33316v1",
+      "resolved_url": "https://arxiv.org/html/2611.33316v1",
+      "retrieved_at": "2026-11-29T03:38:18.124118+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:b9d7d6bc813718af83e03673832d2850d82956ae25d2953a80b5de4af6aa655d",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:38:18.124118+00:00",
+    "status": "saved"
+  }
+}

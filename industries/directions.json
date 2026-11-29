@@ -54,5 +54,36 @@
       "offline": "离线学习：示范/执行经验 → 数据与仿真 → 适配/后训练 → 真机验证",
       "note": "参考职责图；身体形态、动作接口与控制频率依系统而定，不代表通用机器人已实现。"
     }
+  },
+  {
+    "id": "image-video-generation",
+    "title": "图片/视频生成",
+    "english": "Image & video generation",
+    "question": "从一句描述到可交付素材，怎样兼顾质量、控制与成本？",
+    "summary": "沿需求、条件编码、生成采样、解码加工与验收，理解文生图/视频、编辑控制、后训练和部署。",
+    "english_summary": "Follow conditioning, generation, decoding, and evaluation to understand text-to-image/video, editing, post-training, and deployment.",
+    "page": "industries/image-video-generation/README.md",
+    "as_of": "2026-11-29",
+    "color": "violet",
+    "scope": ["文生图与参考图编辑", "文生视频与镜头控制", "音视频协同、生成部署与评测"],
+    "questions": ["文生图和文生视频的系统差别在哪里？", "扩散、流匹配、DiT分别改变什么？", "后训练提升能否用更多候选采样替代？", "图像好看为什么还不能交付？"],
+    "topic_ids": ["transformer", "attention-heads", "position", "sft", "preference", "reward-modeling", "policy-optimization", "on-policy-distillation", "posttraining-systems", "inference-frameworks", "agent-loop", "ingestion", "benchmark-protocol", "benchmark-multimodal", "benchmark-judge", "rsi-loop"],
+    "source_ids": ["visual-ldm", "visual-dit", "visual-flow", "visual-wan", "visual-vbench", "visual-diffusers-release", "visual-qwen21", "visual-flux3", "visual-minimax-image", "visual-pika-av", "visual-memory", "visual-schedulers", "visual-rl-skills", "visual-bestofn", "visual-seed", "visual-multishot", "visual-physics"],
+    "architecture": {
+      "title": "图片/视频生成：从创作意图到交付素材",
+      "subtitle": "生成服务与离线训练分开；图片、视频和音频分支依具体模型而定",
+      "entry": "创作需求、参考素材、时长/分辨率、使用边界与预算",
+      "stage_label": "生成工作流 · 条件、采样、加工与验收",
+      "stages": [
+        {"title": "需求与条件", "detail": "文本、参考图、镜头约束"},
+        {"title": "生成与采样", "detail": "潜变量、步数、候选"},
+        {"title": "解码与加工", "detail": "图像/视频、音轨、封装"},
+        {"title": "验收与交付", "detail": "一致性、质量、成本"}
+      ],
+      "feedback": "未通过：明确问题、修改条件或重新生成，不只增加随机重试",
+      "guard": "贯穿治理：素材许可与授权、内容风险检查、来源记录与版本追溯",
+      "offline": "离线改进：数据清洗/标注 → 基础训练/后训练 → 独立评测 → 版本准入",
+      "note": "参考职责图，不代表所有生成器都是扩散模型；演示、基准分数和可用素材分别验证。"
+    }
   }
 ]

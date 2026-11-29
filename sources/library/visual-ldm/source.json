@@ -1,0 +1,16 @@
+{
+  "id": "visual-ldm",
+  "title": "Latent Diffusion：潜空间图像生成",
+  "url": "https://arxiv.org/html/2112.10752v2",
+  "version": "text-sha256:ba98b3f5ad87a2cb213fdcb130688aca2986534258e5c6b990bfc95a0a6c6ea6",
+  "text_sha256": "ba98b3f5ad87a2cb213fdcb130688aca2986534258e5c6b990bfc95a0a6c6ea6",
+  "native_version": "arXiv:2112.10752v2",
+  "published_at": null,
+  "version_date": "2022-04-13",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、潜空间压缩、条件生成与§3方法相关部分；经典背景，未复现",
+  "locator": "Introduction; §3 Perceptual compression and latent diffusion",
+  "archive_policy": "第三方全文只在本地缓存，不随仓库分发"
+}

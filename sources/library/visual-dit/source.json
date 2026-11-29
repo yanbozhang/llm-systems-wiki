@@ -1,0 +1,16 @@
+{
+  "id": "visual-dit",
+  "title": "DiT：Scalable Diffusion Models with Transformers",
+  "url": "https://arxiv.org/html/2212.09748v2",
+  "version": "text-sha256:3bd41b031a4317f17071c27b4974b1f408e03216d2d80d6cc73fa655b61fc174",
+  "text_sha256": "3bd41b031a4317f17071c27b4974b1f408e03216d2d80d6cc73fa655b61fc174",
+  "native_version": "arXiv:2212.09748v2",
+  "published_at": null,
+  "version_date": "2023-03-02",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、latent patch表示、Transformer扩散骨干与条件设计；未复现缩放实验",
+  "locator": "Diffusion Transformer architecture",
+  "archive_policy": "第三方全文只在本地缓存，不随仓库分发"
+}

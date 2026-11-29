@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-bestofn",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "20dcc02abec769d127439c0eceb2b72a2523546bb54b00ba5c19a003101da4ae",
+      "bytes": 986571,
+      "cache_file": "sources/.local/objects/20dcc02abec769d127439c0eceb2b72a2523546bb54b00ba5c19a003101da4ae.bin",
+      "requested_url": "https://arxiv.org/html/2611.33232v1",
+      "resolved_url": "https://arxiv.org/html/2611.33232v1",
+      "retrieved_at": "2026-11-29T03:38:19.265373+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:578b800ba723e726f8f6e87a2b3563665288f7bbae5ea0c26925a338d34e48b8",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:38:19.265373+00:00",
+    "status": "saved"
+  }
+}

@@ -111,6 +111,9 @@ def check(root=ROOT):
         for field in ("title", "entry", "guard", "offline", "note"):
             if not isinstance(architecture.get(field), str) or not architecture[field].strip():
                 errors.append(f"{identity}: 架构缺少 {field}")
+        for field in ("subtitle", "stage_label", "feedback"):
+            if field in architecture and (not isinstance(architecture[field], str) or not architecture[field].strip()):
+                errors.append(f"{identity}: 架构 {field} 必须为非空字符串")
         stages = architecture.get("stages")
         if not isinstance(stages, list) or len(stages) != 4 or any(not isinstance(stage, dict) or not all(isinstance(stage.get(field), str) and stage[field].strip() for field in ("title", "detail")) for stage in stages):
             errors.append(f"{identity}: 架构必须包含四个非空职责阶段")

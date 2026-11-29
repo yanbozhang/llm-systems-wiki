@@ -1,4 +1,4 @@
-# RSI
+# 递归自我改进（Recursive Self-Improvement，RSI）
 
 ## 系统架构
 

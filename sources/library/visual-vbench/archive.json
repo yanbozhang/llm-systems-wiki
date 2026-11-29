@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-vbench",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "9f5db5e459cc216e49e0e151a8b242aec8cc98b5f826716825e8369a3669d5c3",
+      "bytes": 34512,
+      "cache_file": "sources/.local/objects/9f5db5e459cc216e49e0e151a8b242aec8cc98b5f826716825e8369a3669d5c3.bin",
+      "requested_url": "https://raw.githubusercontent.com/Vchitect/VBench/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/README.md",
+      "resolved_url": "https://raw.githubusercontent.com/Vchitect/VBench/fd18b3d055cb0fc6f066ca90fe2c3c8cbb698490/README.md",
+      "retrieved_at": "2026-11-29T03:39:38.018090+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:c3c6334c00955ed8f5626b2933c329949e0a035dd54f0d1e2fba756683868225",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:39:38.018090+00:00",
+    "status": "saved"
+  }
+}

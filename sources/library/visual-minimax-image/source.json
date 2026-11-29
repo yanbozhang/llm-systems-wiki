@@ -1,0 +1,15 @@
+{
+  "id": "visual-minimax-image",
+  "title": "MiniMax-H3-Image：生成、编辑与提示增强",
+  "url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/minimax_h3_image.md",
+  "version": "text-sha256:89f28c3fecd8dea8987ae710306b30efd45d4c1b9d9266953fced35909ccdb4a",
+  "text_sha256": "89f28c3fecd8dea8987ae710306b30efd45d4c1b9d9266953fced35909ccdb4a",
+  "native_version": "423ab90580b2847998591669b8326f47b6d14d8b",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "模块化组件、参考图、固定步数及独立提示增强流程；不执行文档中的远程代码",
+  "locator": "Pipeline; Prompt enhancement; Image size",
+  "archive_policy": "第三方正文仅本地缓存"
+}

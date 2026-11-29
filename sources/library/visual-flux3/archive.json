@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-flux3",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "21b5783d2db1e73243a2ff6e01565fb8134704c8b4fd371f762282b4ba0ce454",
+      "bytes": 16349,
+      "cache_file": "sources/.local/objects/21b5783d2db1e73243a2ff6e01565fb8134704c8b4fd371f762282b4ba0ce454.bin",
+      "requested_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/flux3.md",
+      "resolved_url": "https://raw.githubusercontent.com/huggingface/diffusers/423ab90580b2847998591669b8326f47b6d14d8b/docs/source/en/api/pipelines/flux3.md",
+      "retrieved_at": "2026-11-29T03:39:34.204107+00:00",
+      "content_type": "text/plain; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:04b18f9caf0b9cf97e9b2567cce1748dc02d94f4c90999c00d35beb05eb1eaea",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:39:34.204107+00:00",
+    "status": "saved"
+  }
+}

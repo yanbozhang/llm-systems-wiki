@@ -1,0 +1,22 @@
+{
+  "source_id": "visual-seed",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "0e17e048c77d61d6cb7e01a591e7e0eeb23ee1b312fd1037dd3df7f2115686d4",
+      "bytes": 377541,
+      "cache_file": "sources/.local/objects/0e17e048c77d61d6cb7e01a591e7e0eeb23ee1b312fd1037dd3df7f2115686d4.bin",
+      "requested_url": "https://arxiv.org/html/2611.30545v1",
+      "resolved_url": "https://arxiv.org/html/2611.30545v1",
+      "retrieved_at": "2026-11-29T03:38:21.025032+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:51b8461e9129512fc1cb35c7449622a9577bf077748426add6295de100f6f432",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T03:38:21.025032+00:00",
+    "status": "saved"
+  }
+}

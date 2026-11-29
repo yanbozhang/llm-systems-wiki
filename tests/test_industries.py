@@ -177,6 +177,42 @@ class IndustryContractTests(unittest.TestCase):
         for direction in self.rows("industries/directions.json"):
             self.assertIn(direction["title"], text)
 
+    def test_visual_generation_uses_media_feedback_not_robot_loop(self):
+        direction = next(row for row in self.rows("industries/directions.json") if row["id"] == "image-video-generation")
+        text = "".join(ET.fromstring(render_industry_map.architecture(direction)).itertext())
+        self.assertIn("生成服务与离线训练分开", text)
+        self.assertIn("生成工作流", text)
+        self.assertIn("重新生成", text)
+        self.assertNotIn("根据实际结果重新观察与修正", text)
+        self.assertEqual(len(direction["architecture"]["stages"]), 4)
+
+    def test_existing_industries_keep_their_physical_feedback(self):
+        for direction in self.rows("industries/directions.json"):
+            if direction["id"] == "image-video-generation":
+                continue
+            text = "".join(ET.fromstring(render_industry_map.architecture(direction)).itertext())
+            self.assertIn("根据实际结果重新观察与修正", text)
+
+    def test_custom_architecture_labels_reject_invalid_types(self):
+        for invalid in ("", None, [], 3):
+            with self.subTest(invalid=invalid):
+                directions = self.rows("industries/directions.json")
+                directions[-1]["architecture"]["feedback"] = invalid
+                self.save("industries/directions.json", directions)
+                self.assertTrue(any("feedback" in error for error in industry_check.check(self.root)))
+
+    def test_visual_progress_and_sources_remain_in_the_industry_dimension(self):
+        direction = next(row for row in self.rows("industries/directions.json") if row["id"] == "image-video-generation")
+        entries = [row for row in self.rows("industries/progress.json") if row["industry"] == direction["id"]]
+        self.assertGreaterEqual(len(entries), 4)
+        self.assertTrue(all(set(row["source_ids"]).issubset(direction["source_ids"]) for row in entries))
+        sources = {source["id"]: source for source in self.rows("sources/manifest/sources.json")}
+        for identity in direction["source_ids"]:
+            source = sources[identity]
+            self.assertEqual(source["version"], "text-sha256:" + source["text_sha256"])
+            self.assertTrue(source["native_version"])
+            self.assertIn("2026-11-29", source["checked_at"])
+
 
 class IndustrySourceTests(SourceCase):
     def test_source_cards_keep_industry_references_separate(self):

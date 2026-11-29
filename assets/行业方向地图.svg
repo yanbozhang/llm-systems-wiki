@@ -4,11 +4,11 @@
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#596f88" stroke-width="1.5"/></marker></defs>
 <g font-family="Inter, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#183654">
 <text x="32" y="48" font-size="28" font-weight="700">同一知识库，两条组织轴</text>
-<text x="32" y="82" font-size="18" fill="#607286" text-anchor="start">不是把行业加成第九、第十个底层模块</text>
+<text x="32" y="82" font-size="18" fill="#607286" text-anchor="start">行业按场景组织，不追加为底层知识模块</text>
 <rect x="32" y="118" width="340" height="393" rx="12" fill="#eef4ff" stroke="#728eb7"/>
 <rect x="628" y="118" width="340" height="393" rx="12" fill="#eaf7f5" stroke="#74aaa4"/>
 <text x="56" y="156" font-size="23" fill="#183654" text-anchor="start">底层知识 · 8个模块</text>
-<text x="652" y="156" font-size="23" fill="#183654" text-anchor="start">行业方向 · 2个场景</text>
+<text x="652" y="156" font-size="23" fill="#183654" text-anchor="start">行业方向 · 3个场景</text>
 <text x="56" y="201" font-size="20" fill="#183654" text-anchor="start">模型网络</text>
 <text x="56" y="241" font-size="20" fill="#183654" text-anchor="start">训练</text>
 <text x="56" y="281" font-size="20" fill="#183654" text-anchor="start">推理</text>
@@ -16,11 +16,13 @@
 <text x="56" y="361" font-size="20" fill="#183654" text-anchor="start">知识库</text>
 <text x="56" y="401" font-size="20" fill="#183654" text-anchor="start">业务Agent</text>
 <text x="56" y="441" font-size="20" fill="#183654" text-anchor="start">Benchmark</text>
-<text x="56" y="481" font-size="20" fill="#183654" text-anchor="start">RSI</text>
+<text x="56" y="481" font-size="20" fill="#183654" text-anchor="start">递归自我改进（RSI）</text>
 <text x="652" y="215" font-size="24" fill="#183654" text-anchor="start">自动驾驶</text>
 <text x="652" y="242" font-size="16" fill="#607286" text-anchor="start">Autonomous driving</text>
 <text x="652" y="303" font-size="24" fill="#183654" text-anchor="start">具身智能</text>
 <text x="652" y="330" font-size="16" fill="#607286" text-anchor="start">Embodied intelligence</text>
+<text x="652" y="391" font-size="24" fill="#183654" text-anchor="start">图片/视频生成</text>
+<text x="652" y="418" font-size="16" fill="#607286" text-anchor="start">Image &amp; video generation</text>
 <path d="M387 302H610" fill="none" stroke="#596f88" stroke-width="2" stroke-dasharray="6 5"/>
 <text x="500" y="268" font-size="21" fill="#183654" text-anchor="middle">复用原理</text>
 <text x="500" y="336" font-size="16" fill="#607286" text-anchor="middle">关联主题 / 不重复计数</text>
