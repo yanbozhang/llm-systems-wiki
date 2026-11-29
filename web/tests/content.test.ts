@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, writeFileSync, rmSy
 import { tmpdir } from 'node:os';
 import { resolve, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { modules, topics, units, paths, guides, moduleGuides, routes, frontiers, sourceCards, readDocument, readModuleOverview, splitTopicContent, topicDescription, topicIntroduction, buildSearchIndex, type Topic, type Unit } from '../src/lib/content';
+import { modules, topics, units, paths, guides, moduleGuides, systemOverview, routes, frontiers, sourceCards, readDocument, readModuleOverview, splitTopicContent, topicDescription, topicIntroduction, buildSearchIndex, type Topic, type Unit } from '../src/lib/content';
 import { resolveLink, type SearchItem } from '../src/lib/navigation';
 import { GET } from '../src/pages/search-index.json.js';
 
@@ -16,6 +16,21 @@ const manifestPaths=['knowledge/modules.json','knowledge/topics.json','knowledge
 const rawModules=JSON.parse(readFileSync(resolve(repo,manifestPaths[0]),'utf8')) as {id:string;title:string;page:string}[];
 const rawTopics=JSON.parse(readFileSync(resolve(repo,manifestPaths[1]),'utf8')) as Topic[];
 const rawUnits=JSON.parse(readFileSync(resolve(repo,manifestPaths[2]),'utf8')) as Unit[];
+
+test("系统介绍：使用唯一正文和独立路由，不重定向为首页", () => {
+  assert.ok(guides.includes(systemOverview));
+  assert.equal(systemOverview.page, 'docs/大模型持续学习知识库.md');
+  assert.equal(routes[systemOverview.page], '/guides/overview/');
+  assert.equal(routes['README.md'], '/');
+  assert.equal(resolveLink('大模型持续学习知识库.md', 'docs/仓库导览.md', routes), '/llm-systems-wiki/guides/overview/');
+  assert.equal(systemOverview.module, undefined);
+  assert.ok(!moduleGuides.includes(systemOverview));
+  assert.ok(systemOverview.englishDescription);
+  const document = readDocument(systemOverview.page);
+  assert.match(document, /^# 系统介绍/);
+  assert.ok(document.includes('模块 → 主题 → 知识点'));
+  assert.ok(document.includes('方向 → 场景与系统架构 → 进展与证据'));
+});
 test("专题入口：复用指南注册与权威模块、主题，不维护另一份数量", () => {
   const guide = moduleGuides.find(entry => entry.id === 'post-training');
   assert.ok(guide);

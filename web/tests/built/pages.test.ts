@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { createRequire } from 'node:module';
 import { setImmediate as yieldEventLoop } from 'node:timers/promises';
-import { paths, guides, moduleGuides, industries, industryProgress, type Topic, type Unit, type Frontier, type SourceCard } from '../../src/lib/content';
+import { paths, guides, moduleGuides, systemOverview, industries, industryProgress, type Topic, type Unit, type Frontier, type SourceCard } from '../../src/lib/content';
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
 const base='/llm-systems-wiki';
 const read=<T>(path:string):T=>JSON.parse(readFileSync(resolve(repo,path),'utf8')) as T;
@@ -200,6 +200,35 @@ test("主题：总览先于细节，阅读路线逐项链接真实知识点", as
       for(const link of links){
         const target=doc.getElementById(decodeURIComponent(link.hash.slice(1)));
         assert.ok(target&&details.contains(target),topic.id+' '+link.hash);
+      }
+    });
+  }
+});
+
+test("系统介绍：首页、全站导航和导览链接到同一正式正文", async () => {
+  const overviewUrl = base + systemOverview.url;
+  for (const filename of ['index.html', 'guides/overview/index.html', 'guides/tour/index.html', 'industries/index.html']) {
+    await page(filename, doc => {
+      const navigation = get(doc, `.primary-nav a[href="${overviewUrl}"]`);
+      assert.equal(get(navigation, 'span[data-zh]').getAttribute('data-en'), systemOverview.english);
+      assert.equal(doc.querySelectorAll('.module-nav a').length, rawModules.length);
+      assert.equal(doc.querySelectorAll('.industry-nav a').length, industries.length);
+      if (filename === 'index.html') {
+        assert.equal(get(doc, '[data-system-overview]').getAttribute('href'), overviewUrl);
+        assert.equal(get(doc, '.hero-description').textContent, systemOverview.description);
+        assert.equal(get(doc, '.hero-description').getAttribute('data-en'), systemOverview.englishDescription);
+      } else if (filename === 'guides/overview/index.html') {
+        assert.equal(navigation.getAttribute('aria-current'), 'page');
+        assert.equal(get(doc, '.article-header h1').textContent, systemOverview.title);
+        const article = get(doc, '.markdown');
+        const links = new Set([...article.querySelectorAll('a')].map(link => link.getAttribute('href')));
+        for (const module of rawModules) assert.ok(links.has(`${base}/modules/${module.id}/`));
+        for (const industry of industries) assert.ok(links.has(`${base}/industries/${industry.id}/`));
+        assert.equal(article.querySelectorAll('h2').length, 7);
+        assert.ok(article.querySelector(`img[src="${base}/行业方向地图.svg"]`));
+        assert.ok(!article.textContent?.includes('历史v1.0'));
+      } else if (filename === 'guides/tour/index.html') {
+        assert.ok(doc.querySelector(`.markdown a[href="${overviewUrl}"]`));
       }
     });
   }

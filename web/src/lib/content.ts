@@ -49,8 +49,9 @@ export const paths: Document[] = [
   {id:'coding',title:'AI 编程智能体',english:'Coding agents',page:'wiki/paths/AI编程智能体实践路径.md',description:'阅读 Codex、Claude Code 与编程工具的实现。',steps:'上下文 → 编辑 → 反馈',level:'专项深入',url:'/paths/coding/'}
 ];
 export const guides: Document[] = [
+  {id:'overview',title:'系统介绍',english:'System overview',page:'docs/大模型持续学习知识库.md',description:'以底层知识理解机制，以行业方向理解应用。沿模块、主题与知识点学习，用公式、代码、结构图和来源验证理解。',englishDescription:'Understand mechanisms through foundation knowledge and applications through industry directions. Study modules, topics, and units with equations, code, diagrams, and evidence.',url:'/guides/overview/'},
   {id:'post-training',title:'后训练学习路线',english:'Post-training guide',page:'docs/后训练学习路线.md',description:'从SFT、偏好与奖励，到强化学习、OPD和独立验收。',englishDescription:'From SFT and rewards to reinforcement learning, on-policy distillation, and independent evaluation.',module:'training',url:'/guides/post-training/'},
-  {id:'tour',title:'仓库导览',english:'Start here',page:'docs/仓库导览.md',description:'从学习、研究进展和来源三个入口理解这本手册。',url:'/guides/tour/'},
+  {id:'tour',title:'仓库导览',english:'Repository guide',page:'docs/仓库导览.md',description:'按学习目标找到底层知识、行业方向、教学代码与来源，理解目录职责。',url:'/guides/tour/'},
   {id:'map',title:'能力地图',english:'Capability map',page:'docs/能力地图.md',description:`${capabilities.length}项能力，连接知识点与可提交的实践成果。`,url:'/guides/map/'},
   {id:'resources',title:'学习资源',english:'Learning resources',page:'docs/系统学习资源指南.md',description:'课程、论文、官方文档与源码的系统阅读入口。',url:'/guides/resources/'},
   {id:'frameworks',title:'Agent 方案导读',english:'Agent frameworks',page:'docs/Agent开源方案导读.md',description:'十个代表方案的架构、状态、恢复与开放边界。',url:'/guides/frameworks/'},
@@ -58,6 +59,7 @@ export const guides: Document[] = [
   {id:'projects',title:'跨模块实践',english:'Capstone projects',page:'docs/跨模块实践项目.md',description:'将模型、知识、工具与评价连接为完整项目。',url:'/guides/projects/'},
   {id:'index',title:'全部知识点',english:'Knowledge index',page:'docs/知识点索引.md',description:`逐条定位${units.length}个知识点的公式、实现与结构图。`,url:'/guides/index/'}
 ];
+export const systemOverview = guides.find(guide => guide.id === 'overview')!;
 export const moduleGuides = guides.filter(guide => guide.module && modules.some(module => module.id === guide.module));
 export const routes: Record<string,string> = Object.fromEntries([
   ...industries.map(industry => [industry.page, `/industries/${industry.id}/`]),
@@ -66,7 +68,7 @@ export const routes: Record<string,string> = Object.fromEntries([
   ...paths.map(p=>[p.page,p.url]), ...guides.map(p=>[p.page,p.url]),
   ...frontiers.map(p=>[p.page,`/research/${p.id}/`]), ...sourceCards.map(p=>[p.path,`/sources/${p.id}/`]),
   ...readdirSync(resolve(ROOT,'assets'),{withFileTypes:true}).filter(entry=>entry.isFile()).map(entry=>[`assets/${entry.name}`,`/${entry.name}`]),
-  ['docs/大模型持续学习知识库.md','/'],['README.md','/'],['sources/来源索引.md','/sources/'],
+  ['README.md','/'],['sources/来源索引.md','/sources/'],
   ['sources/README.md','/sources/'],['wiki/frontiers/README.md','/research/'],['wiki/README.md','/guides/tour/']
 ]);
 export function buildIndustrySearchIndex(): IndustrySearchItem[] {
