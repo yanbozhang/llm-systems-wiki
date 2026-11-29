@@ -1,5 +1,170 @@
 [
   {
+    "id": "industry-autoware-design",
+    "title": "Autoware：公开分层架构设计",
+    "path": "sources/library/industry-autoware-design/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "autonomous-driving"
+    ]
+  },
+  {
+    "id": "industry-autoware-control",
+    "title": "Autoware：控制、命令仲裁与风险处置",
+    "path": "sources/library/industry-autoware-control/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "autonomous-driving"
+    ]
+  },
+  {
+    "id": "industry-alpamayo-edge",
+    "title": "Alpamayo 2 Edge：固定版本模型卡",
+    "path": "sources/library/industry-alpamayo-edge/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "autonomous-driving"
+    ]
+  },
+  {
+    "id": "industry-alpamayo-super",
+    "title": "Alpamayo 2 Super：固定版本模型卡",
+    "path": "sources/library/industry-alpamayo-super/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "autonomous-driving"
+    ]
+  },
+  {
+    "id": "industry-drive-consistency",
+    "title": "KITScenes LongTail：推理与动作一致性",
+    "path": "sources/library/industry-drive-consistency/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "autonomous-driving"
+    ]
+  },
+  {
+    "id": "industry-drive-monitor",
+    "title": "Auditing Latent-Space Monitors for Autonomous Driving",
+    "path": "sources/library/industry-drive-monitor/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "autonomous-driving"
+    ]
+  },
+  {
+    "id": "industry-helix02",
+    "title": "Figure Helix 02：全身协同公开说明",
+    "path": "sources/library/industry-helix02/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-helix25",
+    "title": "Figure Helix 2.5：跨家庭泛化报告",
+    "path": "sources/library/industry-helix25/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-gemini25",
+    "title": "Gemini Robotics 2.5：原始发布与试点说明",
+    "path": "sources/library/industry-gemini25/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-robot-memory",
+    "title": "RoboMME：长时程机器人记忆评测",
+    "path": "sources/library/industry-robot-memory/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-memory-not-truth",
+    "title": "Memory Is Not Ground Truth：导航记忆的可修订性",
+    "path": "sources/library/industry-memory-not-truth/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-gr00t2",
+    "title": "GR00T 2：世界动作模型项目说明",
+    "path": "sources/library/industry-gr00t2/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-lerobot-data",
+    "title": "LeRobotDataset v3：轨迹与数据契约",
+    "path": "sources/library/industry-lerobot-data/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-robot-control",
+    "title": "ros2_control：控制管理与运行约束",
+    "path": "sources/library/industry-robot-control/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
+    "id": "industry-behavior",
+    "title": "BEHAVIOR 2026：官方评测协议",
+    "path": "sources/library/industry-behavior/README.md",
+    "topic_ids": [],
+    "module_ids": [],
+    "archive_status": "saved",
+    "industry_ids": [
+      "embodied-intelligence"
+    ]
+  },
+  {
     "id": "pt26-trl119-release",
     "title": "TRL v1.19.0 发布说明",
     "path": "sources/library/pt26-trl119-release/README.md",

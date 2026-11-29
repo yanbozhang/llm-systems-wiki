@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-gemini25",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "01d5f5222e32fc476850410bdecccdf0fc664812244738d34cb57274442f7748",
+      "bytes": 191361,
+      "cache_file": "sources/.local/objects/01d5f5222e32fc476850410bdecccdf0fc664812244738d34cb57274442f7748.bin",
+      "requested_url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+      "resolved_url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+      "retrieved_at": "2026-11-29T02:45:06.407373+00:00",
+      "content_type": "text/html",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:a60eae1247ca59bf146bbece1d37906c18ab675e6641ea81653b56a7f46b40af",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:45:06.407373+00:00",
+    "status": "saved"
+  }
+}

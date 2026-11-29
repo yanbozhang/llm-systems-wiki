@@ -1,0 +1,15 @@
+{
+  "id": "industry-autoware-design",
+  "title": "Autoware：公开分层架构设计",
+  "url": "https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/",
+  "version": "text-sha256:3808fd0b5674745c4bf2443469ff13005dd5100e73169cdb8bcd3146aab858c6",
+  "text_sha256": "3808fd0b5674745c4bf2443469ff13005dd5100e73169cdb8bcd3146aab858c6",
+  "native_version": "Architecture 1.0; live documentation snapshot 2026-11-29",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "架构职责、数据流、1.0与2.0关系及配置边界；未运行Autoware或实车",
+  "locator": "Introduction; High-level architecture design",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

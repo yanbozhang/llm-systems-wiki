@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-lerobot-data",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "7e8c4172edc81d2289986e7dac009fde74c1e846525b5e5f196f99491cfa0b11",
+      "bytes": 209125,
+      "cache_file": "sources/.local/objects/7e8c4172edc81d2289986e7dac009fde74c1e846525b5e5f196f99491cfa0b11.bin",
+      "requested_url": "https://huggingface.co/docs/lerobot/en/lerobot-dataset-v3",
+      "resolved_url": "https://huggingface.co/docs/lerobot/en/lerobot-dataset-v3",
+      "retrieved_at": "2026-11-29T02:45:13.138434+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:962090b6ba8a4eb9745f8d4c4c1fe6bb690ba70da344f9699650d4ad7895c80f",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:45:13.138434+00:00",
+    "status": "saved"
+  }
+}

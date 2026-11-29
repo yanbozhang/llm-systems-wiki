@@ -1,0 +1,16 @@
+{
+  "id": "industry-drive-consistency",
+  "title": "KITScenes LongTail：推理与动作一致性",
+  "url": "https://arxiv.org/html/2603.23607v3",
+  "version": "text-sha256:4a1d2cdad0547288593aa173224ab6ea18e5b8279d6c598870578b48bdceef8a",
+  "text_sha256": "4a1d2cdad0547288593aa173224ab6ea18e5b8279d6c598870578b48bdceef8a",
+  "native_version": "arXiv:2603.23607v3",
+  "published_at": null,
+  "version_date": "2026-08-28",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、推理/动作一致性与指标说明、§3.1开环非反应式限制；未逐表复核或复现",
+  "locator": "Abstract; Evaluation; §3.1 Limitations",
+  "archive_policy": "论文全文仅本地缓存，不公开分发"
+}

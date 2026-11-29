@@ -1,0 +1,15 @@
+{
+  "id": "industry-behavior",
+  "title": "BEHAVIOR 2026：官方评测协议",
+  "url": "https://behavior.stanford.edu/challenge/evaluation.html",
+  "version": "text-sha256:c34c1be2e4e7e9bff8ac4a24e886c7cbab82430cb18ef5e42f1e2c5b11dbfc1e",
+  "text_sha256": "c34c1be2e4e7e9bff8ac4a24e886c7cbab82430cb18ef5e42f1e2c5b11dbfc1e",
+  "native_version": "2026 challenge; evaluator v3.9.3 per documentation; snapshot 2026-11-29",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "benchmark_document",
+  "reading_scope": "观察权限、训练/评测信息隔离、评测版本及实例设置；未提交或运行基准",
+  "locator": "Challenge Track; Allowed policy inputs; Running evaluations",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

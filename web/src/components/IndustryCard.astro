@@ -1,0 +1,16 @@
+---
+import { ArrowUpRight, Car, Bot } from 'lucide-astro';
+import { industryProgress, type Industry } from '../lib/content';
+import { sitePath } from '../lib/navigation';
+interface Props { industry: Industry }
+const { industry } = Astro.props;
+const Icon = industry.id === 'autonomous-driving' ? Car : Bot;
+const count = industryProgress.filter(entry => entry.industry === industry.id).length;
+---
+<a class={`industry-card ${industry.color}`} href={sitePath(`/industries/${industry.id}/`)} data-industry-card={industry.id}>
+  <div class="industry-card-top"><span class="industry-card-icon"><Icon size={24}/></span><span class="section-kicker">{industry.english}</span><ArrowUpRight size={19}/></div>
+  <h3 data-zh={industry.title} data-en={industry.english}>{industry.title}</h3>
+  <p class="industry-card-question">{industry.question}</p>
+  <p class="industry-card-summary" data-zh={industry.summary} data-en={industry.english_summary}>{industry.summary}</p>
+  <div class="industry-card-foot"><span data-zh={`${count} 条进展选读`} data-en={`${count} research notes`}>{count} 条进展选读</span><span>{industry.as_of}</span></div>
+</a>

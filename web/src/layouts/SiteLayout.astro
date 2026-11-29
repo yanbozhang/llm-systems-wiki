@@ -1,14 +1,15 @@
 ---
-import {Search, ArrowUpRight, Github, Sun, Moon, Menu, House, Library, Route, Map, Layers, BookOpen, ExternalLink} from 'lucide-astro';
+import {Search, ArrowUpRight, Github, Sun, Moon, Menu, House, Library, Route, Map, Layers, BookOpen, ExternalLink, Car, Bot, Compass} from 'lucide-astro';
 import Logo from '../components/Logo.astro';
 import ModuleIcon from '../components/ModuleIcon.astro';
-import {modules,topics,units,moduleGuides} from '../lib/content';
+import {modules,topics,units,moduleGuides,industries} from '../lib/content';
 import {sitePath,REPOSITORY} from '../lib/navigation';
 import '../styles/global.css';
 import 'katex/dist/katex.min.css';
 interface Props { title?:string; description?:string; active?:string; section?:string; }
 const {title='从公式到源码，系统学习大模型',description=`${modules.length}个模块、${topics.length}个主题、${units.length}个知识点。连接系统架构、公式、代码与来源的开放学习手册。`,active='home',section='知识总览'}=Astro.props;
 const nav=[{id:'home',label:'知识总览',en:'Overview',url:'/',icon:House},{id:'library',label:'探索知识',en:'Explore the library',url:'/library/',icon:Library},{id:'paths',label:'学习路径',en:'Learning paths',url:'/paths/',icon:Route},{id:'map',label:'能力地图',en:'Capability map',url:'/guides/map/',icon:Map},{id:'research',label:'2026研究进展',en:'Research 2026',url:'/research/',icon:BookOpen}];
+nav.splice(2,0,{id:'industries',label:'行业方向',en:'Industry directions',url:'/industries/',icon:Compass});
 const canonical=new URL(Astro.url.pathname,'https://yanbozhang.github.io');
 ---
 <!doctype html>
@@ -29,8 +30,13 @@ const canonical=new URL(Astro.url.pathname,'https://yanbozhang.github.io');
   <a href={sitePath('/')} class="brand"><Logo/><span>LLM Systems<span class="brand-sub">W I K I</span></span></a>
   <div class="sidebar-edition"><span class="status-dot"></span><span data-zh="开放的大模型学习手册" data-en="An open field guide to AI">开放的大模型学习手册</span></div>
   <nav class="primary-nav">{nav.map(n=><a href={sitePath(n.url)} class:list={['nav-link',{active:active===n.id}]} aria-current={active===n.id?'page':undefined}><n.icon size={18} strokeWidth={1.7}/><span data-zh={n.label} data-en={n.en}>{n.label}</span>{active===n.id&&<span class="active-pip"/>}</a>)}</nav>
-  <div class="nav-label" data-zh="知识模块" data-en="THE KNOWLEDGE STACK">知识模块</div>
+  <div class="nav-label" data-zh="底层知识" data-en="FOUNDATION MODULES">底层知识</div>
   <nav class="module-nav">{modules.map(m=><a class:list={['nav-link module-link',{active:active===m.id}]} href={sitePath(`/modules/${m.id}/`)} aria-current={active===m.id?'page':undefined}><span class={`module-symbol ${m.color}`}><ModuleIcon id={m.id} size={17}/></span><span data-zh={m.title} data-en={m.english}>{m.title}</span><span class="nav-count">{topics.filter(t=>t.module===m.id).length}</span></a>)}</nav>
+  <div class="nav-label" data-zh="行业方向 · 应用场景" data-en="INDUSTRY DIRECTIONS">行业方向 · 应用场景</div>
+  <nav class="industry-nav" aria-label="行业方向">{industries.map(industry=>{
+    const Icon=industry.id==='autonomous-driving'?Car:Bot;
+    return <a class:list={['nav-link',{active:active===`industry-${industry.id}`}]} href={sitePath(`/industries/${industry.id}/`)} data-industry-nav={industry.id} aria-current={active===`industry-${industry.id}`?'page':undefined}><Icon size={17}/><span data-zh={industry.title} data-en={industry.english}>{industry.title}</span></a>;
+  })}</nav>
   <div class="nav-label" data-zh="继续深入" data-en="GO DEEPER">继续深入</div>
   <nav class="guide-nav" aria-label="专题学习">
     {moduleGuides.map(guide => <a class:list={['nav-link',{active:active===guide.id}]} data-guide-nav={guide.id} href={sitePath(guide.url)} aria-current={active===guide.id?'page':undefined}><Route size={18}/><span data-zh={guide.title} data-en={guide.english}>{guide.title}</span></a>)}
@@ -49,7 +55,7 @@ const canonical=new URL(Astro.url.pathname,'https://yanbozhang.github.io');
 </div>
 <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
   <div class="search-dialog-top"><Search size={22}/><label class="sr-only" for="global-search" id="search-title">搜索知识</label><input id="global-search" placeholder="搜索主题、公式、工具…" data-placeholder-zh="搜索主题、公式、工具…" data-placeholder-en="Search topics, equations, tools…" autocomplete="off"/><button class="escape-key" data-close-search aria-label="关闭搜索">Esc</button></div>
-  <div class="search-hint" data-zh="试试 Transformer、RAG、Codex 或 KV 缓存" data-en="Try Transformer, RAG, Codex, or KV cache">试试 Transformer、RAG、Codex 或 KV 缓存</div>
+  <div class="search-hint" data-zh="试试 Transformer、OPD、自动驾驶或具身智能" data-en="Try Transformer, OPD, autonomous driving, or embodied intelligence">试试 Transformer、OPD、自动驾驶或具身智能</div>
   <div id="search-results" class="search-results" aria-live="polite"></div>
   <div class="search-dialog-footer"><span data-zh="搜索整个知识库" data-en="Search across the whole library">搜索整个知识库</span><a href={sitePath('/library/')} data-zh="浏览全部主题 →" data-en="Browse all topics →">浏览全部主题 →</a></div>
 </dialog>

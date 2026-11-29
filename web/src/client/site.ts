@@ -1,4 +1,4 @@
-import {readBookmarks,saveBookmarks,toggleBookmark,createTopicSearch,parseSearchIndex,sitePath,type SearchItem} from '../lib/navigation';
+import {readBookmarks,saveBookmarks,toggleBookmark,createSiteSearch,parseSiteSearchIndex,isKnowledgeSearchItem,sitePath,type SearchItem,type SiteSearchItem} from '../lib/navigation';
 import {bindCatalog} from './catalog';
 const $=<T extends HTMLElement>(selector:string)=>document.querySelector<T>(selector);
 let language:'zh'|'en'='zh';
@@ -33,14 +33,15 @@ document.querySelectorAll<HTMLElement>('[data-bookmark]').forEach(button=>button
   toast(language==='zh'?(saved?(persisted?'已加入收藏':'已收藏，本次浏览有效'):'已取消收藏'):(saved?'Saved for later':'Removed from saved topics'));
 }));
 document.addEventListener('language-change',syncBookmarks);
-let indexPromise:Promise<SearchItem[]>|undefined;
-let topicSearch= createTopicSearch([]);
+let indexPromise:Promise<SiteSearchItem[]>|undefined;
+let knowledgeIndex:SearchItem[]=[];
+let topicSearch= createSiteSearch([]);
 function loadIndex(){
-  return indexPromise??=(fetch(sitePath('/search-index.json')).then(r=>{if(!r.ok)throw new Error('Search unavailable');return r.json();}).then((value:unknown)=>{
-    const items=parseSearchIndex(value);topicSearch=createTopicSearch(items);return items;
+  return indexPromise??=(fetch(sitePath('/site-search-index.json')).then(r=>{if(!r.ok)throw new Error('Search unavailable');return r.json();}).then((value:unknown)=>{
+    const items=parseSiteSearchIndex(value);topicSearch=createSiteSearch(items);knowledgeIndex=items.filter(isKnowledgeSearchItem);return items;
   }).catch(error=>{indexPromise=undefined;throw error;}));
 }
-bindCatalog(loadIndex,()=>bookmarks);
+bindCatalog(async()=>{await loadIndex();return knowledgeIndex;},()=>bookmarks);
 const dialog=$<HTMLDialogElement>('#search-dialog');
 const search=$<HTMLInputElement>('#global-search');
 const results=$('#search-results');
@@ -54,7 +55,7 @@ async function displaySearch(){
     const rows=topicSearch(search.value).slice(0,18);
     results.replaceChildren();
     if(!rows.length){message(language==='zh'?'没有找到相关主题，试试其他关键词。':'No topics found. Try a different keyword.');return;}
-    rows.forEach(row=>{const link=document.createElement('a');link.className='search-result';link.href=row.url;const title=document.createElement('strong');title.textContent=row.title;const detail=document.createElement('small');detail.textContent=`${language==='zh'?row.moduleTitle:row.moduleEnglish} · ${row.description}`;link.append(title,detail);results.append(link);});
+    rows.forEach(row=>{const link=document.createElement('a');link.className='search-result';link.href=row.url;const title=document.createElement('strong');title.textContent=row.title;const detail=document.createElement('small');const category=isKnowledgeSearchItem(row)?`${language==='zh'?'底层知识':'Foundations'} / ${language==='zh'?row.moduleTitle:row.moduleEnglish}`:(language==='zh'?'行业方向':'Industry direction');detail.textContent=`${category} · ${row.description}`;link.append(title,detail);results.append(link);});
   }catch{if(revision===searchRevision)message(language==='zh'?'搜索暂时不可用，可以继续浏览全部主题。':'Search is unavailable. You can still browse all topics.');}
 }
 function openSearch(){if(!dialog||!search)return;if(!dialog.open)dialog.showModal();message(language==='zh'?'正在打开知识索引…':'Opening the knowledge index…');search.focus();void displaySearch();}

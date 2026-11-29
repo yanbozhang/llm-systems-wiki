@@ -1,0 +1,36 @@
+---
+import { industries, industryProgress, sources } from '../lib/content';
+import { sitePath } from '../lib/navigation';
+interface Props { industryId?: string }
+const { industryId } = Astro.props;
+const entries = industryProgress.filter(entry => !industryId || entry.industry === industryId)
+  .toSorted((left, right) => (right.published_at || right.checked_at).localeCompare(left.published_at || left.checked_at));
+const labels = {
+  vendor_report: ['厂商披露', 'Vendor report'],
+  paper: ['论文选读', 'Paper'],
+  engineering_documentation: ['工程文档', 'Engineering docs'],
+  benchmark_protocol: ['评测协议', 'Benchmark protocol'],
+};
+---
+<section class="industry-progress" id="industry-progress" aria-label="行业进展选读">
+  <div class="section-heading"><div><span class="section-kicker">EVIDENCE, NOT A LEADERBOARD</span><h2 data-zh="进展选读：变化与边界一起看" data-en="Progress, with its limitations">进展选读：变化与边界一起看</h2></div></div>
+  <p class="industry-section-note" data-zh="每条记录说明资料类型、核验日期与限制。阅读原文不等于独立复现，也不等于产品已部署。" data-en="Each note keeps its source type, review date, and limitations. Reading a source is not independent replication or proof of deployment.">每条记录说明资料类型、核验日期与限制。阅读原文不等于独立复现，也不等于产品已部署。</p>
+  <div class="industry-progress-grid">
+    {entries.map(entry => {
+      const direction = industries.find(industry => industry.id === entry.industry)!;
+      const evidence = labels[entry.evidence_type];
+      return <article class="progress-card" data-progress-card={entry.id}>
+        <div class="progress-card-meta"><a href={sitePath(`/industries/${direction.id}/`)}>{direction.title}</a><span data-zh={evidence[0]} data-en={evidence[1]}>{evidence[0]}</span></div>
+        <h3><a href={`${sitePath(`/industries/${direction.id}/`)}#${entry.anchor}`}>{entry.title}</a></h3>
+        <p class="progress-question">{entry.question}</p>
+        <p>{entry.summary}</p>
+        <div class="progress-boundary"><strong data-zh="别过度推断" data-en="Limitations">别过度推断</strong><p>{entry.boundary}</p></div>
+        <div class="progress-dates">{entry.published_at && <span><span data-zh="代表资料发布" data-en="Representative source published">代表资料发布</span> <time datetime={entry.published_at}>{entry.published_at}</time></span>}<span><span data-zh="核验" data-en="Reviewed">核验</span> <time datetime={entry.checked_at}>{entry.checked_at}</time></span></div>
+        <div class="progress-sources">{entry.source_ids.map(identity => {
+          const source = sources.find(source => source.id === identity)!;
+          return <a href={sitePath(`/sources/${identity}/`)}>{source.title} ↗</a>;
+        })}</div>
+      </article>;
+    })}
+  </div>
+</section>

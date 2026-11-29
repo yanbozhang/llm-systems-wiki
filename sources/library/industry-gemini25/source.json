@@ -1,0 +1,15 @@
+{
+  "id": "industry-gemini25",
+  "title": "Gemini Robotics 2.5：原始发布与试点说明",
+  "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+  "version": "text-sha256:a60eae1247ca59bf146bbece1d37906c18ab675e6641ea81653b56a7f46b40af",
+  "text_sha256": "a60eae1247ca59bf146bbece1d37906c18ab675e6641ea81653b56a7f46b40af",
+  "native_version": "2026-11-10 release article",
+  "published_at": "2026-11-10",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "vendor_report",
+  "reading_scope": "技能、灵巧操作、产线概念验证与安全评测说明；厂商报告未独立复现",
+  "locator": "Dexterity; Reliability; Proof of concept; Safety",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

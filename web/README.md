@@ -1,5 +1,13 @@
 # 网站开发
 
+## 独立行业维度
+
+`industries/directions.json`与`progress.json`管理行业方向和进展；正文位于`industries/<id>/README.md`。网页提供`/industries/`及方向详情，首页和侧栏与底层知识分区展示。方向关联基础主题，Reader提供反向行业入口；行业数量不计入`modules`、`topics`或`units`。
+
+`site-search-index.json`组合基础索引与显式`kind="industry"`的行业记录；`search-index.json`保留原基础索引，供原目录契约和微基准使用。客户端校验每种结果的ID与精确站内路由，基础目录只接受基础记录，损坏的组合索引可重试。
+
+运行`python scripts/industry_check.py`和`python scripts/render_industry_map.py --check`检查行业合同及图示；CI另执行原有结构、来源与网站检查。全部数字来自清单，源代码不读取本地内部参考或缓存作为网站内容。
+
 展示层直接读取仓库内的Markdown和knowledge清单，Astro生成静态页面，部署于GitHub Pages项目子路径。正文不在前端目录重复维护。
 
 模块页先读取模块Markdown中“系统架构、系统说明”部分，再展示主题卡片和能力目标。主题页把原文首个二级标题之前的内容作为总览，并根据units生成真实知识点锚点；其余正文保持原始顺序。增加模块、主题或知识点后，导航和数字从清单生成，不在组件中维护第二套计数。

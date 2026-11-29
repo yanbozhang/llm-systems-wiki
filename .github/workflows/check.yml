@@ -32,6 +32,10 @@ jobs:
         run: python scripts/render_maps.py --check
       - name: 模块架构图与权威源同步
         run: python scripts/render_diagrams.py --check
+      - name: 行业维度与行业图示同步
+        run: |
+          python scripts/industry_check.py
+          python scripts/render_industry_map.py --check
       - name: 单进程维护工具与教学示例测试
         env:
           PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'

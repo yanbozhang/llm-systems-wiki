@@ -11,6 +11,7 @@ import {sitePath} from '../../lib/navigation';
       <h1 data-zh="读懂基础，再看前沿。" data-en="Connect the foundations to new research.">读懂基础，再看前沿。</h1>
       <p>沿{modules.length}个模块阅读2026年论文与工程进展。每篇综述分别说明读取范围、版本、变化依据和待验证条件；预印本与会议录用不混为一谈。</p>
     </header>
+    <nav class="dimension-switch" aria-label="研究维度"><a href={sitePath('/research/')} aria-current="page" data-zh="底层知识进展" data-en="Foundation research">底层知识进展</a><a href={sitePath('/industries/#industry-progress')} data-zh="行业方向进展 →" data-en="Industry progress →">行业方向进展 →</a></nav>
     <div class="module-grid">
       {frontiers.map(f=>{
         const mod=modules.find(m=>m.id===f.module)!;

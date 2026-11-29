@@ -1,5 +1,6 @@
 @import "./article.css";
 @import "./guide-feature.css";
+@import "./industries.css";
 :root {
   --bg: #f8f9f6;
   --surface: #fff;

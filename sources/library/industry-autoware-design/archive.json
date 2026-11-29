@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-autoware-design",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "3566c9fe2c0fa1f9c90e06c3c03550711d7d7650ef641e6ce37e5a1bbddce209",
+      "bytes": 42753,
+      "cache_file": "sources/.local/objects/3566c9fe2c0fa1f9c90e06c3c03550711d7d7650ef641e6ce37e5a1bbddce209.bin",
+      "requested_url": "https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/",
+      "resolved_url": "https://docs.autoware.org/main/design/autoware-architecture-v1/",
+      "retrieved_at": "2026-11-29T02:42:57.023427+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:3808fd0b5674745c4bf2443469ff13005dd5100e73169cdb8bcd3146aab858c6",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:42:57.023427+00:00",
+    "status": "saved"
+  }
+}

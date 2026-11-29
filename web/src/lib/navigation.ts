@@ -36,6 +36,64 @@ export interface SearchItem {
   id: string; title: string; module: string; moduleTitle: string; moduleEnglish: string;
   unitTitles: string[]; objectives: string[]; text: string; url: string; description: string;
 }
+export interface IndustrySearchItem {
+  kind: 'industry';
+  id: string;
+  industry: string;
+  title: string;
+  englishTitle: string;
+  keywords: string[];
+  text: string;
+  url: string;
+  description: string;
+}
+export type SiteSearchItem = SearchItem | IndustrySearchItem;
+export function isKnowledgeSearchItem(item: SiteSearchItem): item is SearchItem {
+  return !('kind' in item);
+}
+
+export function parseSiteSearchIndex(value: unknown): SiteSearchItem[] {
+  if (!Array.isArray(value)) throw new Error('Invalid site search index');
+  const identities = new Set<string>();
+  for (const item of value) {
+    if (!item || typeof item !== 'object') throw new Error('Invalid search entry');
+    if ('kind' in item) {
+      if (item.kind !== 'industry'
+          || !['id', 'industry', 'title', 'englishTitle', 'text', 'url', 'description'].every(key => typeof item[key] === 'string')
+          || !/^[a-z0-9][a-z0-9-]*$/.test(item.industry)
+          || item.id !== `industry-${item.industry}`
+          || item.url !== sitePath(`/industries/${item.industry}/`)
+          || !Array.isArray(item.keywords) || !item.keywords.every((keyword: unknown) => typeof keyword === 'string')
+          || 'module' in item) {
+        throw new Error('Invalid industry search entry');
+      }
+    } else {
+      parseSearchIndex([item]);
+    }
+    if (identities.has(item.id)) throw new Error('Duplicate site search entry');
+    identities.add(item.id);
+  }
+  return value as SiteSearchItem[];
+}
+
+export function createSiteSearch(items: SiteSearchItem[]) {
+  const indexed = items.map((item, index) => {
+    const title = normalize(`${item.title} ${item.id}`);
+    const terms = isKnowledgeSearchItem(item)
+      ? `${item.unitTitles.join(' ')} ${item.objectives.join(' ')} ${item.moduleTitle} ${item.moduleEnglish}`
+      : `${item.englishTitle} ${item.keywords.join(' ')} 行业方向 industry`;
+    const keywords = normalize(terms);
+    const body = normalize(`${title} ${keywords} ${item.description} ${item.text}`);
+    return { item, index, title, keywords, body };
+  });
+  return (query: string): SiteSearchItem[] => {
+    const terms = normalize(query).split(/\s+/).filter(Boolean);
+    return indexed.filter(row => terms.every(term => row.body.includes(term)))
+      .map(row => ({ ...row, score: terms.reduce((total, term) => total + (row.title.includes(term) ? 8 : row.keywords.includes(term) ? 4 : 1), 0) }))
+      .sort((left, right) => right.score - left.score || left.index - right.index)
+      .map(row => row.item);
+  };
+}
 export const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase().trim();
 
 export function parseSearchIndex(value: unknown): SearchItem[] {

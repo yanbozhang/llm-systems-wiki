@@ -1,0 +1,15 @@
+{
+  "id": "industry-robot-control",
+  "title": "ros2_control：控制管理与运行约束",
+  "url": "https://control.ros.org/rolling/doc/ros2_control/controller_manager/doc/userdoc.html",
+  "version": "text-sha256:13fe0b27f84ed6c9a2d201137a278e83916e16ddf062c2ef5293323bb49716cb",
+  "text_sha256": "13fe0b27f84ed6c9a2d201137a278e83916e16ddf062c2ef5293323bb49716cb",
+  "native_version": "Rolling controller manager documentation snapshot 2026-11-29",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "official_document",
+  "reading_scope": "控制更新、确定性、硬件接口、错误处理及fallback相关部分；未部署真实控制系统",
+  "locator": "Determinism; Update rate; Hardware interfaces; Error handling",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

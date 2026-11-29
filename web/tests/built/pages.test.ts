@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
 import { createRequire } from 'node:module';
 import { setImmediate as yieldEventLoop } from 'node:timers/promises';
-import { paths, guides, moduleGuides, type Topic, type Unit, type Frontier, type SourceCard } from '../../src/lib/content';
+import { paths, guides, moduleGuides, industries, industryProgress, type Topic, type Unit, type Frontier, type SourceCard } from '../../src/lib/content';
 const repo=fileURLToPath(new URL('../../../',import.meta.url));
 const base='/llm-systems-wiki';
 const read=<T>(path:string):T=>JSON.parse(readFileSync(resolve(repo,path),'utf8')) as T;
@@ -75,6 +75,56 @@ test("后训练入口：侧栏存在且指南页激活，站点地图预览包�
   await page('index.html', doc => {
     assert.equal(get(doc, '[data-knowledge-map]').getAttribute('href'), base + '/知识地图.svg');
   });
+});
+
+test("行业：首页与侧栏独立呈现，不污染底层模块数量", async () => {
+  for (const filename of ['index.html', 'industries/index.html', 'read/sft/index.html']) {
+    await page(filename, doc => {
+      assert.equal(doc.querySelectorAll('.module-nav a').length, rawModules.length);
+      assert.equal(doc.querySelectorAll('.industry-nav a').length, industries.length);
+      for (const industry of industries) {
+        assert.equal(get(doc, `[data-industry-nav="${industry.id}"]`).getAttribute('href'), `${base}/industries/${industry.id}/`);
+      }
+      if (filename !== 'read/sft/index.html') {
+        assert.deepEqual([...doc.querySelectorAll('[data-industry-card]')].map(card => card.getAttribute('data-industry-card')), industries.map(industry => industry.id));
+      }
+    });
+  }
+});
+
+test("行业：所有进展可跳到正文，来源与基础关联都有真实页面", async () => {
+  for (const industry of industries) {
+    await page(`industries/${industry.id}/index.html`, doc => {
+      assert.equal(get(doc, '.article-header h1').textContent, industry.title);
+      assert.equal(get(doc, `[data-industry-nav="${industry.id}"]`).getAttribute('aria-current'), 'page');
+      assert.ok(doc.querySelector(`img[src="${base}/industry-${industry.id}.svg"]`));
+      assert.equal(doc.querySelectorAll('[data-industry-foundation]').length, industry.topic_ids.length);
+      for (const entry of industryProgress.filter(entry => entry.industry === industry.id)) {
+        const card = get(doc, `[data-progress-card="${entry.id}"]`);
+        assert.ok(card.textContent?.includes(entry.boundary));
+        const link = get<HTMLAnchorElement>(card, 'h3 a');
+        assert.ok(doc.getElementById(decodeURIComponent(link.hash.slice(1))));
+        for (const identity of entry.source_ids) assert.ok(card.querySelector(`a[href="${base}/sources/${identity}/"]`));
+      }
+      assert.ok(!doc.documentElement.outerHTML.includes('larkoffice.com'));
+    });
+    const asset = `industry-${industry.id}.svg`;
+    assert.equal(readFileSync(resolve(repo, 'web/dist', asset), 'utf8'), readFileSync(resolve(repo, 'assets', asset), 'utf8'));
+  }
+});
+
+test("行业：基础主题和来源资料卡提供独立反向入口", async () => {
+  await page('read/sft/index.html', doc => {
+    const panel = get(doc, '[data-related-industries]');
+    for (const industry of industries.filter(industry => industry.topic_ids.includes('sft'))) {
+      assert.ok(panel.querySelector(`a[href="${base}/industries/${industry.id}/"]`));
+    }
+  });
+  for (const card of rawSourceCards.filter(card => card.industry_ids?.length)) {
+    await page(`sources/${card.id}/index.html`, doc => {
+      for (const identity of card.industry_ids!) assert.ok(doc.querySelector(`.markdown a[href="${base}/industries/${identity}/"]`));
+    });
+  }
 });
 
 function validateCards(doc:Document){

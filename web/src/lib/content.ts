@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
-import { sitePath, type SearchItem } from './navigation';
+import { sitePath, type SearchItem, type SiteSearchItem, type IndustrySearchItem } from './navigation';
 export const ROOT = fileURLToPath(new URL('../../../', import.meta.url));
 const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
 const json = <T>(path: string) => JSON.parse(read(path)) as T;
@@ -10,7 +10,17 @@ export interface Unit { id: string; topic: string; title: string; function: stri
 export interface Module { id: string; title: string; page: string; english: string; subtitle: string; color: string; number: string; }
 export interface Document { id: string; title: string; english: string; page: string; url: string; description: string; englishDescription?: string; module?: string; steps?: string; level?: string; }
 export interface Frontier { id:string; module:string; title:string; page:string; as_of:string; summary:string; topic_ids:string[]; source_ids:string[]; paper_ids:string[]; repository_ids:string[]; }
-export interface SourceCard { id:string; title:string; path:string; topic_ids:string[]; module_ids:string[]; archive_status:string; }
+export interface SourceCard { id:string; title:string; path:string; topic_ids:string[]; module_ids:string[]; industry_ids?:string[]; archive_status:string; }
+export interface Industry {
+  id: string; title: string; english: string; question: string; summary: string; english_summary: string;
+  page: string; as_of: string; color: string; scope: string[]; questions: string[];
+  topic_ids: string[]; source_ids: string[];
+}
+export interface IndustryProgress {
+  id: string; industry: string; title: string; question: string; summary: string; boundary: string;
+  evidence_type: 'vendor_report' | 'paper' | 'engineering_documentation' | 'benchmark_protocol';
+  published_at: string | null; checked_at: string; source_ids: string[]; anchor: string;
+}
 export const moduleInfo: Record<string, [string, string, string]> = {
   network: ['Architecture', '理解 token 到智能的计算过程', 'blue'],
   training: ['Training', 'SFT、强化学习与 OPD：从反馈到能力', 'amber'],
@@ -28,6 +38,8 @@ export const capabilities = json<{ id: string; module: string; outcome: string; 
 export const sources = json<{id:string; title:string; url:string; kind?:string; native_version?:string; reading_scope:string}[]>('sources/manifest/sources.json');
 export const frontiers = json<Frontier[]>('knowledge/frontiers.json');
 export const sourceCards = json<SourceCard[]>('sources/library/index.json');
+export const industries = json<Industry[]>('industries/directions.json');
+export const industryProgress = json<IndustryProgress[]>('industries/progress.json');
 export const paths: Document[] = [
   {id:'foundations',title:'基础入门',english:'The foundations',page:'wiki/paths/基础入门路径.md',description:'从 Transformer 出发，建立大模型的完整认知。',steps:'概念 → 推导 → 实现',level:'从这里开始',url:'/paths/foundations/'},
   {id:'systems',title:'系统工程',english:'Systems engineering',page:'wiki/paths/系统工程路径.md',description:'把缓存、调度和负载连接成可以测量的系统。',steps:'内存 → 调度 → 性能',level:'工程进阶',url:'/paths/systems/'},
@@ -48,6 +60,8 @@ export const guides: Document[] = [
 ];
 export const moduleGuides = guides.filter(guide => guide.module && modules.some(module => module.id === guide.module));
 export const routes: Record<string,string> = Object.fromEntries([
+  ...industries.map(industry => [industry.page, `/industries/${industry.id}/`]),
+  ['industries/README.md', '/industries/'],
   ...topics.map(t=>[t.page,`/read/${t.id}/`]), ...modules.map(m=>[m.page,`/modules/${m.id}/`]),
   ...paths.map(p=>[p.page,p.url]), ...guides.map(p=>[p.page,p.url]),
   ...frontiers.map(p=>[p.page,`/research/${p.id}/`]), ...sourceCards.map(p=>[p.path,`/sources/${p.id}/`]),
@@ -55,6 +69,22 @@ export const routes: Record<string,string> = Object.fromEntries([
   ['docs/大模型持续学习知识库.md','/'],['README.md','/'],['sources/来源索引.md','/sources/'],
   ['sources/README.md','/sources/'],['wiki/frontiers/README.md','/research/'],['wiki/README.md','/guides/tour/']
 ]);
+export function buildIndustrySearchIndex(): IndustrySearchItem[] {
+  return industries.map(industry => ({
+    kind: 'industry',
+    id: `industry-${industry.id}`,
+    industry: industry.id,
+    title: industry.title,
+    englishTitle: industry.english,
+    keywords: [...industry.scope, ...industry.questions, ...industryProgress.filter(entry => entry.industry === industry.id).flatMap(entry => [entry.title, entry.question])],
+    text: [readDocument(industry.page), ...industryProgress.filter(entry => entry.industry === industry.id).flatMap(entry => [entry.summary, entry.boundary])].join('\n'),
+    description: industry.summary,
+    url: sitePath(`/industries/${industry.id}/`),
+  }));
+}
+export function buildSiteSearchIndex(): SiteSearchItem[] {
+  return [...buildSearchIndex(), ...buildIndustrySearchIndex()];
+}
 export function readDocument(path:string):string {
   return read(path).replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, '').replace(/\r?\n---\r?\n\r?\n\[返回模块\][\s\S]*$/, '').trim();
 }

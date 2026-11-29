@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-behavior",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "17f16d4bd9a78536f66db0a4150945c6fc96cf9d5b3c500c5558d6f6756442f7",
+      "bytes": 196813,
+      "cache_file": "sources/.local/objects/17f16d4bd9a78536f66db0a4150945c6fc96cf9d5b3c500c5558d6f6756442f7.bin",
+      "requested_url": "https://behavior.stanford.edu/challenge/evaluation.html",
+      "resolved_url": "https://behavior.stanford.edu/challenge/evaluation.html",
+      "retrieved_at": "2026-11-29T02:47:38.505068+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:c34c1be2e4e7e9bff8ac4a24e886c7cbab82430cb18ef5e42f1e2c5b11dbfc1e",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:47:38.505068+00:00",
+    "status": "saved"
+  }
+}

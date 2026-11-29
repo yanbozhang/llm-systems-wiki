@@ -1,0 +1,15 @@
+{
+  "id": "industry-gr00t2",
+  "title": "GR00T 2：世界动作模型项目说明",
+  "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+  "version": "text-sha256:24b1400b3d49792bf479f2f58ea79cd9aedff057fa97b9142155de5d1a016ae3",
+  "text_sha256": "24b1400b3d49792bf479f2f58ea79cd9aedff057fa97b9142155de5d1a016ae3",
+  "native_version": "November 2026 project page; snapshot 2026-11-29",
+  "published_at": null,
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "vendor_report",
+  "reading_scope": "WAM架构、未来与动作联合预测、本体及适配范围；页面标注12月提供代码，未运行代码",
+  "locator": "Introducing GR00T 2; Architecture; Code availability",
+  "archive_policy": "第三方正文仅本地缓存，不公开分发"
+}

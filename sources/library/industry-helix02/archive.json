@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-helix02",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "0947dc6baf69c62597995fe0b4970a8f115c6fd4e3b029c65639f173a34cd95f",
+      "bytes": 72612,
+      "cache_file": "sources/.local/objects/0947dc6baf69c62597995fe0b4970a8f115c6fd4e3b029c65639f173a34cd95f.bin",
+      "requested_url": "https://www.figure.ai/news/helix-02",
+      "resolved_url": "https://www.figure.ai/news/helix-02",
+      "retrieved_at": "2026-11-29T02:45:03.420965+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:2d8b2b573180cb487bb1efbef4dc65b368e5266279d58d0289082091c80bcbc3",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:45:03.420965+00:00",
+    "status": "saved"
+  }
+}

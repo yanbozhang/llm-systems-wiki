@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-gr00t2",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "8bb6fbc9cb23bd21439de2f65aada3c9111f98e97ac60ce67f686d27270bc9ea",
+      "bytes": 47510,
+      "cache_file": "sources/.local/objects/8bb6fbc9cb23bd21439de2f65aada3c9111f98e97ac60ce67f686d27270bc9ea.bin",
+      "requested_url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+      "resolved_url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+      "retrieved_at": "2026-11-29T02:45:12.000581+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:24b1400b3d49792bf479f2f58ea79cd9aedff057fa97b9142155de5d1a016ae3",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:45:12.000581+00:00",
+    "status": "saved"
+  }
+}

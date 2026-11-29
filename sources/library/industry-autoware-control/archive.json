@@ -1,0 +1,22 @@
+{
+  "source_id": "industry-autoware-control",
+  "status": "saved",
+  "captures": [
+    {
+      "sha256": "4cd2d8fea9c87f3e7b891a23cef74b0fdb421f4edbc5be9ec939efb5c0b78e0a",
+      "bytes": 70276,
+      "cache_file": "sources/.local/objects/4cd2d8fea9c87f3e7b891a23cef74b0fdb421f4edbc5be9ec939efb5c0b78e0a.bin",
+      "requested_url": "https://autowarefoundation.github.io/autoware-documentation/main/design/autoware-architecture-v1/components/control/",
+      "resolved_url": "https://docs.autoware.org/main/design/autoware-architecture-v1/components/control/",
+      "retrieved_at": "2026-11-29T02:42:59.018748+00:00",
+      "content_type": "text/html; charset=utf-8",
+      "representation": "public_document",
+      "declared_source_version": "text-sha256:d537678833af55f4f02a286da149eb608298e1bdca57963907bcd3cfb2761bca",
+      "redistribution": "local_only_license_not_reviewed"
+    }
+  ],
+  "last_attempt": {
+    "at": "2026-11-29T02:42:59.018748+00:00",
+    "status": "saved"
+  }
+}

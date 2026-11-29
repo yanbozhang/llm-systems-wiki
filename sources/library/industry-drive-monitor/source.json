@@ -1,0 +1,15 @@
+{
+  "id": "industry-drive-monitor",
+  "title": "Auditing Latent-Space Monitors for Autonomous Driving",
+  "url": "https://arxiv.org/html/2609.30557v1",
+  "version": "text-sha256:200af5986b166e5de785c3d3d03333ced9f8a9f5bb62c7c371e4ffab499514d6",
+  "text_sha256": "200af5986b166e5de785c3d3d03333ced9f8a9f5bb62c7c371e4ffab499514d6",
+  "native_version": "arXiv:2609.30557v1",
+  "published_at": "2026-09-24",
+  "checked_at": "2026-11-29",
+  "status": "active",
+  "kind": "paper",
+  "reading_scope": "摘要、输入/输出基线与latent增量比较、模型和错误定义边界；未复现",
+  "locator": "Abstract; Introduction; evaluation scope",
+  "archive_policy": "论文全文仅本地缓存，不公开分发"
+}
